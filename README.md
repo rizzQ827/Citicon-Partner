@@ -36,6 +36,7 @@ Domain: **citicon-partner.com** (masih tahap pembelian).
 
 - [ ] Beli domain citicon-partner.com & setup Cloudflare
 - [ ] Brief & identitas brand (`docs/`)
-- [ ] Desain UI/UX website (`website/`)
+- [x] UI sementara website (`website/`), adaptasi design system Bricon Partner
+- [ ] Lepas `noindex` di `website/index.html` saat domain siap
 - [ ] Materi iklan (`ads/`)
 - [ ] Invoice maker (`invoice/`)
