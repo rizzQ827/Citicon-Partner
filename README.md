@@ -18,23 +18,22 @@ Satu repo untuk semua kebutuhan digital **Citicon Partner**: website, materi ikl
 - Mobile-first, fully responsive
 - Hosting: GitHub Pages, dengan Cloudflare di depannya untuk DNS & keamanan (sama seperti project Bricon)
 
-## Rencana deploy
+## Deploy & domain
 
-Domain: **citicon-partner.com** (masih tahap pembelian).
+Domain: **citicon-partner.com** (dibeli di desainweb.com). Setup sama dengan Bricon Partner.
 
-1. Website di-deploy ke **GitHub Pages** lewat GitHub Actions (`.github/workflows/pages.yml`), yang mengambil isi folder `website/`.
-   Di repo: Settings → Pages → Source: **GitHub Actions**.
-2. Setelah domain dibeli:
-   - Tambahkan domain ke **Cloudflare**, lalu arahkan nameserver domain ke Cloudflare.
-   - Di Cloudflare DNS, buat record `CNAME` `www` → `rizzq827.github.io` dan record apex (`@`) ke IP GitHub Pages.
-   - Buat file `website/CNAME` berisi `citicon-partner.com`, lalu isi Custom domain di Settings → Pages.
-   - Cloudflare SSL/TLS: mode **Full**. Centang "Enforce HTTPS" di GitHub Pages.
-
-> File `CNAME` sengaja **belum** dibuat. Kalau dibuat sebelum domain aktif, GitHub Pages akan mengarahkan situs ke domain yang belum bisa diakses.
+- **Hosting:** GitHub Pages, di-deploy otomatis lewat GitHub Actions (`.github/workflows/pages.yml`) dari folder `website/` setiap ada push ke `main`.
+  Settings → Pages → Source: **GitHub Actions**, Custom domain: `citicon-partner.com`, centang **Enforce HTTPS**.
+- **File `website/CNAME`** berisi `citicon-partner.com`.
+- **DNS & keamanan:** Cloudflare (zone `citicon-partner.com`, nameserver `noah.ns.cloudflare.com` + `selah.ns.cloudflare.com`, diganti di panel desainweb.com).
+  - `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  - `CNAME` `www` → `rizzq827.github.io`
+  - SSL/TLS: **Full**, Always Use HTTPS: on, Min TLS 1.2.
+  - Record awalnya "DNS only" (awan abu-abu) supaya GitHub bisa menerbitkan sertifikat HTTPS; setelah Enforce HTTPS aktif, proxy dinyalakan (awan oranye) seperti Bricon.
 
 ## Status
 
-- [ ] Beli domain citicon-partner.com & setup Cloudflare
+- [x] Beli domain citicon-partner.com & setup Cloudflare
 - [ ] Brief & identitas brand (`docs/`)
 - [x] UI sementara website (`website/`), adaptasi design system Bricon Partner
 - [ ] Lepas `noindex` di `website/index.html` saat domain siap
