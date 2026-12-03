@@ -416,9 +416,9 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .t-stat{justify-content:space-between}
 .t-stat p{position:relative;margin-top:14px}
 .wm{position:absolute;right:-18px;top:-18px;width:132px;height:132px;color:var(--ink);opacity:.06;pointer-events:none}
-.t-promo{grid-column:span 2;background:var(--red);color:#fff;flex-direction:row;padding:0}
+.t-promo{grid-column:span 2;background:var(--yellow);color:var(--ink);flex-direction:row;padding:0}
 .t-promo div{padding:26px;display:flex;flex-direction:column;justify-content:space-between;flex:1;min-width:0}
-.t-promo img{width:40%;object-fit:contain;flex:none;padding:22px 26px 22px 0;filter:drop-shadow(0 18px 24px rgba(0,0,0,.28))}
+.t-promo img{width:46%;object-fit:cover;flex:none}
 .t-promo{position:relative}
 .t-promo .free{position:absolute;top:16px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:8px 15px 8px 11px;border-radius:999px;background:var(--red);color:#fff;font:800 14px/1 "Poppins","Poppins Fallback",sans-serif;letter-spacing:.01em;box-shadow:0 10px 22px -8px rgba(14,122,62,.75),inset 0 1px 0 rgba(255,255,255,.25);transform:rotate(8deg);animation:freeW 3.2s var(--spring) infinite}
 .t-promo .free svg{width:16px;height:16px}
@@ -427,7 +427,7 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 @keyframes freeS{0%,55%{background-position:-150% 0}75%,100%{background-position:250% 0}}
 @media (prefers-reduced-motion:reduce){.t-promo .free,.t-promo .free::after{animation:none}}
 .t-promo h3{font-size:30px}
-.t-promo p{color:rgba(255,255,255,.82)}
+.t-promo p{color:#3D3300}
 .t-promo a{font-weight:800;text-decoration:none;display:inline-flex;gap:8px;align-items:center;cursor:pointer}
 
 /* ============ AREA / HARGA ============ */
@@ -711,7 +711,7 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
   .t-promo p{font-size:12.5px}
   .t-promo a{font-size:14px}
   .t-promo{flex-direction:column-reverse}
-  .t-promo img{width:calc(100% - 20px);margin:10px 10px 0;border-radius:16px;aspect-ratio:16/8.6;object-position:center 58%}
+  .t-promo img{width:calc(100% - 20px);margin:10px 10px 0;border-radius:16px;aspect-ratio:16/8.6;object-position:center 35%}
   .area{grid-template-columns:minmax(0,1fr);padding:30px 16px 16px;border-radius:32px;gap:20px;margin:0 -8px}
   .area > div:first-child{padding:0 4px}
   .search{height:54px;margin-top:20px}
@@ -1216,7 +1216,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
         <span class="pill"><svg id="pIco"><use href="#i-bata"/></svg><span id="pTag">Produk 01 · Dinding</span></span>
         <div class="perk">
           <i><svg id="perkIco"><use href="#i-gift"/></svg></i>
-          <span><strong id="perkT">Standar produksi DIN</strong><small id="perkS">pasir silika, kapur &amp; semen</small></span>
+          <span><strong id="perkT">Gratis 3 sak mortar CITICON</strong><small id="perkS">untuk setiap pembelian 1 truk</small></span>
           <div class="modes" id="modes" hidden><span class="mode-ind" aria-hidden="true"></span>
             <button type="button" data-m="utuh" class="on" aria-label="Solid" title="Solid"><svg><use href="#bx-cube"/></svg><span>Solid</span></button>
             <button type="button" data-m="xray" aria-label="X-ray" title="X-ray"><svg><use href="#bx-scan"/></svg><span>X-ray</span></button>
@@ -1255,9 +1255,9 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
       </div>
       <div class="tile t-stat"><svg class="wm" aria-hidden="true"><use href="#i-weight"/></svg><div class="big">600<u>kg/m³</u></div><p>Berat jenis bata. Dinding enteng, beban rumah ikut ringan.</p></div>
       <div class="tile t-stat"><svg class="wm" aria-hidden="true"><use href="#i-cubealt"/></svg><div class="big">8,3<u>pcs/m²</u></div><p>Cuma sekitar 8 biji per m², dinding cepat naik.</p></div>
-      <div class="tile t-promo">
-        <div><h3 class="d">Dibuat di Mojokerto, sejak 2008.</h3><p>Diproduksi PT Citicon Nusantara Industries di Pungging, Mojokerto, dengan standarisasi DIN Jerman dan sistem produksi terkomputerisasi.</p><a href="#kontak" data-form="promo">Tanya stok &amp; harga <svg width="18" height="18"><use href="#i-arrow"/></svg></a></div>
-        <img src="assets/favicons/favicon.svg" loading="lazy" decoding="async" alt="Logo CITICON">
+      <div class="tile t-promo"><span class="free" aria-label="Gratis"><svg><use href="#i-gift"/></svg>Free!</span>
+        <div><h3 class="d">Gratis 3 sak mortar CITICON.</h3><p>Tiap beli 1 truk bata ringan, kamu dapat 3 sak perekat CITICON Mortar CM-100 (40 kg).</p><a href="#kontak" data-form="promo">Ambil bonusnya <svg width="18" height="18"><use href="#i-arrow"/></svg></a></div>
+        <img src="assets/images/promo-citicon-mortar-640.webp" srcset="assets/images/promo-citicon-mortar-640.webp 640w, assets/images/promo-citicon-mortar-900.webp 895w" sizes="(max-width:700px) 92vw, 460px" loading="lazy" decoding="async" alt="Tiga sak CITICON Mortar CM-100 perekat bata ringan 40 kg">
       </div>
     </div>
   </div>
@@ -1377,7 +1377,7 @@ function renderCard(){
     d={name:'Bata Ringan CITICON',tlD:'Ukurannya presisi dan siku, plester bisa tipis.',tlM:'Presisi dan siku, plester bisa tipis.',dim:['600','200',P.tebal],hi:2,pick:'Varian ketebalan',
       opts:[['75','7,5 cm'],['100','10 cm'],['125','12,5 cm']],key:'tebal',
       stats:[['Berat per pcs',dec(vol*600,1),'kg'],['Isi per m³',String(Math.round(1/vol)),'pcs'],['Dinding per m³',dec(1/t,2),'m²']],cta:'Tanya harga bata ringan',
-      tag:'Produk 01 · Dinding',ico:'#i-bata',perkI:'#i-sealo',perkT:'Standar produksi DIN',perkS:'pasir silika, kapur & semen'};
+      tag:'Produk 01 · Dinding',ico:'#i-bata',perkI:'#i-gift',perkT:'Gratis 3 sak mortar CITICON',perkS:'untuk setiap pembelian 1 truk'};
   }else{var pj=+P.bentang/1000,luas=pj*.6,pr=PANELS[P.bentang]||[0,0];
     d={name:'Panel Lantai CITICON',tlD:'Ganti dak cor, tanpa bekisting dan tanpa ngecor.',tlM:'Ganti dak cor, cepat dipasang.',dim:[P.bentang,'600','125'],hi:0,pick:'Panjang panel (tebal 125 mm)',
       opts:Object.keys(PANELS).map(function(k){return [k,dec(+k/1000,2).replace(/0$/,'')+' m']}),key:'bentang',
