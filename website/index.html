@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Citicon Partner, distributor bata ringan &amp; panel lantai CITICON di Jawa Timur. Spesifikasi sesuai data pabrik, bantu hitung kebutuhan, konsultasi gratis via WhatsApp.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#F3F1EC">
 <meta name="color-scheme" content="light">
 
@@ -1774,7 +1774,14 @@ var FULL=/[?&](atur|export)\b/.test(location.search);
 function p3Done(ok){if(window.__p3d)return;window.__p3d=ok?1:-1;dispatchEvent(new Event('p3ready'))}
 function load3D(){if(load3D.d)return;load3D.d=1;var s=document.createElement('script');s.type='module';s.onerror=function(){p3Done(0)};s.textContent=document.getElementById('m3d').textContent;document.body.appendChild(s)}
 if(FULL){document.documentElement.classList.add('full3d');document.readyState==='loading'?document.addEventListener('DOMContentLoaded',load3D):load3D();window.__ldFail=setTimeout(function(){finishLoader()},9000)}
-else document.readyState==='loading'?document.addEventListener('DOMContentLoaded',load3D):load3D();
+else(function(){/* 3D produk disiapkan saat pengunjung mulai scroll/sentuh (setelah animasi pembuka) atau section produk sudah dekat — halaman pertama terbuka jauh lebih ringan */
+  var EV=['scroll','wheel','touchstart','pointerdown','keydown'],done=0;
+  function go(){if(done)return;done=1;EV.forEach(function(t){removeEventListener(t,arm,true)});var f=function(){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',load3D):load3D()};window.requestIdleCallback?requestIdleCallback(f,{timeout:500}):setTimeout(f,60)}
+  function arm(){if(document.documentElement.classList.contains('intro')||(document.body&&document.body.classList.contains('locked')))return;go()}
+  EV.forEach(function(t){addEventListener(t,arm,{capture:true,passive:true})});
+  function obs(){var pr=document.getElementById('produk');if(pr&&window.IntersectionObserver){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'0px 0px 50% 0px'});io.observe(pr)}else go()}
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',obs):obs();
+  if(/[#&](produk|p=)/.test(location.hash))go()})();
 
 /* ===================== LOADER: bata & panel melayang lalu menyusun di hero ===================== */
 (function(){if(FULL)return;var lpz=$('#lpz'),ld=$('#ld'),img=$('.hcomp'),st=$('#hstage');
@@ -1797,7 +1804,7 @@ else document.readyState==='loading'?document.addEventListener('DOMContentLoaded
   var ok=img.complete?Promise.resolve():new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true})});
   var pc=Promise.all(L.map(function(o){var m=o.im;return m.complete?0:new Promise(function(r){m.onload=m.onerror=r})}));
   var p3=new Promise(function(r){if(window.__p3d)r();else addEventListener('p3ready',r,{once:true})});
-  Promise.all([ok,pc,p3,document.fonts?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1800)})]):0]).then(function(){setTimeout(go,Math.max(0,1100-(performance.now()-t0)))});
+  Promise.all([ok,pc,document.fonts?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1800)})]):0]).then(function(){setTimeout(go,Math.max(0,1100-(performance.now()-t0)))});
   /* internet lambat: ganti teks supaya pengunjung tahu yang ditunggu */
   setTimeout(function(){var c=$('#ld .cap');if(!done&&!window.__p3d&&c&&c.firstChild&&c.childNodes[1])c.childNodes[1].nodeValue='Menyiapkan model 3D produk…'},3500);
   /* batas aman: jangan sampai loading macet selamanya */
