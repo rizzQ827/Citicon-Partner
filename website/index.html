@@ -550,9 +550,10 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .wm{display:none}
 @media (min-width:901px){
   .wmh{position:relative;isolation:isolate}
-  .wm{display:block;position:absolute;z-index:-1;right:32px;top:-14px;width:clamp(140px,14vw,200px);height:clamp(140px,14vw,200px);color:var(--ink);opacity:.06;transform:rotate(-10deg);pointer-events:none}
-  .wm.wm-in{position:static;margin:56px 0 0 -10px;width:clamp(150px,13vw,190px);height:clamp(150px,13vw,190px);transform:rotate(-10deg);transform-origin:20% 50%}
-  .close .wm.wm-in{color:#fff;opacity:.1;margin-top:40px;width:clamp(130px,11vw,160px);height:clamp(130px,11vw,160px)}
+  .wm{display:block;position:absolute;z-index:-1;right:-1%;top:calc(-1*clamp(70px,8vw,130px));width:clamp(300px,31vw,460px);height:clamp(300px,31vw,460px);color:var(--ink);opacity:.05;transform:rotate(-12deg);pointer-events:none}
+  .wm.wm-in{position:static;margin:40px 0 0 -24px;width:clamp(280px,26vw,380px);height:clamp(280px,26vw,380px);transform:rotate(-12deg);transform-origin:30% 50%}
+  .close{position:relative;isolation:isolate}
+  .close .wm.wm-in{position:absolute;margin:0;left:max(0px,calc((100% - 1240px)/2));bottom:calc(-1*clamp(90px,9vw,140px));color:#fff;opacity:.09;width:clamp(300px,28vw,420px);height:clamp(300px,28vw,420px)}
 }
 
 /* ============ ANIMASI PEMBUKA HERO: badge mengorbit model 3D, lalu teks, terakhir badge atas muncul seperti notifikasi ============ */
@@ -561,13 +562,16 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .intro .hA .eyebrow{opacity:0;transform:translateY(-28px) scale(.72)}
 .intro.i2 .hA .hero-copy>*:not(.eyebrow),.intro.i2 .hA .hero-foot{opacity:1;transform:none;transition:opacity .45s ease,transform .8s var(--spring2)}
 .intro.i2 .hA .lead{transition-delay:.07s}.intro.i2 .hA .cta-row{transition-delay:.14s}.intro.i2 .hA .hero-foot{transition-delay:.21s}
-.intro.i3 .hA .eyebrow{animation:ntf .62s var(--spring) both}
-.intro.i3 .hA .eyebrow b svg{animation:ntfR .6s .22s ease-in-out}
-.hA .eyebrow{position:relative}
-.intro.i3 .hA .eyebrow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:ntfP .9s .12s ease-out both}
-@keyframes ntf{0%{opacity:0;transform:translateY(-28px) scale(.72)}55%{opacity:1;transform:translateY(3px) scale(1.05)}100%{opacity:1;transform:none}}
-@keyframes ntfR{0%,100%{transform:none}20%{transform:rotate(-18deg)}40%{transform:rotate(15deg)}60%{transform:rotate(-9deg)}80%{transform:rotate(5deg)}}
-@keyframes ntfP{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.intro.i3 .hA .eyebrow{animation:ntf 1.05s cubic-bezier(.2,.9,.25,1) both}
+.intro.i3 .hA .eyebrow b svg{animation:ntfI .7s .08s var(--spring) both}
+.intro.i3 .hA .eyebrow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%) no-repeat;background-size:250% 100%;animation:ntfS .7s .72s ease-in-out both}
+@keyframes ntf{0%{opacity:0;transform:translateY(-34px) scale(.4);clip-path:inset(0 calc(100% - 30px) 0 0 round 999px)}
+  28%{opacity:1;transform:translateY(3px) scale(1.12);clip-path:inset(0 calc(100% - 30px) 0 0 round 999px)}
+  40%{transform:none;clip-path:inset(0 calc(100% - 30px) 0 0 round 999px)}
+  78%{clip-path:inset(0 -2% 0 0 round 999px)}
+  100%{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 999px)}}
+@keyframes ntfI{0%{transform:rotate(-200deg) scale(0)}100%{transform:none}}
+@keyframes ntfS{0%{background-position:160% 0;opacity:1}100%{background-position:-60% 0;opacity:1}}
 html.intro body.ready .hA .h1 .stb{background-size:0% 100%;color:#fff}
 html.intro body.ready .hA .lead .stb{background-size:0% 100%;color:var(--soft)}
 
@@ -1625,7 +1629,7 @@ var STEPS=[
    nextBtn(F.kab&&F.kec))},
  function(){var ok=namaOk();return '<h3 id="fmQ" class="d">Atas nama siapa?</h3><p class="hint">Biar admin bisa menyapa dan mencatat pesananmu dengan benar.</p>'+
    '<div class="fld"><span>Nama</span><div class="nm"><div class="sp'+(F.sapa?' has':'')+'" id="fSapaW"><button type="button" class="sp-b" id="fSapa" aria-haspopup="listbox" aria-expanded="false" aria-label="Sapaan"><svg class="sp-i"><use href="#i-'+(F.sapa?F.sapa.toLowerCase():'user')+'"/></svg><b>'+(F.sapa||'Sapaan')+'</b><svg class="sp-c"><use href="#i-chev"/></svg></button>'+
-   '<div class="sp-l" role="listbox" aria-label="Pilih sapaan" hidden>'+[['Pak','Bapak'],['Bu','Ibu']].map(function(o){var on=F.sapa===o[0];return '<button type="button" role="option" data-v="'+o[0]+'" aria-selected="'+on+'"'+(on?' class="on"':'')+'><i><svg><use href="#i-'+o[0].toLowerCase()+'"/></svg></i><span>'+o[0]+'<small>'+o[1]+'</small></span><svg class="ok"><use href="#i-check"/></svg></button>'}).join('')+'</div></div>'+
+   '<div class="sp-l" role="listbox" aria-label="Pilih sapaan" hidden>'+[['Pak','Bapak'],['Bu','Ibu']].map(function(o){var on=F.sapa===o[0];return '<button type="button" role="option" data-v="'+o[0]+'" aria-selected="'+on+'"'+(on?' class="on"':'')+'><i><svg><use href="#i-'+o[0].toLowerCase()+'"/></svg></i><span>'+o[0]+'</span><svg class="ok"><use href="#i-check"/></svg></button>'}).join('')+'</div></div>'+
    '<input id="fNama" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="40" placeholder="Nama lengkap" aria-label="Nama" value="'+esc(F.nama||'')+'"></div></div>'+
    '<small class="nerr" id="fNamaE" aria-live="polite" hidden>Nama minimal 2 huruf ya.</small>'+
    '<div id="fRk">'+(ok?rekapHTML(0):'')+'</div>'+
@@ -1764,7 +1768,7 @@ else document.readyState==='loading'?document.addEventListener('DOMContentLoaded
   setTimeout(go,15000);})();
 /* animasi pembuka hero: 3 badge mengorbit model lalu diam di tempatnya > teks muncul > badge atas judul muncul seperti notifikasi.
    Selama animasi halaman tidak bisa di-scroll (body.locked baru dilepas di akhir). */
-function heroIntro(){var H=document.documentElement,st=$('#hstage'),bs=st?$$('#hstage .hb'):[],t0=performance.now()+150,END=2700,off=false;
+function heroIntro(){var H=document.documentElement,st=$('#hstage'),bs=st?$$('#hstage .hb'):[],t0=performance.now()+150,END=2950,off=false;
   function unlock(){if(off)return;off=true;bs.forEach(function(el){el.style.opacity='';el.style.transform='';el.style.zIndex=''});H.classList.remove('intro','i2','i3');document.body.classList.remove('locked')}
   setTimeout(unlock,4500);
   if(!bs.length){H.classList.add('i2','i3');setTimeout(unlock,1200);return}
@@ -1772,7 +1776,7 @@ function heroIntro(){var H=document.documentElement,st=$('#hstage'),bs=st?$$('#h
   if(g&&g.style.left){cx=parseFloat(g.style.left)/100*W;cy=parseFloat(g.style.top)/100*Hh-Hh*.04}
   var rx=W*.47,ry=W*.14,OD=950,SD=480,GAP=95,SW=Math.PI*2.15;
   function fin(el){return{x:parseFloat(el.style.left)/100*W,y:parseFloat(el.style.top)/100*Hh}}
-  var B=bs.map(function(el,i){var f=fin(el);return{el:el,d:i*GAP,ph:Math.atan2((f.y-cy)/ry,(f.x-cx)/rx)}});
+  var B=bs.map(function(el,i){var f=fin(el);var a=Math.atan2((f.y-cy)/ry,(f.x-cx)/rx);/* orbit selalu berakhir di DEPAN model, baru bergerak ke posisi akhir (tidak menembus 3D) */return{el:el,d:i*GAP,ph:Math.atan2(Math.max(.6,Math.abs(Math.sin(a))),Math.cos(a))}});
   B.forEach(function(b){b.el.style.opacity='0'});
   function eo3(x){return 1-Math.pow(1-x,3)}
   function eob(x){var c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
@@ -1788,7 +1792,7 @@ function heroIntro(){var H=document.documentElement,st=$('#hstage'),bs=st?$$('#h
       b.el.style.transform='translate('+(x-f.x).toFixed(1)+'px,'+(y-f.y).toFixed(1)+'px) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')'});
     if(run&&!off)requestAnimationFrame(tick)})();
   setTimeout(function(){H.classList.add('i2')},OD+GAP*2+30);
-  setTimeout(function(){H.classList.add('i3')},OD+GAP*2+SD+330);
+  setTimeout(function(){H.classList.add('i3')},OD+GAP*2+SD+150);
   setTimeout(unlock,END)}
 var __fin=false;function finishLoader(){var l=$('#ld');if(__fin)return;__fin=true;var hs=$('#hstage');hs&&setTimeout(function(){hs.classList.remove('pre')},FULL?0:2000);l.classList.add('go','out');if(!FULL&&document.documentElement.classList.contains('intro'))heroIntro();else setTimeout(function(){document.body.classList.remove('locked')},FULL?0:650);document.body.classList.add('ready');var g=$('#g3');if(g&&!g.classList.contains('parked'))g.style.display='none';if(!FULL){var lz=$('#lpz');lz&&FULL&&lz.remove()}if(!l)return;setTimeout(function(){l&&l.remove()},700)}
 </script>
