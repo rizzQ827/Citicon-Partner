@@ -549,6 +549,22 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .sum div:first-child{border-top:0}
 .sum span{color:var(--mute)}
 .sum b{text-align:right}
+.fld input.bad{border-color:var(--red)}
+.nerr{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--red)}.nerr[hidden]{display:none}
+.fm .need{margin:10px 0 0;font-size:12.5px;font-weight:600;color:var(--mute);text-align:center}.fm .need[hidden]{display:none}
+@keyframes rkIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.rk{margin-top:18px;border-radius:20px;background:var(--paper);padding:16px 16px 6px}
+.rk.in{animation:rkIn .55s var(--spring2)}
+.rk h4{margin:0;display:flex;align-items:center;gap:8px;font-size:15.5px;line-height:1.3}
+.rk h4 svg{width:18px;height:18px;flex:none;color:var(--red)}
+.rk>p{margin:4px 0 8px;font-size:12.5px;line-height:1.45;color:var(--mute)}
+.rk .r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.rk .r>div{flex:1;min-width:0}
+.rk .r small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.rk .r b{display:block;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.rk .r button{flex:none;min-height:36px;padding:0 14px;border:1.5px solid rgba(23,23,26,.14);border-radius:999px;background:#fff;font:700 12.5px "Poppins","Poppins Fallback",sans-serif;color:var(--ink);cursor:pointer}
+.rk .r button:hover{border-color:var(--ink)}
+.ch.cc button{justify-content:center;text-align:center}
 .skip{display:block;margin:12px auto 0;border:0;background:none;font:600 13px "Poppins","Poppins Fallback",sans-serif;color:var(--mute);text-decoration:underline;cursor:pointer}
 
 /* ============ HP ============ */
@@ -1147,20 +1163,36 @@ function pickBox(o){var inp=o.inp,kl=o.kl,er=document.createElement('small');er.
   inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===inp)return;hide();if(!o.get()&&inp.value.trim()){var q=nz(inp.value),m=o.src().filter(function(k){return nz(k).indexOf(q)>-1});if(m.length===1)pick(m[0]);else bad(true)}},150)});
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=kl.hidden?null:kl.querySelector('button');if(f){e.preventDefault();f.click()}}else if(e.key==='Escape')hide()});
   return {show:show,hide:hide,pick:pick,bad:bad}}
+function nextBtn(ok){return '<button class="btn btn-ink go" type="button" data-next '+(ok?'':'disabled')+'>Lanjut</button>'}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* nama: rapikan spasi, huruf awal tiap kata kapital */
+function namaBersih(){return String(F.nama||'').replace(/\s+/g,' ').trim().replace(/(^|[\s'.-])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+function hurufNama(){return (namaBersih().match(/[A-Za-zÀ-ɏ]/g)||[]).length}
+function namaOk(){return !!F.sapa&&hurufNama()>=2}
+function needTxt(){var n=hurufNama()>=2;return !F.sapa&&!n?'Pilih Pak / Bu dan isi nama dulu ya.':!F.sapa?'Pilih sapaan Pak atau Bu dulu ya.':'Isi nama dulu ya (minimal 2 huruf).'}
+function rekapHTML(anim){var rows=[[0,'Produk',F.prod+(F.tebal&&F.prod!=='Panel Lantai'?' · tebal '+F.tebal:'')],[1,F.kirim==='loco'?'Pengambilan':'Kirim ke',lokasiTxt()],[2,'Atas nama',F.sapa+' '+namaBersih()]];
+  return '<div class="rk'+(anim?' in':'')+'"><h4><svg><use href="#i-check"/></svg>Cek lagi sebelum kirim</h4><p>Ini yang akan dikirim ke admin. Kalau ada yang kurang pas, tinggal ubah.</p>'+
+    rows.map(function(r){return '<div class="r"><div><small>'+r[1]+'</small><b'+(r[0]===2?' id="fRkNama"':'')+'>'+esc(r[2])+'</b></div><button type="button" data-go="'+r[0]+'" aria-label="Ubah '+r[1].toLowerCase()+'">Ubah</button></div>'}).join('')+'</div>'}
 function sendBtn(ok){return '<button class="btn btn-red go" type="button" id="fSend" data-next'+(ok?'':' disabled')+'><svg><use href="#i-wa"/></svg>Kirim ke WhatsApp</button>'}
 function chips(list,key,cls){return '<div class="ch '+(cls||'')+'">'+list.map(function(o){var v=o[0];return '<button type="button" data-k="'+key+'" data-v="'+v+'" class="'+(F[key]===v?'on':'')+'">'+(o[2]?'<svg><use href="'+o[2]+'"/></svg>':'')+'<span>'+o[1]+(o[3]?'<small>'+o[3]+'</small>':'')+'</span></button>'}).join('')+'</div>'}
 var STEPS=[
- function(){return '<h3 id="fmQ" class="d">Mau pesan apa?</h3><p class="hint">Isi 2 langkah singkat. Admin langsung balas dengan harga sampai lokasi, tanpa tanya ulang.</p>'+
+ function(){return '<h3 id="fmQ" class="d">Mau pesan apa?</h3><p class="hint">Isi 3 langkah singkat. Admin langsung balas dengan harga sampai lokasi, tanpa tanya ulang.</p>'+
    chips([['Bata Ringan','Bata Ringan','#i-bata','dinding'],['Panel Lantai','Panel Lantai','#i-panel','lantai / dak']],'prod')+
    (F.prod&&F.prod!=='Panel Lantai'?'<div class="fld"><span>Tebal bata</span></div>'+chips([['7,5 cm','7,5 cm'],['10 cm','10 cm'],['12,5 cm','12,5 cm']],'tebal','c3'):'')+
    '<button class="btn btn-ink go" type="button" data-next '+(F.prod&&(F.prod==='Panel Lantai'||F.tebal)?'':'disabled')+'>Lanjut</button>'},
  function(){if(!F.kirim)F.kirim='franco';var lc=F.kirim==='loco';return '<h3 id="fmQ" class="d">Kirim ke mana?</h3>'+
    chips([['franco','Diantar ke lokasi','#i-truck','franco, harga sampai lokasi'],['loco','Ambil sendiri','#i-home','loco, muat di pabrik']],'kirim')+
-   (lc?'<p class="tip">'+LOCO_TXT+'</p>'+sendBtn(true):
+   (lc?'<p class="tip">'+LOCO_TXT+'</p>'+nextBtn(true):
    '<p class="hint">Harga kami harga sampai lokasi, jadi kecamatan menentukan harganya.</p>'+
    '<div class="fld kb-wrap"><span>Kabupaten / kota</span><div class="kq"><svg><use href="#i-search"/></svg><input id="fKab" type="text" autocomplete="off" placeholder="Ketik, contoh: Sidoarjo" value="'+(F.kab||'')+'" role="combobox" aria-expanded="false" aria-controls="fKabL"></div><div class="kl" id="fKabL" role="listbox" hidden></div></div>'+
    '<div class="fld kb-wrap"><span>Kecamatan</span><div class="kq"><svg><use href="#i-pin"/></svg><input id="fKec" type="text" autocomplete="off" placeholder="'+(F.kab?'Cari kecamatan di '+shortK(F.kab):'Pilih kabupaten / kota dulu')+'" value="'+(F.kab&&F.kec?F.kec:'')+'"'+(F.kab?'':' disabled')+' aria-controls="fKecL"></div><div class="kl" id="fKecL" role="listbox" hidden></div></div>'+
-   sendBtn(F.kab&&F.kec))},
+   nextBtn(F.kab&&F.kec))},
+ function(){var ok=namaOk();return '<h3 id="fmQ" class="d">Atas nama siapa?</h3><p class="hint">Biar admin bisa menyapa dan mencatat pesananmu dengan benar.</p>'+
+   '<div class="fld"><span>Sapaan</span></div>'+chips([['Pak','Pak'],['Bu','Bu']],'sapa','cc')+
+   '<label class="fld"><span>Nama</span><input id="fNama" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="40" placeholder="Contoh: Budi Santoso" value="'+esc(F.nama||'')+'"></label>'+
+   '<small class="nerr" id="fNamaE" aria-live="polite" hidden>Nama minimal 2 huruf ya.</small>'+
+   '<div id="fRk">'+(ok?rekapHTML(0):'')+'</div>'+
+   sendBtn(ok)+'<p class="need" id="fNeed" aria-live="polite"'+(ok?' hidden':'')+'>'+needTxt()+'</p>'},
 
 ];
 function qtyText(){var a=[];if(F.prod!=='Panel Lantai')a.push('Bata '+(F.tebal||'')+': '+(F.qty==='Belum tahu'?'belum tahu, dinding ±'+F.luasD+' m²':F.qty));if(F.prod!=='Bata Ringan')a.push('Panel: ±'+F.luasP+' m², balok '+(F.balok==='Sudah'?'sudah':'belum')+' dicor');return a}
@@ -1171,9 +1203,19 @@ function drawStep(){
     /* bata: lanjut setelah pilih tebal. panel: jeda dulu supaya tidak lanjut kalau kepencet */
     clearTimeout(drawStep.t);
     if(step===0&&F.prod==='Panel Lantai'&&b.dataset.k==='prod'){var g=$('#fmBody [data-next]');g&&g.classList.add('cd');drawStep.t=setTimeout(function(){if(step===0&&F.prod==='Panel Lantai'&&$('#fm').classList.contains('on')){step++;drawStep()}},1200)}
-    else if(step===0&&b.dataset.k==='tebal'){step++;drawStep()}}});
+    else if(step===0&&b.dataset.k==='tebal'){step++;drawStep()}
+    else if(b.dataset.k==='sapa'){var ni=$('#fNama');if(ni&&!namaOk())ni.focus()}}});
   var bind=function(id,k){var el=$(id);if(el)el.addEventListener('input',function(){F[k]=el.value;var go=$('#fmBody [data-next]');if(go){var s=STEPS[step]();go.disabled=s.indexOf('data-next disabled')>-1}})};
-  bind('#fLuasD','luasD');bind('#fLuasP','luasP');bind('#fNama','nama');
+  bind('#fLuasD','luasD');bind('#fLuasP','luasP');
+  /* step 3: sapaan + nama wajib, rekap muncul setelah lengkap */
+  var nm=$('#fNama');if(nm){var rk=$('#fRk'),ne=$('#fNamaE');
+    var bindGo=function(){$$('#fRk [data-go]').forEach(function(b){b.onclick=function(){var t=+b.dataset.go;if(t===2){nm.focus();nm.select();return}step=t;drawStep()}})};
+    var sync=function(){var ok=namaOk(),sd=$('#fSend'),nd=$('#fNeed');if(sd)sd.disabled=!ok;if(nd){nd.hidden=ok;nd.textContent=needTxt()}
+      if(ok){var b=$('#fRkNama');if(b)b.textContent=F.sapa+' '+namaBersih();else{rk.innerHTML=rekapHTML(1);bindGo()}nm.classList.remove('bad');ne.hidden=true}else rk.innerHTML=''};
+    nm.addEventListener('input',function(){F.nama=nm.value;sync()});
+    nm.addEventListener('blur',function(){var bad=!!nm.value.trim()&&hurufNama()<2;nm.classList.toggle('bad',bad);ne.hidden=!bad;if(F.nama){var c=namaBersih();if(c!==nm.value){nm.value=c;F.nama=c}}});
+    nm.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(namaOk())send();else nm.blur()}});
+    bindGo()}
   var kab=$('#fKab'),kec=$('#fKec');if(kab&&kec){
     if(F.kab&&!KEC[F.kab]){F.kab='';F.kec='';kab.value=''}
     var upd=function(){var go=$('#fmBody [data-next]');if(go)go.disabled=!(F.kab&&F.kec)};
@@ -1188,7 +1230,8 @@ function drawStep(){
   var sd=$('#fSend');if(sd)sd.onclick=send;
 }
 function send(){
-  var m='Halo Citicon Partner.\nSaya mau tanya harga:'+'\n• Produk: '+F.prod+(F.tebal&&F.prod!=='Panel Lantai'?' tebal '+F.tebal:'')+(F.kirim==='loco'?'\n• Pengambilan: ambil sendiri di pabrik (loco)':'\n• Kirim ke: Kec. '+F.kec+', '+F.kab)+'\n\nMohon info harganya ya.';
+  if(!namaOk()){step=2;drawStep();return}
+  var m='Halo Citicon Partner, saya '+namaBersih()+'.\nSaya mau tanya harga:'+'\n• Nama: '+F.sapa+' '+namaBersih()+'\n• Produk: '+F.prod+(F.tebal&&F.prod!=='Panel Lantai'?' tebal '+F.tebal:'')+(F.kirim==='loco'?'\n• Pengambilan: ambil sendiri di pabrik (loco)':'\n• Kirim ke: Kec. '+F.kec+', '+F.kab)+'\n\nMohon info harganya ya.';
   try{if(typeof trackWhatsAppConversion==='function')trackWhatsAppConversion('form-'+(from||'umum'));if(typeof gtag==='function')gtag('event','wa_form_kirim',{cta_lokasi:from||'umum',produk:F.prod,kota_kirim:F.kab})}catch(e){}
   openWA(m);closeForm();
 }
