@@ -1395,7 +1395,7 @@ function renderCard(){
   $('#perkIco use').setAttribute('href',d.perkI);$('#perkT').textContent=d.perkT;$('#perkS').textContent=d.perkS;
   $('#modes').hidden=b;if(!b&&window.modeInd)modeInd(1);
   if(window.fitHeads)fitHeads();
-  var kc=$('#pCalc');if(kc)kc.href='/kalkulator?p='+(b?'bata&t='+P.tebal:'panel');
+  var kc=$('#pCalc');if(kc)kc.href='/kalkulator#p='+(b?'bata&t='+P.tebal:'panel');
 }
 renderCard();
 function segInd(){var o=$('.seg button.on'),i=$('.seg-ind');if(!o||!i)return;i.style.width=o.offsetWidth+'px';i.style.transform='translateX('+o.offsetLeft+'px)'}

@@ -1284,7 +1284,7 @@ var PMIN=1.47,PMAX=3.97;
   if(same)b.querySelector('span').textContent='Kembali';
   b.addEventListener('click',function(e){if(same){e.preventDefault();history.back()}})})();
 /* isi otomatis dari link: ?p=bata|panel &t=75|100|125 &kota=Gresik */
-(function(){var q=location.search,g=function(k){var m=q.match(new RegExp('[?&]'+k+'=([^&]+)'));return m?decodeURIComponent(m[1]):''};
+(function(){var q='&'+location.search.slice(1)+'&'+location.hash.slice(1),g=function(k){var m=q.match(new RegExp('[?&]'+k+'=([^&]+)'));return m?decodeURIComponent(m[1]):''};
   var o={},p=g('p'),t=g('t'),k=g('kota');if(p==='bata'||p==='panel')o.prod=p;if(/^(75|100|125)$/.test(t))o.tebal=t;if(k)o.kota=k;
   try{CALC.set(o)}catch(e){}})();
 
