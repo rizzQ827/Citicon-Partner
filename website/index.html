@@ -107,7 +107,7 @@
    "name": "Berapa isi bata ringan Citicon per kubik (m³)?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Bata ringan Citicon berukuran 600 x 200 mm. Menurut tabel pabrik, isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, 10 cm sekitar 83 pcs, 12,5 cm sekitar 67 pcs, 15 cm sekitar 56 pcs, 17,5 cm sekitar 48 pcs, dan 20 cm sekitar 42 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs (belum termasuk cadangan potong)."
+    "text": "Bata ringan Citicon berukuran 600 x 200 mm. Menurut tabel pabrik, isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, 10 cm sekitar 83 pcs, dan 12,5 cm sekitar 67 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs (belum termasuk cadangan potong)."
    }
   },
   {
@@ -683,7 +683,7 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
   .pcard h3{font-size:25px}
   .pcard .tl{font-size:14px;margin-top:6px}
   .dim{font-size:30px}
-  .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}
   .opt{padding:0 4px;font-size:14px;min-height:44px;white-space:nowrap}
   .mini{gap:6px}
   .mini div{padding:12px 10px;border-radius:14px}
@@ -1130,7 +1130,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
   <div class="nav-in">
     <a href="#top" aria-label="Citicon Partner, ke atas"><img class="nav-logo" src="assets/images/citicon-partner-logo.svg?v=2" alt="CITICON Partner"></a>
     <nav class="nav-links" id="navLinks" aria-label="Menu utama"><span class="nav-ind" aria-hidden="true"></span>
-      <a href="#top" data-spy="top"><svg class="ni"><use href="#i-home"/></svg>Beranda</a><a href="#produk" data-spy="produk"><svg class="ni"><use href="#i-cube"/></svg>Produk</a><a href="#keunggulan" data-spy="keunggulan"><svg class="ni"><use href="#i-bolt"/></svg>Keunggulan</a><a href="#area" data-spy="area"><svg class="ni"><use href="#i-tag"/></svg>Harga</a><a href="#faq" data-spy="faq"><svg class="ni"><use href="#i-help"/></svg>FAQ</a><a href="#kontak" data-spy="kontak"><svg class="ni"><use href="#i-phone"/></svg>Kontak</a>
+      <a href="#top" data-spy="top"><svg class="ni"><use href="#i-home"/></svg>Beranda</a><a href="#produk" data-spy="produk"><svg class="ni"><use href="#i-cube"/></svg>Produk</a><a href="#keunggulan" data-spy="keunggulan"><svg class="ni"><use href="#i-bolt"/></svg>Keunggulan</a><a href="#faq" data-spy="faq"><svg class="ni"><use href="#i-help"/></svg>FAQ</a><a href="#kontak" data-spy="kontak"><svg class="ni"><use href="#i-phone"/></svg>Kontak</a>
     </nav>
     <button class="btn btn-red" type="button" data-form="nav"><svg><use href="#i-wa"/></svg>Chat WhatsApp</button>
     <button class="burger" type="button" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
@@ -1185,7 +1185,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
         <span class="tag">Produk 01 · Dinding</span>
         <h3 class="d">Bata Ringan <u>CITICON</u></h3>
         <p>Bata ringan AAC dari pasir silika, kapur, dan semen yang diproses dengan teknologi aerasi, jadi di dalamnya penuh pori udara kecil. Enteng diangkat, tapi lebih kuat dari bata konvensional. Ukurannya presisi dan siku, plesterannya bisa tipis.</p>
-        <ul><li><svg><use href="#i-weight"/></svg>Berat jenis 600 kg/m³</li><li><svg><use href="#i-shield"/></svg>Kuat tekan ≥4 N/mm²</li><li><svg><use href="#i-ruler"/></svg>Tebal 7,5–20 cm</li></ul>
+        <ul><li><svg><use href="#i-weight"/></svg>Berat jenis 600 kg/m³</li><li><svg><use href="#i-shield"/></svg>Kuat tekan ≥4 N/mm²</li><li><svg><use href="#i-ruler"/></svg>Tebal 7,5–12,5 cm</li></ul>
       </div>
     </div>
     <div class="kenal rev">
@@ -1263,34 +1263,6 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
   </div>
 </section>
 
-<!-- HARGA PER KOTA (timeline order dihapus) -->
-<section class="sec" id="area">
-  <div class="wrap">
-    <div class="area">
-      <div>
-        <h2 class="h2 d">Kami antar sampai lokasi,<br>se-Jawa Timur.</h2>
-        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sq"><input type="text" id="cari" aria-label="Cek desa, kecamatan, atau kabupatenmu"><span class="ph" aria-hidden="true"><span>Cek desa, kecamatan, atau kabupatenmu</span><span>Cek desa, kecamatan, atau kabupatenmu</span></span></span><span class="btn btn-ink">Cek harga</span></label>
-        <p class="area-note">Kotamu nggak ada di daftar? Tetap tanya saja, admin cek ongkos kirimnya. <a href="https://wa.me/6281132377070" data-form="area">Tanya ongkos kirim →</a></p>
-      </div>
-      <div class="area-r">
-        <div class="cloud" id="cloud" role="tablist" aria-label="Pilih kota"></div>
-        <div class="price">
-          <div class="price-head"><span><small>Harga sampai lokasi di</small><strong class="d" id="cityName">Surabaya</strong></span><span class="badge-s" id="cityType"><svg><use href="#i-pin"/></svg><span>Kota</span></span></div>
-          <div class="prow"><i><svg><use href="#i-bata"/></svg></i><span>Bata Ringan<small>per m³ · tebal 7,5–20 cm</small></span><b class="ask" id="bataPrice">Tanya via WA</b></div>
-          <div class="prow"><i><svg><use href="#i-panel"/></svg></i><span>Panel Lantai<small>per lembar · panjang 1,47–3,97 m</small></span><b class="ask">Tanya via WA</b></div>
-          <button class="btn btn-red" type="button" data-form="harga"><svg><use href="#i-wa"/></svg><span id="cityCta">Minta penawaran Surabaya</span></button>
-          <p class="pnote">Harga sampai lokasi tergantung kecamatan, ukuran, dan jumlah pesanan. Admin kirim harga pastinya lewat WhatsApp.</p>
-          <a class="calc-link" href="/kalkulator">Hitung kebutuhan bata &amp; panelnya<svg><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="sec" id="faq">
   <div class="wrap faq">
@@ -1314,12 +1286,13 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
     <div class="contact">
       <div class="map">
         <iframe title="Peta lokasi kantor Citicon Partner di Krian, Sidoarjo" src="https://www.google.com/maps?q=-7.424804,112.5843633&amp;hl=id&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="mapsw" role="group" aria-label="Pilih lokasi di peta"><button type="button" class="on" aria-pressed="true" data-loc="kantor">Kantor</button><button type="button" aria-pressed="false" data-loc="loco">Muat (loco)</button></div>
         <a class="open" href="https://www.google.com/maps?q=-7.424804,112.5843633" target="_blank" rel="noopener"><svg><use href="#i-map"/></svg>Buka di Google Maps</a>
       </div>
       <div class="cinfo">
         <div class="ci"><i><svg><use href="#i-pino"/></svg></i><span><small>Kantor</small><strong>Jl. Flamboyan, Perumahan Puri Bagus A7/23, Krian, Sidoarjo 61262</strong></span></div>
+        <a class="ci loco" href="https://www.google.com/maps/search/?api=1&amp;query=PT+Citicon+Nusantara+Industries,+Jl.+Raya+Pacet+KM+3,+Pungging,+Mojokerto" target="_blank" rel="noopener"><i><svg><use href="#i-truck"/></svg></i><span><small>Lokasi muat, ambil sendiri (loco)</small><strong>Pabrik CITICON, Jl. Raya Pacet KM 3, Pungging, Mojokerto</strong></span></a>
         <a class="ci" href="https://wa.me/6281132377070" target="_blank" rel="noopener"><i><svg><use href="#i-wa"/></svg></i><span><small>WhatsApp</small><span class="phn">0811-323-7070</span></span></a>
-        <div class="ci"><i><svg><use href="#i-box"/></svg></i><span><small>Pabrik CITICON</small><strong>Pungging, Mojosari, Mojokerto</strong></span></div>
       </div>
     </div>
   </div>
@@ -1331,9 +1304,9 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
     <div class="foot-top">
       <div><img src="assets/images/citicon-partner-logo.svg?v=2" alt="CITICON Partner"><p>Distributor bata ringan &amp; panel lantai CITICON. Kantor di Krian, Sidoarjo, melayani pengiriman ke proyek di Jawa Timur.</p></div>
       <div class="foot-links">
-        <div><small>Menu</small><a href="#produk">Produk &amp; spesifikasi</a><a href="#area">Area kirim</a><a href="#faq">Tanya jawab</a></div>
+        <div><small>Menu</small><a href="#produk">Produk &amp; spesifikasi</a><a href="#faq">Tanya jawab</a></div>
         <div><small>Alat bantu</small><a href="/kalkulator">Kalkulator kebutuhan</a></div>
-        <div><small>Kontak</small><a href="https://wa.me/6281132377070" target="_blank" rel="noopener">0811-323-7070</a><span>Kantor: Krian, Sidoarjo</span><span>Pabrik: Pungging, Mojokerto</span></div>
+        <div><small>Kontak</small><a href="https://wa.me/6281132377070" target="_blank" rel="noopener">0811-323-7070</a><span>Kantor: Krian, Sidoarjo</span><a href="https://www.google.com/maps/search/?api=1&amp;query=PT+Citicon+Nusantara+Industries,+Jl.+Raya+Pacet+KM+3,+Pungging,+Mojokerto" target="_blank" rel="noopener">Muat (loco): Pungging, Mojokerto</a></div>
       </div>
     </div>
     <div class="foot-bot">© 2026 Citicon Partner · dikelola <b>Procon Persada</b>, Sidoarjo</div>
@@ -1349,7 +1322,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 <!-- FORM POP-UP -->
 <div class="fm" id="fm" role="dialog" aria-modal="true" aria-label="Form pesan lewat WhatsApp">
   <div class="fm-card">
-    <div class="fm-top"><span class="prog"><i id="fmProg"></i></span><span class="n" id="fmN">1 dari 4</span><button class="fm-x" type="button" id="fmX" aria-label="Tutup form"><svg><use href="#i-x"/></svg></button></div>
+    <div class="fm-top"><span class="prog"><i id="fmProg"></i></span><span class="n" id="fmN">1 dari 2</span><button class="fm-x" type="button" id="fmX" aria-label="Tutup form"><svg><use href="#i-x"/></svg></button></div>
     <button class="fm-back" type="button" id="fmBack" hidden>← Kembali</button>
     <div id="fmBody"></div>
   </div>
@@ -1367,7 +1340,7 @@ var FAQ = [
 ],
  [
 "Berapa isi bata ringan Citicon per kubik (m³)?",
-"Bata ringan Citicon berukuran 600 x 200 mm. Menurut tabel pabrik, isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, 10 cm sekitar 83 pcs, 12,5 cm sekitar 67 pcs, 15 cm sekitar 56 pcs, 17,5 cm sekitar 48 pcs, dan 20 cm sekitar 42 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs (belum termasuk cadangan potong)."
+"Bata ringan Citicon berukuran 600 x 200 mm. Menurut tabel pabrik, isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, 10 cm sekitar 83 pcs, dan 12,5 cm sekitar 67 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs (belum termasuk cadangan potong)."
 ],
  [
 "Spesifikasi bata ringan Citicon apa saja?",
@@ -1384,7 +1357,6 @@ var FAQ = [
 ];
 function $(s){return document.querySelector(s)}
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
-function rp(k){return 'Rp '+(k*1000).toLocaleString('id-ID')}
 function dec(n,d){return Number(n).toFixed(d).replace('.',',')}
 
 /* marquee: 9 badge, 1 baris, kanan ke kiri */
@@ -1394,37 +1366,6 @@ function dec(n,d){return Number(n).toFixed(d).replace('.',',')}
 (function(){var h='';FAQ.forEach(function(f,i){h+='<div class="qa'+(i===0?' open':'')+'"><button class="q faq-trigger" type="button" aria-expanded="'+(i===0)+'"><span class="faq-q">'+f[0]+'</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>'});$('#qas').innerHTML=h;
 $$('.q').forEach(function(q){q.onclick=function(){var p=q.parentNode,o=p.classList.contains('open');$$('.qa').forEach(function(x){x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});if(!o){p.classList.add('open');q.setAttribute('aria-expanded','true')}}});})();
 
-/* harga per kota */
-var city='Surabaya';
-function cityKind(n){n=String(n||'');if(/^Kota /.test(n))return 'Kota';if(/^Kab\. /.test(n))return 'Kabupaten';var k={Surabaya:'Kota',Sidoarjo:'Kabupaten',Gresik:'Kabupaten',Jombang:'Kabupaten',Lamongan:'Kabupaten',Nganjuk:'Kabupaten',Tulungagung:'Kabupaten',Sampang:'Kabupaten'};return k[n]||'Kota / Kabupaten'}
-function setKind(n){var e=$('#cityType span');if(e)e.textContent=cityKind(n)}
-function drawCities(){var h='';CITIES.forEach(function(c){h+='<button type="button" role="tab" class="city'+(c[0]===city?' on':'')+'" data-c="'+c[0]+'"><svg><use href="#i-pin"/></svg>'+c[0]+'</button>'});$('#cloud').innerHTML=h;
-$$('.city').forEach(function(b){b.onclick=function(){city=b.dataset.c;setKind(city);var c=CITIES.filter(function(x){return x[0]===city})[0];$('#cityName').textContent=city;[b,$('#cityName')].forEach(function(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});$('#cityCta').textContent='Minta penawaran '+city;var cl=$('.calc-link');if(cl)cl.href='/kalkulator?kota='+encodeURIComponent(city);$$('.city').forEach(function(x){x.classList.toggle('on',x===b)});}});}
-drawCities();setKind(city);var cl0=$('.calc-link');if(cl0)cl0.href='/kalkulator?kota='+encodeURIComponent(city);
-/* harga: pilih wilayah seperti di form (38 kabupaten/kota) + tulisan petunjuk berjalan kalau tidak muat */
-(function(){var inp=$('#cari'),box=inp&&inp.closest('.search');if(!box)return;
-  var kl=document.createElement('div');kl.className='kl akl';kl.id='cariL';kl.setAttribute('role','listbox');kl.hidden=true;box.appendChild(kl);
-  inp.setAttribute('role','combobox');inp.setAttribute('aria-controls','cariL');inp.setAttribute('aria-expanded','false');inp.setAttribute('autocomplete','off');
-  function nk(x){return String(x||'').toLowerCase().replace(/^(kab\.?|kabupaten|kota)\s*/,'').trim()}
-  function hide(){kl.hidden=true;inp.setAttribute('aria-expanded','false')}
-  function pop(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}
-  function pick(k){inp.value=k;hide();inp.blur();var n=nk(k),c=CITIES.filter(function(x){return x[0].toLowerCase()===n})[0],pr=$('.price');
-    if(c){var b=document.querySelector('.city[data-c="'+c[0]+'"]');if(b){b.click();b.scrollIntoView({block:'nearest',inline:'center'})}}
-    else{city=k;setKind(k);pr.classList.add('noprice');$('#cityName').textContent=k;$('#cityCta').textContent='Minta penawaran '+k.replace(/^(Kab\.|Kota)\s*/,'');
-      $$('.city').forEach(function(x){x.classList.remove('on')});var cl=$('.calc-link');if(cl)cl.href='/kalkulator?kota='+encodeURIComponent(k);pop($('#cityName'))}
-    sync()}
-  function show(){var q=nk(inp.value.trim()),L=typeof KAB!=='undefined'?KAB:[],m=L.filter(function(k){return !q||nk(k).indexOf(q)>-1});
-    kl.innerHTML=m.length?m.map(function(k){return '<button type="button" role="option" data-v="'+k+'"><svg><use href="#i-pin"/></svg>'+k+'</button>'}).join(''):'<p>Belum ada di daftar. Tetap bisa dikirim, tanya admin lewat WhatsApp.</p>';
-    kl.hidden=false;inp.setAttribute('aria-expanded','true');
-    kl.querySelectorAll('button').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()});b.onclick=function(){pick(b.dataset.v)}})}
-  inp.addEventListener('focus',show);inp.addEventListener('input',show);inp.addEventListener('blur',function(){setTimeout(hide,150)});
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var f=kl.querySelector('button');if(f)f.click()}else if(e.key==='Escape'){hide();inp.blur()}});
-  var cb=box.querySelector('.btn');if(cb){cb.style.cursor='pointer';cb.addEventListener('mousedown',function(e){e.preventDefault()});cb.addEventListener('click',function(){if(kl.hidden){inp.focus();return}var f=kl.querySelector('button');if(f)f.click()})}
-  $$('.city').forEach(function(b){b.addEventListener('click',function(){$('.price').classList.remove('noprice')})});
-  var ph=box.querySelector('.ph');function sync(){box.classList.toggle('typed',!!inp.value||document.activeElement===inp)}
-  function fit(){if(!ph)return;var t=ph.firstElementChild;ph.classList.remove('mq');ph.classList.toggle('mq',t.offsetWidth-48>ph.clientWidth+1)}
-  inp.addEventListener('focus',sync);inp.addEventListener('blur',function(){setTimeout(sync,160)});inp.addEventListener('input',sync);
-  sync();fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)})();
 
 /* produk: data kartu */
 /* panel lantai CITICON tebal 125 mm (tabel pabrik): panjang mm -> [berat per panel kg, isi per m³] */
@@ -1434,13 +1375,13 @@ function renderCard(){
   var b=P.prod==='bata',d;
   if(b){var t=+P.tebal/1000,vol=.6*.2*t;
     d={name:'Bata Ringan CITICON',tlD:'Ukurannya presisi dan siku, plester bisa tipis.',tlM:'Presisi dan siku, plester bisa tipis.',dim:['600','200',P.tebal],hi:2,pick:'Varian ketebalan',
-      opts:[['75','7,5 cm'],['100','10 cm'],['125','12,5 cm'],['150','15 cm'],['175','17,5 cm'],['200','20 cm']],key:'tebal',
+      opts:[['75','7,5 cm'],['100','10 cm'],['125','12,5 cm']],key:'tebal',
       stats:[['Berat per pcs',dec(vol*600,1),'kg'],['Isi per m³',String(Math.round(1/vol)),'pcs'],['Dinding per m³',dec(1/t,2),'m²']],cta:'Tanya harga bata ringan',
       tag:'Produk 01 · Dinding',ico:'#i-bata',perkI:'#i-sealo',perkT:'Standar produksi DIN',perkS:'pasir silika, kapur & semen'};
   }else{var pj=+P.bentang/1000,luas=pj*.6,pr=PANELS[P.bentang]||[0,0];
     d={name:'Panel Lantai CITICON',tlD:'Ganti dak cor, tanpa bekisting dan tanpa ngecor.',tlM:'Ganti dak cor, cepat dipasang.',dim:[P.bentang,'600','125'],hi:0,pick:'Panjang panel (tebal 125 mm)',
       opts:Object.keys(PANELS).map(function(k){return [k,dec(+k/1000,2).replace(/0$/,'')+' m']}),key:'bentang',
-      stats:[['Luas per panel',dec(luas,2),'m²'],['Berat per panel',dec(pr[0],0),'kg'],['Isi per m³',dec(pr[1],2),'pcs']],cta:'Tanya harga panel lantai',
+      stats:[['Luas per panel',dec(luas,2),'m²'],['Berat per panel',dec(pr[0],0),'kg'],['Untuk 10 m²',String(Math.ceil(10/luas)),'panel']],cta:'Tanya harga panel lantai',
       tag:'Produk 02 · Lantai',ico:'#i-panel',perkI:'#i-tool',perkT:'Tanpa bekisting, tanpa ngecor',perkS:'datang jadi, tinggal dipasang'};
   }
   $('#pName').textContent=d.name;
@@ -1490,7 +1431,7 @@ window.smoothTo=smoothTo;
 $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;e.preventDefault();shut();
   var y=id==='top'?0:el.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(el).paddingTop)||0)-navOff();
   setTimeout(function(){smoothTo(y)},nav.classList.contains('open')?0:0);if(history.replaceState)history.replaceState(null,'','#'+id)})});
-var ids=['top','kenal','produk','keunggulan','area','faq','kontak'],map={kenal:'top'};
+var ids=['top','kenal','produk','keunggulan','faq','kontak'],map={kenal:'top'};
 function spy(){var y=innerHeight*.35,cur='top';ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=y)cur=map[id]||id});
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='kontak';
  $$('#navLinks a').forEach(function(a){a.classList.toggle('on',a.dataset.spy===cur)});navInd()}
@@ -1562,9 +1503,9 @@ window.fitHeads=fit;fit();if(document.fonts){document.fonts.ready.then(fit);docu
 /* Pertanyaan diambil dari pola chat ayah ke pembeli: lokasi (kecamatan + kabupaten) dulu,
    produk & tebal, jumlah (luas dinding / luas lantai), panel: balok sudah dicor?, kapan butuh. */
 var F={}, step=0, from='', lastStep=0;
-var PCS={'7,5 cm':111,'10 cm':83,'12,5 cm':67,'15 cm':56,'17,5 cm':48,'20 cm':42};
-
-function lokasiTxt(){return 'Kec. '+F.kec+', '+F.kab}
+var PCS={'7,5 cm':111,'10 cm':83,'12,5 cm':67};
+var LOCO_TXT='Muat di pabrik CITICON, Jl. Raya Pacet KM 3, Jatilangkung, Pungging, Mojokerto (<a href="https://www.google.com/maps/search/?api=1&amp;query=PT+Citicon+Nusantara+Industries,+Jl.+Raya+Pacet+KM+3,+Pungging,+Mojokerto" target="_blank" rel="noopener">lihat peta</a>). Pakai truk sendiri, tanpa ongkos kirim. Jadwal muat dikonfirmasi admin lewat WhatsApp.';
+function lokasiTxt(){return F.kirim==='loco'?'Ambil sendiri di pabrik (loco)':'Kec. '+F.kec+', '+F.kab}
 /* 38 kabupaten/kota Jawa Timur */
 var KAB=["Kota Surabaya", "Kab. Sidoarjo", "Kab. Gresik", "Kab. Mojokerto", "Kota Mojokerto", "Kab. Pasuruan", "Kota Pasuruan", "Kab. Malang", "Kota Malang", "Kota Batu", "Kab. Jombang", "Kab. Lamongan", "Kab. Bangkalan", "Kab. Banyuwangi", "Kab. Blitar", "Kota Blitar", "Kab. Bojonegoro", "Kab. Bondowoso", "Kab. Jember", "Kab. Kediri", "Kota Kediri", "Kab. Lumajang", "Kab. Madiun", "Kota Madiun", "Kab. Magetan", "Kab. Nganjuk", "Kab. Ngawi", "Kab. Pacitan", "Kab. Pamekasan", "Kab. Ponorogo", "Kab. Probolinggo", "Kota Probolinggo", "Kab. Sampang", "Kab. Situbondo", "Kab. Sumenep", "Kab. Trenggalek", "Kab. Tuban", "Kab. Tulungagung"];
 /* kecamatan resmi per kabupaten/kota (Kepmendagri 300.2.2-2138/2025, 666 kecamatan Jawa Timur) */
@@ -1590,35 +1531,26 @@ function pickBox(o){var inp=o.inp,kl=o.kl,er=document.createElement('small');er.
   inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===inp)return;hide();if(!o.get()&&inp.value.trim()){var q=nz(inp.value),m=o.src().filter(function(k){return nz(k).indexOf(q)>-1});if(m.length===1)pick(m[0]);else bad(true)}},150)});
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=kl.hidden?null:kl.querySelector('button');if(f){e.preventDefault();f.click()}}else if(e.key==='Escape')hide()});
   return {show:show,hide:hide,pick:pick,bad:bad}}
+function sendBtn(ok){return '<button class="btn btn-red go" type="button" id="fSend" data-next'+(ok?'':' disabled')+'><svg><use href="#i-wa"/></svg>Kirim ke WhatsApp</button>'}
 function chips(list,key,cls){return '<div class="ch '+(cls||'')+'">'+list.map(function(o){var v=o[0];return '<button type="button" data-k="'+key+'" data-v="'+v+'" class="'+(F[key]===v?'on':'')+'">'+(o[2]?'<svg><use href="'+o[2]+'"/></svg>':'')+'<span>'+o[1]+(o[3]?'<small>'+o[3]+'</small>':'')+'</span></button>'}).join('')+'</div>'}
 var STEPS=[
- function(){return '<h3 id="fmQ" class="d">Mau pesan apa?</h3><p class="hint">Isi 4 langkah singkat. Admin langsung balas dengan harga sampai lokasi, tanpa tanya ulang.</p>'+
+ function(){return '<h3 id="fmQ" class="d">Mau pesan apa?</h3><p class="hint">Isi 2 langkah singkat. Admin langsung balas dengan harga sampai lokasi, tanpa tanya ulang.</p>'+
    chips([['Bata Ringan','Bata Ringan','#i-bata','dinding'],['Panel Lantai','Panel Lantai','#i-panel','lantai / dak']],'prod')+
-   (F.prod&&F.prod!=='Panel Lantai'?'<div class="fld"><span>Tebal bata</span></div>'+chips([['7,5 cm','7,5 cm'],['10 cm','10 cm'],['12,5 cm','12,5 cm'],['15 cm','15 cm'],['17,5 cm','17,5 cm'],['20 cm','20 cm']],'tebal','c3'):'')+
+   (F.prod&&F.prod!=='Panel Lantai'?'<div class="fld"><span>Tebal bata</span></div>'+chips([['7,5 cm','7,5 cm'],['10 cm','10 cm'],['12,5 cm','12,5 cm']],'tebal','c3'):'')+
    '<button class="btn btn-ink go" type="button" data-next '+(F.prod&&(F.prod==='Panel Lantai'||F.tebal)?'':'disabled')+'>Lanjut</button>'},
- function(){F.kirim='franco';return '<h3 id="fmQ" class="d">Kirim ke mana?</h3>'+
+ function(){if(!F.kirim)F.kirim='franco';var lc=F.kirim==='loco';return '<h3 id="fmQ" class="d">Kirim ke mana?</h3>'+
+   chips([['franco','Diantar ke lokasi','#i-truck','franco, harga sampai lokasi'],['loco','Ambil sendiri','#i-home','loco, muat di pabrik']],'kirim')+
+   (lc?'<p class="tip">'+LOCO_TXT+'</p>'+sendBtn(true):
    '<p class="hint">Harga kami harga sampai lokasi, jadi kecamatan menentukan harganya.</p>'+
    '<div class="fld kb-wrap"><span>Kabupaten / kota</span><div class="kq"><svg><use href="#i-search"/></svg><input id="fKab" type="text" autocomplete="off" placeholder="Ketik, contoh: Sidoarjo" value="'+(F.kab||'')+'" role="combobox" aria-expanded="false" aria-controls="fKabL"></div><div class="kl" id="fKabL" role="listbox" hidden></div></div>'+
    '<div class="fld kb-wrap"><span>Kecamatan</span><div class="kq"><svg><use href="#i-pin"/></svg><input id="fKec" type="text" autocomplete="off" placeholder="'+(F.kab?'Cari kecamatan di '+shortK(F.kab):'Pilih kabupaten / kota dulu')+'" value="'+(F.kab&&F.kec?F.kec:'')+'"'+(F.kab?'':' disabled')+' aria-controls="fKecL"></div><div class="kl" id="fKecL" role="listbox" hidden></div></div>'+
-   '<button class="btn btn-ink go" type="button" data-next '+(F.kab&&F.kec?'':'disabled')+'>Lanjut</button>'},
- function(){var h='<h3 id="fmQ" class="d">Butuh berapa?</h3><p class="hint">Perkiraan saja, admin bantu hitung pasnya.</p>';
-   if(F.prod!=='Panel Lantai'){var pc=PCS[F.tebal]||83,f=function(n){return n.toLocaleString('id-ID')};
-     h+='<div class="fld"><span>Bata ringan '+(F.tebal||'')+'</span></div>'+chips([['Di bawah 5 m³','< 5 m³','#i-cube','±'+f(pc*5)+' biji'],['5–15 m³','5–15 m³','#i-cube','±'+f(pc*5)+'–'+f(pc*15)+' biji'],['Lebih dari 15 m³','> 15 m³','#i-truck','> '+f(pc*15)+' biji'],['Belum tahu','Belum tahu','#i-calc','bantu hitung']],'qty');
-     if(F.qty==='Belum tahu')h+='<label class="fld"><span>Luas dinding kira-kira (m²)</span><input id="fLuasD" type="number" inputmode="decimal" placeholder="Contoh: 120" value="'+(F.luasD||'')+'"></label>';}
-   if(F.prod!=='Bata Ringan'){h+='<label class="fld"><span>Luas lantai panel (m²)</span><input id="fLuasP" type="number" inputmode="decimal" placeholder="Contoh: 5 x 10 = 50" value="'+(F.luasP||'')+'"></label>'+
-     '<div class="fld"><span>Balok lantai sudah dicor?</span></div>'+chips([['Sudah','Sudah'],['Belum','Belum']],'balok');}
-   var ok=(F.prod==='Panel Lantai'||(F.qty&&(F.qty!=='Belum tahu'||F.luasD)))&&(F.prod==='Bata Ringan'||(F.luasP&&F.balok));
-   
-   return h+'<button class="btn btn-ink go" type="button" data-next '+(ok?'':'disabled')+'>Lanjut</button>'},
- function(){return '<h3 id="fmQ" class="d">Kapan dibutuhkan?</h3>'+chips([['Minggu ini','Minggu ini'],['1–2 minggu lagi','1–2 minggu'],['Bulan ini','Bulan ini'],['Masih bandingkan harga','Masih cek harga']],'kapan')+
-   '<label class="fld"><span>Nama (opsional)</span><input id="fNama" type="text" autocomplete="name" placeholder="Biar admin bisa menyapa" value="'+(F.nama||'')+'"></label>'+
-   (F.kapan?'<div class="sum">'+sumRows()+'</div>':'')+
-   '<button class="btn btn-red go" type="button" id="fSend" '+(F.kapan?'':'disabled')+'><svg><use href="#i-wa"/></svg>Kirim ke WhatsApp</button>'}
+   sendBtn(F.kab&&F.kec))},
+
 ];
 function qtyText(){var a=[];if(F.prod!=='Panel Lantai')a.push('Bata '+(F.tebal||'')+': '+(F.qty==='Belum tahu'?'belum tahu, dinding ±'+F.luasD+' m²':F.qty));if(F.prod!=='Bata Ringan')a.push('Panel: ±'+F.luasP+' m², balok '+(F.balok==='Sudah'?'sudah':'belum')+' dicor');return a}
 function sumRows(){return [['Produk',F.prod+(F.tebal&&F.prod!=='Panel Lantai'?' · '+F.tebal:'')],['Lokasi',lokasiTxt()],['Jumlah',qtyText().join('<br>')],['Kapan',F.kapan]].map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')}
 function drawStep(){
-  var fb=$('#fmBody');fb.innerHTML=STEPS[step]();if(step!==lastStep){fb.classList.remove('fw','bw');void fb.offsetWidth;fb.classList.add(step>lastStep?'fw':'bw');lastStep=step}$('#fmN').textContent=(step+1)+' dari 4';$('#fmProg').style.width=((step+1)*25)+'%';$('#fmBack').hidden=step===0;
+  var fb=$('#fmBody');fb.innerHTML=STEPS[step]();if(step!==lastStep){fb.classList.remove('fw','bw');void fb.offsetWidth;fb.classList.add(step>lastStep?'fw':'bw');lastStep=step}$('#fmN').textContent=(step+1)+' dari '+STEPS.length;$('#fmProg').style.width=((step+1)/STEPS.length*100)+'%';$('#fmBack').hidden=step===0;
   $$('#fmBody .ch button').forEach(function(b){b.onclick=function(){F[b.dataset.k]=b.dataset.v;if(b.dataset.k==='prod'){if(F.prod==='Panel Lantai'){delete F.tebal;delete F.qty;delete F.luasD}else{delete F.luasP;delete F.balok}}drawStep();var nb=document.querySelector('#fmBody .ch button[data-k="'+b.dataset.k+'"][data-v="'+b.dataset.v+'"]');nb&&nb.classList.add('pop');
     /* bata: lanjut setelah pilih tebal. panel: jeda dulu supaya tidak lanjut kalau kepencet */
     clearTimeout(drawStep.t);
@@ -1640,9 +1572,8 @@ function drawStep(){
   var sd=$('#fSend');if(sd)sd.onclick=send;
 }
 function send(){
-  var serius=F.kapan!=='Masih bandingkan harga';
-  var m='Halo Citicon Partner'+(F.nama?', saya '+F.nama:'')+'.\n'+(serius?'Saya mau order:':'Saya mau cek harga dulu:')+'\n• Produk: '+F.prod+(F.tebal&&F.prod!=='Panel Lantai'?' tebal '+F.tebal:'')+'\n• Kirim ke: Kec. '+F.kec+', '+F.kab+'\n• '+qtyText().join('\n• ')+'\n• Dibutuhkan: '+F.kapan;
-  try{if(typeof trackWhatsAppConversion==='function')trackWhatsAppConversion('form-'+(from||'umum'));if(typeof gtag==='function')gtag('event','wa_form_kirim',{cta_lokasi:from||'umum',produk:F.prod,dibutuhkan:F.kapan,kota_kirim:F.kab})}catch(e){}
+  var m='Halo Citicon Partner.\nSaya mau tanya harga:'+'\n• Produk: '+F.prod+(F.tebal&&F.prod!=='Panel Lantai'?' tebal '+F.tebal:'')+(F.kirim==='loco'?'\n• Pengambilan: ambil sendiri di pabrik (loco)':'\n• Kirim ke: Kec. '+F.kec+', '+F.kab)+'\n\nMohon info harganya ya.';
+  try{if(typeof trackWhatsAppConversion==='function')trackWhatsAppConversion('form-'+(from||'umum'));if(typeof gtag==='function')gtag('event','wa_form_kirim',{cta_lokasi:from||'umum',produk:F.prod,kota_kirim:F.kab})}catch(e){}
   openWA(m);closeForm();
 }
 function openForm(src){from=src||'';try{if(typeof gtag==='function')gtag('event','wa_form_buka',{cta_lokasi:from||'umum',kota:window.CITICON_KOTA||'Beranda'})}catch(e){}if(src==='bata'&&!F.prod){F.prod='Bata Ringan';F.tebal=dec(+P.tebal/10,+P.tebal%10?1:0)+' cm'}if(src==='panel'&&!F.prod)F.prod='Panel Lantai';step=0;lastStep=0;drawStep();$('#fm').classList.add('on');lockPage(true);setTimeout(function(){var b=$('#fmBody button');b&&b.focus()},50)}
@@ -1676,6 +1607,14 @@ function MQ(box,tr,dur,cond){if(!box||!tr||box.__mq)return;box.__mq=1;
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;on()}).observe(box);
   addEventListener('resize',function(){on()});if(document.fonts)document.fonts.ready.then(meas);on()}
 MQ($('.marq'),$('#marq'),28);
+
+/* peta kontak: kantor <-> lokasi muat (loco) */
+(function(){var sw=$('.mapsw');if(!sw)return;var fr=sw.parentNode.querySelector('iframe'),op=sw.parentNode.querySelector('.open');
+  var LOC={kantor:{q:'-7.424804,112.5843633',t:'Peta lokasi kantor Citicon Partner di Krian, Sidoarjo',h:'https://www.google.com/maps?q=-7.424804,112.5843633'},loco:{q:'PT+Citicon+Nusantara+Industries,+Jl.+Raya+Pacet+KM+3,+Pungging,+Mojokerto',t:'Peta lokasi muat (loco) pabrik CITICON di Pungging, Mojokerto',h:'https://www.google.com/maps/search/?api=1&query=PT+Citicon+Nusantara+Industries,+Jl.+Raya+Pacet+KM+3,+Pungging,+Mojokerto'}};
+  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.classList.contains('on'))return;var l=LOC[b.dataset.loc];
+    $$('.mapsw button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    fr.title=l.t;fr.src='https://www.google.com/maps?q='+l.q+'&hl=id&z='+(b.dataset.loc==='loco'?15:17)+'&output=embed';op.href=l.h;
+    try{gtag('event','peta_lokasi',{lokasi:b.dataset.loc})}catch(_){}})})();
 
 function openWA(m){var url='https://wa.me/'+WA+'?text='+encodeURIComponent(m),w=window.open(url,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=url}
 
