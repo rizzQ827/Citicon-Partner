@@ -82,7 +82,7 @@
    "itemOffered": {
     "@type": "Product",
     "name": "Panel Lantai CITICON",
-    "description": "Panel lantai AAC lebar 600 mm, tebal 125–175 mm, panjang 1.470–3.970 mm, berat jenis kering 700 kg/m³."
+    "description": "Panel lantai AAC lebar 600 mm, tebal 125–175 mm, panjang 1.470–3.220 mm, berat jenis kering 700 kg/m³."
    }
   }
  ]
@@ -1065,12 +1065,12 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
             <label class="fld"><span>Panjang lantai</span><span class="un"><input id="cPP" type="text" inputmode="decimal" autocomplete="off" placeholder="contoh 10"><i>m</i></span></label>
             <label class="fld"><span>Lebar lantai</span><span class="un"><input id="cPL" type="text" inputmode="decimal" autocomplete="off" placeholder="contoh 5"><i>m</i></span></label>
           </div>
-          <p class="chint">Ukur dari as balok ke as balok. Panel dipasang searah sisi yang lebih pendek (bentang), panjang panel 1,47–3,97 m.</p>
+          <p class="chint">Ukur dari as balok ke as balok. Panel dipasang searah sisi yang lebih pendek (bentang), panjang panel 1,47–3,22 m.</p>
         </div>
         <p class="cerr" id="cErr" role="alert" hidden></p>
         <button class="btn btn-ink" type="button" id="cGo"><svg><use href="#i-calc"/></svg><span>Hitung perkiraan</span></button>
         <div class="cbase cg" data-for="bata" aria-label="Patokan hitungan"><span><svg><use href="#i-check"/></svg>1 m² dinding ≈ <b>8,3 pcs</b></span><span><svg><use href="#i-check"/></svg>1 m³ tebal 10 cm ≈ <b>83 pcs</b></span><span><svg><use href="#i-check"/></svg>Cadangan potong <b>5%</b></span></div>
-        <div class="cbase cg" data-for="panel" aria-label="Patokan hitungan" hidden><span><svg><use href="#i-check"/></svg>Lebar panel <b>60 cm</b></span><span><svg><use href="#i-check"/></svg>Tebal <b>12,5 cm</b></span><span><svg><use href="#i-check"/></svg>Panjang <b>1,47–3,97 m</b></span></div>
+        <div class="cbase cg" data-for="panel" aria-label="Patokan hitungan" hidden><span><svg><use href="#i-check"/></svg>Lebar panel <b>60 cm</b></span><span><svg><use href="#i-check"/></svg>Tebal <b>12,5 cm</b></span><span><svg><use href="#i-check"/></svg>Panjang <b>1,47–3,22 m</b></span></div>
       </div>
       <div class="cr" id="cRes" aria-live="polite">
         <div class="cr-e" id="cEmpty"><svg><use href="#i-calc"/></svg><b>Hasilnya muncul di sini</b><span>Isi ukurannya dulu, lalu tekan Hitung perkiraan.</span></div>
@@ -1206,8 +1206,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeForm()}
 
 function openWA(m){var url='https://wa.me/'+WA+'?text='+encodeURIComponent(m),w=window.open(url,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=url}
 /* ===================== KALKULATOR KEBUTUHAN ===================== */
-/* Citicon: harga sampai lokasi dikirim admin. Panel lantai CITICON panjang 1,47–3,97 m (tabel pabrik). */
-var PMIN=1.47,PMAX=3.97;
+/* Citicon: harga sampai lokasi dikirim admin. Panel lantai CITICON panjang 1,47–3,22 m (sesuai product card). */
+var PMIN=1.47,PMAX=3.22;
 (function(){var root=$('#calc');if(!root)return;
   var C={prod:'bata',tebal:'100',done:false,res:null},KB=$('#cKab'),KL=$('#cKabL'),KC=$('#cKec'),out=$('#cOut'),wa=$('#cWa');
   /* lokasi: sama seperti form WA (cari kabupaten/kota + kecamatan) */
@@ -1252,7 +1252,7 @@ var PMIN=1.47,PMAX=3.97;
         row('Panjang panel','mengikuti bentang balok','±'+n(pl,2)+' m')+
         row('Jumlah panel','lebar 60 cm per lembar','±'+r.lembar+' lembar')+
         row('Volume','tebal 12,5 cm','±'+n(r.vol,2)+' m³')+'</div>'+
-        (r.bt>PMAX?'<p class="cnote">Bentangnya lebih dari 3,97 m (panel terpanjang), jadi perlu balok tengah. Admin bantu atur.</p>':(r.bt<PMIN?'<p class="cnote">Panel paling pendek 1,47 m. Admin bantu sesuaikan.</p>':''))+
+        (r.bt>PMAX?'<p class="cnote">Bentangnya lebih dari 3,22 m (panel terpanjang), jadi perlu balok tengah. Admin bantu atur.</p>':(r.bt<PMIN?'<p class="cnote">Panel paling pendek 1,47 m. Admin bantu sesuaikan.</p>':''))+
         '<div class="ctags">'+tag('#i-tool','Tanya juga jasa pasang')+tag('#i-check','Data pabrik CITICON')+'</div>'}
     out.innerHTML=h;out.hidden=false;out.classList.remove('stale');$('#cEmpty').hidden=true;wa.disabled=false;
     $('#cWaN').innerHTML='Admin balas dengan harga sampai lokasimu.';
