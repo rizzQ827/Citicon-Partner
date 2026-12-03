@@ -1327,11 +1327,12 @@ function indGo(i,o,now){if(!i||!o)return;var P=i.parentNode,bs=[].filter.call(P.
     T={x:o.offsetLeft,w:o.offsetWidth,y:o.offsetTop,h:o.offsetHeight},S=i.__c;
   function put(q){var L=Math.max(lo,q.x),R=Math.min(hi,q.x+q.w);if(R-L<q.w*.6){if(L===lo)R=L+q.w*.6;else L=R-q.w*.6}
     i.style.width=(R-L).toFixed(2)+'px';if(nav)i.style.height=q.h+'px';i.style.transform=nav?'translate('+L.toFixed(2)+'px,'+q.y+'px)':'translateX('+L.toFixed(2)+'px)';i.__c=q}
-  cancelAnimationFrame(i.__r);
+  var G=i.__t;if(!now&&i.__r&&G&&G.x===T.x&&G.w===T.w&&G.y===T.y)return;i.__t=T;
+  cancelAnimationFrame(i.__r);i.__r=0;
   if(now||!S||matchMedia('(prefers-reduced-motion: reduce)').matches||(S.x===T.x&&S.w===T.w&&S.y===T.y)){put(T);return}
   var F0={x:S.x,w:S.w,y:S.y,h:S.h},t0=performance.now();
-  (function fr(){var t=(performance.now()-t0)/1000,e=t>=.75?1:1-Math.exp(-6.5*t)*Math.cos(9*t);
-    put({x:F0.x+(T.x-F0.x)*e,w:F0.w+(T.w-F0.w)*e,y:F0.y+(T.y-F0.y)*e,h:F0.h+(T.h-F0.h)*e});if(e!==1)i.__r=requestAnimationFrame(fr)})()}
+  (function fr(){var t=(performance.now()-t0)/1000,e=t>=.5?1:1-Math.exp(-9.5*t)*Math.cos(12*t);
+    put({x:F0.x+(T.x-F0.x)*e,w:F0.w+(T.w-F0.w)*e,y:F0.y+(T.y-F0.y)*e,h:F0.h+(T.h-F0.h)*e});i.__r=e!==1?requestAnimationFrame(fr):0})()}
 function csInd(){var o=$('.cs button.on'),i=$('.cs-ind');if(!o||!i)return;indGo(i,o)}
   csInd();addEventListener('resize',csInd);document.fonts&&document.fonts.ready.then(csInd);
   function compute(){if(!C.kab||!C.kec)return{err:'Pilih kabupaten/kota dan kecamatan tujuan kirim dari daftar dulu ya.'};var k=C.kab;
