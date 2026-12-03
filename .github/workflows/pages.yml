@@ -27,5 +27,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website
+      # Bug GitHub (Nov 2026): deploy-pages kadang belum melihat artifact yg baru diupload.
+      # Yang diulang hanya langkah deploy (upload ulang bikin artifact dobel).
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 15
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        run: sleep 45
+      - id: deployment3
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v4
