@@ -1395,11 +1395,12 @@ function csInd(){var o=$('.cs button.on'),i=$('.cs-ind');if(!o||!i)return;indGo(
   try{CALC.set(o)}catch(e){}})();
 
 </script>
-<script>/* lindungi aset gambar: blok klik kanan (kecuali di kolom isian), drag gambar, Ctrl+S / Ctrl+U / Ctrl+P / devtools */
+<script>/* lindungi aset gambar: klik kanan di gambar/3D, drag gambar, Ctrl+S / Ctrl+P diblok. Klik kanan di bagian lain & inspect tetap bisa */
 (function(){function fld(t){return t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]')}
-document.addEventListener('contextmenu',function(e){if(!fld(e.target))e.preventDefault()},true);
+function pic(t){return t&&(/^(IMG|CANVAS|PICTURE|VIDEO|image)$/.test(t.nodeName)||(t.closest&&t.closest('figure,picture,.hstage,.stage,.pimg,.hcomp')))}
+document.addEventListener('contextmenu',function(e){if(pic(e.target)&&!fld(e.target))e.preventDefault()},true);
 document.addEventListener('dragstart',function(e){var t=e.target;if(t&&(t.nodeName==='IMG'||t.nodeName==='CANVAS'||t.nodeName==='PICTURE'||t.nodeName==='svg'||t.nodeName==='VIDEO'||(t.closest&&t.closest('picture,figure'))))e.preventDefault()},true);
-document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&(k==='s'||k==='u'||k==='p'))||(m&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(e.metaKey&&e.altKey&&(k==='i'||k==='j'||k==='c'||k==='u'))){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(m&&!e.shiftKey&&!e.altKey&&(k==='s'||k==='p')){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('copy',function(e){var s=getSelection&&getSelection();if(s&&s.rangeCount){var d=document.createElement('div');d.appendChild(s.getRangeAt(0).cloneContents());if(d.querySelector('img,svg,canvas,picture')){e.preventDefault();e.clipboardData&&e.clipboardData.setData('text/plain',s.toString())}}},true);
 })();</script>
 </body>
