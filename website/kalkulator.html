@@ -564,7 +564,12 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .rk .r b{display:block;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
 .rk .r button{flex:none;min-height:36px;padding:0 14px;border:1.5px solid rgba(23,23,26,.14);border-radius:999px;background:#fff;font:700 12.5px "Poppins","Poppins Fallback",sans-serif;color:var(--ink);cursor:pointer}
 .rk .r button:hover{border-color:var(--ink)}
-.ch.cc button{justify-content:center;text-align:center}
+.nm{display:flex;gap:8px}
+.nm .sp{position:relative;flex:none}
+.nm .sp svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--red);pointer-events:none}
+.fld .nm select{width:auto;min-width:112px;height:54px;padding:0 34px 0 40px;font-weight:700;background-position:right 11px center;background-size:18px}
+.fld .nm select:invalid,.fld .nm select:has(option[value=""]:checked){color:var(--mute);font-weight:500}
+.fld .nm input{flex:1;min-width:0;width:auto}
 .skip{display:block;margin:12px auto 0;border:0;background:none;font:600 13px "Poppins","Poppins Fallback",sans-serif;color:var(--mute);text-decoration:underline;cursor:pointer}
 
 /* ============ HP ============ */
@@ -1188,8 +1193,8 @@ var STEPS=[
    '<div class="fld kb-wrap"><span>Kecamatan</span><div class="kq"><svg><use href="#i-pin"/></svg><input id="fKec" type="text" autocomplete="off" placeholder="'+(F.kab?'Cari kecamatan di '+shortK(F.kab):'Pilih kabupaten / kota dulu')+'" value="'+(F.kab&&F.kec?F.kec:'')+'"'+(F.kab?'':' disabled')+' aria-controls="fKecL"></div><div class="kl" id="fKecL" role="listbox" hidden></div></div>'+
    nextBtn(F.kab&&F.kec))},
  function(){var ok=namaOk();return '<h3 id="fmQ" class="d">Atas nama siapa?</h3><p class="hint">Biar admin bisa menyapa dan mencatat pesananmu dengan benar.</p>'+
-   '<div class="fld"><span>Sapaan</span></div>'+chips([['Pak','Pak'],['Bu','Bu']],'sapa','cc')+
-   '<label class="fld"><span>Nama</span><input id="fNama" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="40" placeholder="Contoh: Budi Santoso" value="'+esc(F.nama||'')+'"></label>'+
+   '<div class="fld"><span>Nama</span><div class="nm"><div class="sp"><svg><use href="#i-user"/></svg><select id="fSapa" aria-label="Sapaan"><option value=""'+(F.sapa?'':' selected')+' disabled>Sapaan</option><option value="Pak"'+(F.sapa==='Pak'?' selected':'')+'>Pak</option><option value="Bu"'+(F.sapa==='Bu'?' selected':'')+'>Bu</option></select></div>'+
+   '<input id="fNama" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="40" placeholder="Nama lengkap" aria-label="Nama" value="'+esc(F.nama||'')+'"></div></div>'+
    '<small class="nerr" id="fNamaE" aria-live="polite" hidden>Nama minimal 2 huruf ya.</small>'+
    '<div id="fRk">'+(ok?rekapHTML(0):'')+'</div>'+
    sendBtn(ok)+'<p class="need" id="fNeed" aria-live="polite"'+(ok?' hidden':'')+'>'+needTxt()+'</p>'},
@@ -1203,8 +1208,7 @@ function drawStep(){
     /* bata: lanjut setelah pilih tebal. panel: jeda dulu supaya tidak lanjut kalau kepencet */
     clearTimeout(drawStep.t);
     if(step===0&&F.prod==='Panel Lantai'&&b.dataset.k==='prod'){var g=$('#fmBody [data-next]');g&&g.classList.add('cd');drawStep.t=setTimeout(function(){if(step===0&&F.prod==='Panel Lantai'&&$('#fm').classList.contains('on')){step++;drawStep()}},1200)}
-    else if(step===0&&b.dataset.k==='tebal'){step++;drawStep()}
-    else if(b.dataset.k==='sapa'){var ni=$('#fNama');if(ni&&!namaOk())ni.focus()}}});
+    else if(step===0&&b.dataset.k==='tebal'){step++;drawStep()}}});
   var bind=function(id,k){var el=$(id);if(el)el.addEventListener('input',function(){F[k]=el.value;var go=$('#fmBody [data-next]');if(go){var s=STEPS[step]();go.disabled=s.indexOf('data-next disabled')>-1}})};
   bind('#fLuasD','luasD');bind('#fLuasP','luasP');
   /* step 3: sapaan + nama wajib, rekap muncul setelah lengkap */
@@ -1212,6 +1216,7 @@ function drawStep(){
     var bindGo=function(){$$('#fRk [data-go]').forEach(function(b){b.onclick=function(){var t=+b.dataset.go;if(t===2){nm.focus();nm.select();return}step=t;drawStep()}})};
     var sync=function(){var ok=namaOk(),sd=$('#fSend'),nd=$('#fNeed');if(sd)sd.disabled=!ok;if(nd){nd.hidden=ok;nd.textContent=needTxt()}
       if(ok){var b=$('#fRkNama');if(b)b.textContent=F.sapa+' '+namaBersih();else{rk.innerHTML=rekapHTML(1);bindGo()}nm.classList.remove('bad');ne.hidden=true}else rk.innerHTML=''};
+    var sp=$('#fSapa');sp.addEventListener('change',function(){F.sapa=sp.value;sync();if(!namaOk())nm.focus()});
     nm.addEventListener('input',function(){F.nama=nm.value;sync()});
     nm.addEventListener('blur',function(){var bad=!!nm.value.trim()&&hurufNama()<2;nm.classList.toggle('bad',bad);ne.hidden=!bad;if(F.nama){var c=namaBersih();if(c!==nm.value){nm.value=c;F.nama=c}}});
     nm.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(namaOk())send();else nm.blur()}});
@@ -1231,7 +1236,7 @@ function drawStep(){
 }
 function send(){
   if(!namaOk()){step=2;drawStep();return}
-  var m='Halo Citicon Partner, saya '+namaBersih()+'.\nSaya mau tanya harga:'+'\n• Nama: '+F.sapa+' '+namaBersih()+'\n• Produk: '+F.prod+(F.tebal&&F.prod!=='Panel Lantai'?' tebal '+F.tebal:'')+(F.kirim==='loco'?'\n• Pengambilan: ambil sendiri di pabrik (loco)':'\n• Kirim ke: Kec. '+F.kec+', '+F.kab)+'\n\nMohon info harganya ya.';
+  var m='Halo Citicon Partner, saya '+F.sapa+' '+namaBersih()+'.\nSaya mau tanya harga:'+'\n• Produk: '+F.prod+(F.tebal&&F.prod!=='Panel Lantai'?' tebal '+F.tebal:'')+(F.kirim==='loco'?'\n• Pengambilan: ambil sendiri di pabrik (loco)':'\n• Kirim ke: Kec. '+F.kec+', '+F.kab)+'\n\nMohon info harganya ya.';
   try{if(typeof trackWhatsAppConversion==='function')trackWhatsAppConversion('form-'+(from||'umum'));if(typeof gtag==='function')gtag('event','wa_form_kirim',{cta_lokasi:from||'umum',produk:F.prod,kota_kirim:F.kab})}catch(e){}
   openWA(m);closeForm();
 }
