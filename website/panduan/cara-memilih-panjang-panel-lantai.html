@@ -2,12 +2,14 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<!-- Halaman panduan: dibuat oleh seo-geo/build_seo.py + tpl_panduan.py. Ubah sumbernya, jangan file ini. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cara Menghitung Panel Lantai: Panjang, Jumlah Lembar &amp; Contoh | Citicon Partner</title>
 <meta name="description" content="Cara menentukan panjang panel lantai dari jarak as balok, menghitung jumlah lembar, dan apa yang dilakukan kalau bentang lebih dari 3,22 m. Lengkap dengan contoh.">
 <link rel="canonical" href="https://citicon-partner.com/panduan/cara-memilih-panjang-panel-lantai">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#0F1813">
+<meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
 <meta property="og:type" content="article">
@@ -19,7 +21,7 @@
 <meta property="og:image" content="https://citicon-partner.com/assets/og-image.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-04">
-<meta property="article:modified_time" content="2026-12-04">
+<meta property="article:modified_time" content="2026-12-06">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <script type="application/ld+json">
@@ -30,7 +32,7 @@
  "description": "Cara menentukan panjang panel lantai dari jarak as balok, menghitung jumlah lembar, dan apa yang dilakukan kalau bentang lebih dari 3,22 m. Lengkap dengan contoh.",
  "inLanguage": "id-ID",
  "datePublished": "2026-12-04",
- "dateModified": "2026-12-04",
+ "dateModified": "2026-12-06",
  "mainEntityOfPage": "https://citicon-partner.com/panduan/cara-memilih-panjang-panel-lantai",
  "image": "https://citicon-partner.com/assets/og-image.jpg?v=3",
  "author": {
@@ -65,6 +67,12 @@
   {
    "@type": "ListItem",
    "position": 2,
+   "name": "Panduan",
+   "item": "https://citicon-partner.com/panduan/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
    "name": "Cara Memilih Panjang Panel Lantai dan Menghitung Jumlahnya",
    "item": "https://citicon-partner.com/panduan/cara-memilih-panjang-panel-lantai"
   }
@@ -111,75 +119,256 @@
  ]
 }
 </script>
-
 <style>
+@font-face{font-family:'Poppins Fallback';src:local('Arial'),local('ArialMT'),local('Roboto'),local('Liberation Sans');size-adjust:112.16%;ascent-override:93.62%;descent-override:31.21%;line-gap-override:8.92%}
 :root{--spring:cubic-bezier(.34,1.56,.64,1);--spring2:cubic-bezier(.3,1.3,.6,1);--out:cubic-bezier(.2,.8,.2,1);--ink:#17171A;--paper:#F3F1EC;--card:#fff;--sand:#E9E4DA;--mute:#5A5A62;--dark:#0F1813;--soft:#C9C9CF;--yellow:#D9D23B;--red:#0E7A3E;--line:rgba(23,23,26,.1)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Poppins",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.7;font-size:16.5px}
-a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1.5px}
-.wrap{max-width:780px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{max-width:1100px;display:flex;align-items:center;gap:18px;height:66px}
-.top img{height:34px;width:auto;display:block}
-.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14.5px;font-weight:600}
-.top nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:700;text-decoration:none;padding:11px 18px;font-size:14.5px;line-height:1}
-.btn svg{width:20px;height:20px;fill:currentColor}
-.btn-red{background:var(--red);color:#fff}
-.btn-y{background:var(--yellow);color:var(--ink)}
-.crumb{font-size:13.5px;color:var(--mute);margin:34px 0 0}.crumb a{color:var(--mute)}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:14px 0 0;text-wrap:balance}
-.lead{font-size:18.5px;color:var(--mute);margin:16px 0 0}
-.meta{font-size:13.5px;color:var(--mute);margin:14px 0 0}
-.ans{margin:30px 0 0;background:var(--card);border-radius:22px;padding:22px 24px;border:1px solid var(--line);box-shadow:inset 5px 0 0 var(--yellow)}
-.ans b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.ans p{margin:0}
-article h2{font-size:clamp(23px,3.2vw,29px);line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:46px 0 0}
-article p,article li{color:#2b2b31}
-article ul,article ol{padding-left:22px}article li{margin:8px 0}
-ol.steps{list-style:none;counter-reset:s;padding:0}
-ol.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 62px;background:var(--card);border-radius:18px;margin:10px 0;border:1px solid var(--line)}
-ol.steps li:before{content:counter(s);position:absolute;left:16px;top:15px;width:32px;height:32px;border-radius:10px;background:var(--ink);color:var(--yellow);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
-.tbl{overflow-x:auto;margin:18px 0 0;border-radius:18px;border:1px solid var(--line);background:var(--card)}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--sand);font-weight:700}tr:last-child td{border-bottom:0}
-td:first-child{font-weight:600}
-.src{font-size:13.5px;color:var(--mute)}
-.faq{margin:50px 0 0}
-.faq details{background:var(--card);border-radius:18px;margin:10px 0;border:1px solid var(--line)}
-.faq summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";float:right;font-weight:800;margin-left:12px}
-.faq details[open] summary:after{content:"–"}
-.faq details p{margin:0;padding:0 20px 18px;color:#2b2b31}
-.cta{margin:50px 0 0;background:var(--dark);color:#fff;border-radius:28px;padding:30px 28px}
-.cta h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.2;letter-spacing:-.02em;font-weight:800;color:#fff}
-.cta p{color:#d9d9de;margin:10px 0 20px}
-.cta .row{display:flex;flex-wrap:wrap;gap:10px}
-.rel{margin:40px 0 0;font-size:15px}.rel b{display:block;margin-bottom:6px}
-.rel a{display:inline-block;margin:4px 14px 4px 0}
-footer{margin:70px 0 0;padding:34px 0 46px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-footer .wrap{max-width:1100px;display:flex;flex-wrap:wrap;gap:26px 46px}
-footer div{display:flex;flex-direction:column;gap:6px}footer small{font-weight:700;color:var(--ink);font-size:13.5px}
-footer a{color:var(--mute);text-decoration:none}
-@media (max-width:640px){.top nav .hide-s{display:none}.top img{height:30px}body{font-size:16px}.cta{padding:24px 20px;border-radius:22px}ol.steps li{padding:14px 14px 14px 56px}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:focus{outline:none}:focus-visible{outline:2.5px solid var(--yellow);outline-offset:3px}
+html{scroll-padding-top:100px;scrollbar-color:var(--red) var(--paper);-webkit-text-size-adjust:100%}
+::selection{background:var(--yellow);color:var(--ink)}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:var(--red);border-radius:99px;border:2px solid var(--paper)}
+@media (min-width:1200px){html{zoom:.9}}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Poppins","Poppins Fallback",sans-serif;-webkit-font-smoothing:antialiased;-webkit-touch-callout:none}
+a{color:inherit}img{max-width:100%;display:block;-webkit-user-drag:none}button{font-family:inherit}
+svg{fill:currentColor}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.d{font-weight:800;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .5s var(--spring),box-shadow .3s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active,.burger:active,.q:active i{transform:scale(.94);transition-duration:.12s}
+.btn svg{width:24px;height:24px;flex:none}
+.btn-red{background:var(--red);color:#fff}.btn-white{background:#fff;color:var(--ink)}.btn-ink{background:var(--ink);color:#fff}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(23,23,26,.18)}
+.btn-soft-d{background:rgba(255,255,255,.1);color:#fff}
+.btn-red svg{transition:transform .5s var(--spring)}.btn-red:hover svg{transform:rotate(-10deg) scale(1.12)}
+.rvjs .rv{opacity:0;transform:translateY(30px) scale(.985)}
+.rvjs .rv.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .9s var(--spring2) var(--d,0s)}
+
+/* NAV (sama dengan beranda) */
+.nav{position:sticky;top:14px;z-index:20;padding:0 14px;margin-top:14px}
+.nav-in{position:relative;max-width:1212px;margin:0 auto;display:flex;align-items:center;gap:20px;height:66px;padding:0 10px 0 24px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(23,23,26,.06),0 10px 30px -12px rgba(23,23,26,.18)}
+.nav-logo{height:32px;width:auto}
+.nav-links{position:relative;display:flex;gap:2px;margin-left:auto;font-weight:600;font-size:14.5px}
+.nav-links a{position:relative;z-index:1;text-decoration:none;color:var(--mute);padding:9px 13px;border-radius:999px;transition:background .2s,color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.on{background:var(--ink);color:#fff}
+.nav-links .ni{display:none}
+.nav .btn{min-height:46px;padding:0 20px;font-size:15px}
+.prog{position:absolute;left:26px;right:26px;bottom:0;height:2.5px;border-radius:3px;overflow:hidden;pointer-events:none}
+.prog i{display:block;height:100%;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--paper);margin-left:auto;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--ink);cursor:pointer;transition:transform .5s var(--spring),background .25s,color .25s}
+.burger span{display:block;width:18px;height:2.2px;border-radius:2px;background:currentColor;transition:transform .55s var(--spring),opacity .2s,width .4s var(--spring)}
+.burger span:nth-child(2){width:12px;align-self:center;transform:translateX(3px)}
+.nav.open .burger{background:var(--ink);color:#fff}
+.nav.open .burger span:nth-child(1){transform:translateY(6.2px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0;transform:translateX(3px) scaleX(.2)}
+.nav.open .burger span:nth-child(3){transform:translateY(-6.2px) rotate(-45deg)}
+
+/* HERO artikel */
+.ph{position:relative;margin:-80px 14px 0;padding:150px 0 72px;border-radius:0 0 40px 40px;background:var(--dark);color:#fff;overflow:hidden;isolation:isolate}
+.ph::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 75% at 88% 18%,color-mix(in srgb,var(--red) 38%,transparent),transparent 70%),radial-gradient(40% 60% at 6% 100%,rgba(255,255,255,.05),transparent 70%)}
+.ph::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 90% at 80% 30%,#000,transparent 75%);mask-image:radial-gradient(70% 90% at 80% 30%,#000,transparent 75%)}
+.ph .wmb{position:absolute;right:calc(-1*clamp(40px,6vw,120px));top:50%;width:clamp(300px,34vw,520px);height:clamp(300px,34vw,520px);transform:translateY(-46%) rotate(-12deg);color:#fff;opacity:.045;pointer-events:none;z-index:-1}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 22px;padding:0;list-style:none;font-size:13.5px;font-weight:500;color:var(--soft)}
+.crumb a{text-decoration:none;color:var(--soft)}.crumb a:hover{color:#fff}
+.crumb li+li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-right:1.6px solid currentColor;border-top:1.6px solid currentColor;transform:rotate(45deg) translateY(-1px);opacity:.6}
+.crumb li[aria-current]{color:#fff;opacity:.75;max-width:42ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eyebrow{position:relative;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.08);color:#E6E6EA}
+.eyebrow b{display:inline-flex;align-items:center;gap:5px;background:var(--yellow);color:var(--ink);border-radius:999px;padding:3px 9px 3px 6px;font-size:11px;font-weight:800}
+.eyebrow b svg{width:14px;height:14px}
+.ph h1{font-size:clamp(34px,4.4vw,60px);margin:22px 0 0;max-width:19ch}
+.ph h1 em{font-style:normal;color:var(--yellow)}
+.ph .lead{margin:20px 0 0;font-size:19px;line-height:1.6;max-width:44ch;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;font-size:13.5px;color:var(--soft)}
+.chips span{display:inline-flex;align-items:center;gap:7px}.chips svg{width:16px;height:16px;color:var(--yellow)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@keyframes ntf{0%{opacity:0;transform:translateY(-34px) scale(.4);clip-path:inset(0 calc(100% - 30px) 0 0 round 999px)}28%{opacity:1;transform:translateY(3px) scale(1.12);clip-path:inset(0 calc(100% - 30px) 0 0 round 999px)}40%{transform:none;clip-path:inset(0 calc(100% - 30px) 0 0 round 999px)}78%{clip-path:inset(0 -2% 0 0 round 999px)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 999px)}}
+@keyframes ntfI{0%{transform:rotate(-200deg) scale(0)}100%{transform:none}}
+@keyframes up{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
+.ph .eyebrow{animation:ntf 1.05s .15s cubic-bezier(.2,.9,.25,1) both}.ph .eyebrow b svg{animation:ntfI .7s .25s var(--spring) both}
+.ph .crumb,.ph h1,.ph .lead,.ph .chips,.ph .cta-row,.ph .hub-n{animation:up .8s var(--spring2) both}
+.ph .crumb{animation-delay:.05s}.ph h1{animation-delay:.3s}.ph .lead{animation-delay:.38s}.ph .chips{animation-delay:.44s}.ph .cta-row,.ph .hub-n{animation-delay:.5s}
+
+/* ISI */
+.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:start;margin-top:64px}
+.art{min-width:0;max-width:760px;font-size:17px;line-height:1.75;color:#2B2B31}
+.ans{position:relative;margin:0;background:var(--card);border-radius:28px;padding:26px 28px 26px;box-shadow:0 18px 40px -28px rgba(23,23,26,.35)}
+.ans .tg{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;padding:4px 11px 4px 6px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.02em}
+.ans .tg svg{width:15px;height:15px}
+.ans p{margin:0;color:var(--ink);font-size:17.5px;line-height:1.7}
+.art h2{font-size:clamp(25px,2.6vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin:64px 0 0;text-wrap:balance;scroll-margin-top:100px}
+.art h3{font-size:19px;font-weight:700;color:var(--ink);margin:30px 0 0}
+.art p{margin:16px 0 0}
+.art b,.art strong{color:var(--ink)}
+.art a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:3px;transition:background .2s}
+.art a:hover{background:color-mix(in srgb,var(--yellow) 35%,transparent)}
+.art ul{list-style:none;padding:0;margin:18px 0 0}
+.art ul li{position:relative;padding-left:32px;margin:12px 0}
+.art ul li::before{content:"";position:absolute;left:4px;top:.62em;width:14px;height:8px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg) translateY(-50%);border-radius:1px}
+.art ol:not(.steps){padding-left:0;margin:18px 0 0;list-style:none;counter-reset:o}
+.art ol:not(.steps) li{counter-increment:o;position:relative;padding-left:40px;margin:14px 0}
+.art ol:not(.steps) li::before{content:counter(o);position:absolute;left:0;top:.15em;width:27px;height:27px;border-radius:50%;background:var(--sand);color:var(--ink);font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:22px 0 0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;position:relative;padding:20px 22px 20px 76px;background:var(--card);border-radius:22px;margin:0}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:20px;top:19px;width:40px;height:40px;border-radius:13px;background:var(--ink);color:var(--yellow);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14.5px}
+ol.steps li b:first-child{display:block;font-size:17px;margin-bottom:2px}
+.tbl{overflow-x:auto;margin:22px 0 0;border-radius:22px;background:var(--card);-webkit-overflow-scrolling:touch}
+.tbl table{border-collapse:collapse;width:100%;min-width:540px;font-size:15px;line-height:1.5}
+.tbl th,.tbl td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.tbl tr:last-child td{border-bottom:0}.tbl td:first-child{font-weight:700;color:var(--ink)}
+.tbl tbody tr:nth-child(even) td{background:rgba(233,228,218,.35)}
+.src{font-size:13.5px;color:var(--mute);line-height:1.6}
+.note{margin:22px 0 0;padding:18px 20px;border-radius:20px;background:var(--sand);font-size:15.5px;color:var(--ink)}
+.faq{margin:72px 0 0}
+.faq h2{margin:0 0 18px}
+.qas{display:grid;gap:10px}
+.qa{border-radius:22px;background:#fff;padding:0 24px;transition:box-shadow .3s}
+.qa.open{box-shadow:0 14px 30px -20px rgba(23,23,26,.35)}
+.q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding:16px 0;background:none;border:0;cursor:pointer;text-align:left;font:700 16.5px/1.4 "Poppins","Poppins Fallback",sans-serif;color:var(--ink)}
+.q i{width:34px;height:34px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .6s var(--spring),background .25s,color .25s}
+.q i svg{width:18px;height:18px}
+.qa.open .q i{background:var(--ink);color:#fff;transform:rotate(45deg)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--out)}
+.a>div{overflow:hidden;min-height:0}
+.a p{margin:0;padding:0 0 22px;font-size:16px;line-height:1.7;color:var(--mute);max-width:62ch;opacity:0;transform:translateY(-10px);transition:opacity .3s ease,transform .6s var(--spring)}
+.qa.open .a{grid-template-rows:1fr}.qa.open .a p{opacity:1;transform:none;transition-delay:.06s}
+
+/* SAMPING (desktop) */
+.side{position:sticky;top:104px;display:grid;gap:14px}
+.toc{background:var(--card);border-radius:24px;padding:20px 12px 14px}
+.toc small{display:block;padding:0 12px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.toc a{position:relative;display:block;padding:9px 12px 9px 26px;border-radius:14px;font-size:14px;line-height:1.4;font-weight:500;color:var(--mute);text-decoration:none;transition:background .2s,color .2s}
+.toc a::before{content:"";position:absolute;left:12px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:currentColor;opacity:.35;transition:transform .4s var(--spring),opacity .2s,background .2s}
+.toc a:hover{color:var(--ink)}
+.toc a.on{background:var(--paper);color:var(--ink);font-weight:700}.toc a.on::before{background:var(--red);opacity:1;transform:scale(1.4)}
+.mini{border-radius:24px;padding:22px;background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.mini b{display:block;font-size:17px;line-height:1.3}
+.mini p{margin:8px 0 16px;font-size:14px;line-height:1.55;color:var(--soft)}
+.mini .btn{width:100%;min-height:48px;font-size:15px;padding:0 16px}
+.mini .btn+.btn{margin-top:8px}
+
+/* PENUTUP (sama dengan blok kontak beranda) */
+.close{margin:110px 14px 0;border-radius:40px;background:var(--red);color:#fff;overflow:hidden;position:relative;isolation:isolate}
+.close .wrap{padding-top:72px;padding-bottom:72px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.close h2{font-size:clamp(30px,3.6vw,50px);margin:0}
+.close .lead{margin:18px 0 0;font-size:18px;line-height:1.6;color:rgba(255,255,255,.95);max-width:44ch}
+.close .cta-row{margin-top:0;flex-direction:column;align-items:stretch;justify-self:end;width:min(100%,400px)}
+.close .wmc{position:absolute;right:-60px;bottom:-90px;width:340px;height:340px;color:#fff;opacity:.08;transform:rotate(-12deg);z-index:-1;pointer-events:none}
+.ck{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;font-weight:600}
+.ck li{display:inline-flex;align-items:center;gap:7px}.ck svg{width:16px;height:16px;color:#fff;opacity:.9}
+
+/* PANDUAN LAIN */
+.more{margin-top:96px}
+.more h2{font-size:clamp(26px,3vw,40px);margin:0}
+.more .sub{margin:12px 0 0;font-size:17px;line-height:1.6;color:var(--mute);max-width:52ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;min-height:190px;padding:24px;border-radius:28px;background:var(--card);text-decoration:none;color:var(--ink);transition:transform .6s var(--spring),box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(23,23,26,.4)}
+.card .ic{width:46px;height:46px;border-radius:15px;background:var(--paper);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.card .ic svg{width:23px;height:23px}
+.card:hover .ic{background:var(--ink);color:var(--yellow)}
+.card b{font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.card span{font-size:14.5px;line-height:1.55;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
+.card .go svg{width:16px;height:16px;transition:transform .5s var(--spring)}
+.card:hover .go svg{transform:translateX(4px)}
+.hub-n{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hub-n span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px;font-weight:600}
+.hub-n svg{width:17px;height:17px;color:var(--yellow)}
+
+/* FOOTER & DOCK (sama dengan beranda) */
+.foot{padding:56px 0 48px;font-size:15px;color:var(--mute);margin-top:40px}
+.foot-top{display:flex;flex-wrap:wrap;gap:28px 56px;justify-content:space-between;align-items:flex-start}
+.foot-top img{height:30px;width:auto}
+.foot-top p{margin:14px 0 0;max-width:42ch;line-height:1.6}
+.foot-links{display:flex;gap:56px;flex-wrap:wrap}
+.foot-links div{display:flex;flex-direction:column;gap:10px}
+.foot-links small{font-size:13px;font-weight:700;color:var(--ink)}
+.foot-links a{text-decoration:none}.foot-links a:hover{color:var(--ink)}
+.foot-bot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.dock{display:none}
+
+@media (max-width:1100px){.body{grid-template-columns:minmax(0,1fr) 260px;gap:40px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .wrap{padding:0 18px}
+  .nav{top:10px;padding:0 10px;margin-top:10px}
+  .nav-in{height:58px;padding:0 6px 0 18px;gap:10px}
+  .nav-logo{height:26px}
+  .nav .btn{display:none}.burger{display:flex}
+  .prog{left:20px;right:20px}
+  .nav-links{display:flex;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:2px;padding:8px;border-radius:24px;background:#fff;box-shadow:0 18px 40px -14px rgba(23,23,26,.35);font-size:16px;visibility:hidden;opacity:0;transform:translateY(-12px) scale(.94);transform-origin:90% 0;transition:opacity .22s ease,transform .5s var(--spring),visibility 0s linear .5s}
+  .nav.open .nav-links{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease,transform .6s var(--spring),visibility 0s}
+  .nav-links a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;color:var(--ink);opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .5s var(--spring),background .2s,color .2s}
+  .nav.open .nav-links a{opacity:1;transform:none}
+  .nav.open .nav-links a:nth-child(2){transition-delay:.03s}.nav.open .nav-links a:nth-child(3){transition-delay:.06s}.nav.open .nav-links a:nth-child(4){transition-delay:.09s}.nav.open .nav-links a:nth-child(5){transition-delay:.12s}.nav.open .nav-links a:nth-child(6){transition-delay:.15s}.nav.open .nav-links a:nth-child(7){transition-delay:.18s}.nav.open .nav-links a:nth-child(8){transition-delay:.21s}
+  .nav-links .ni{display:block;width:22px;height:22px;padding:7px;box-sizing:content-box;border-radius:11px;background:var(--paper);color:var(--ink);flex:none}
+  .nav-links a.on .ni{background:rgba(255,255,255,.12);color:var(--yellow)}
+  .ph{margin:-68px 10px 0;padding:112px 0 48px;border-radius:0 0 32px 32px}
+  .ph .wmb{display:none}
+  .body{grid-template-columns:minmax(0,1fr);margin-top:28px}
+  .side{display:none}
+  .close{margin:80px 10px 0;border-radius:32px}
+  .close .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:52px;padding-bottom:52px}
+  .close .cta-row{justify-self:stretch;width:100%}
+  .more{margin-top:72px}
+  .foot{padding:44px 0 120px}.foot-links{gap:36px}
+  .dock{display:grid;grid-template-columns:auto minmax(0,1fr);position:fixed;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));z-index:25;gap:8px;padding:8px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px -12px rgba(23,23,26,.35);transform:translate3d(0,140%,0);transition:transform .45s var(--spring2);will-change:transform}
+  .dock.on{transform:translate3d(0,0,0)}
+  .dock .btn{min-width:0;overflow:hidden;min-height:50px;font-size:clamp(13px,3.9vw,15px);padding:0 clamp(12px,3.6vw,18px);gap:clamp(6px,1.8vw,9px)}
+  .dock .btn svg{width:20px;height:20px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .ph h1{font-size:clamp(29px,8.4vw,38px);margin-top:18px}
+  .ph .lead{font-size:16px;margin-top:14px}
+  .crumb{font-size:12.5px;margin-bottom:18px}.crumb li[aria-current]{max-width:22ch}
+  .eyebrow{font-size:11px;padding:4px 11px 4px 4px;gap:6px}.eyebrow b{font-size:10px;padding:3px 8px 3px 5px}.eyebrow b svg{width:12px;height:12px}
+  .chips{font-size:12.5px;gap:6px 14px;margin-top:16px}
+  .cta-row{gap:8px;margin-top:22px}
+  .cta-row .btn{min-height:50px;padding:0 clamp(12px,3.8vw,18px);font-size:clamp(13px,4vw,15px);gap:8px;flex:1 1 auto}
+  .cta-row .btn svg{width:20px;height:20px}
+  .art{font-size:16px;line-height:1.72}
+  .ans{border-radius:22px;padding:20px 18px}.ans p{font-size:16px}
+  .art h2{font-size:clamp(22px,6.4vw,27px);margin-top:48px}
+  ol.steps li{padding:16px 16px 16px 62px;border-radius:18px}ol.steps li::before{left:14px;top:15px;width:34px;height:34px;border-radius:11px;font-size:13px}
+  .tbl{border-radius:18px;margin-left:-2px;margin-right:-2px}.tbl table{font-size:14px}.tbl th,.tbl td{padding:12px 14px}
+  .faq{margin-top:56px}.qa{padding:0 18px;border-radius:18px}.q{font-size:15px;min-height:60px}.a p{font-size:15px}
+  .close h2{font-size:clamp(27px,7.6vw,34px)}.close .lead{font-size:16px}
+  .close .cta-row .btn{flex:1 1 100%}
+  .cards{grid-template-columns:minmax(0,1fr);gap:10px}.card{min-height:0;padding:20px;border-radius:22px}
+}
+@media (max-width:400px){.crumb li[aria-current]{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rvjs .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a href="/" aria-label="Citicon Partner, beranda"><img src="/assets/images/citicon-partner-logo.svg?v=2" alt="Citicon Partner" width="150" height="34"></a>
-<nav aria-label="Menu"><a class="hide-s" href="/">Beranda</a><a class="hide-s" href="/kalkulator">Kalkulator</a><a class="btn btn-red" href="https://wa.me/628113237070?text=Halo%2C%20saya%20baca%20panduan%20%22Cara%20Memilih%20Panjang%20Panel%20Lantai%20dan%20Menghitung%20Jumlahnya%22%20di%20web.%20Mau%20tanya%20harga%20sampai%20lokasi." target="_blank" rel="noopener" data-wa="panduan-atas"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Chat WhatsApp</a></nav>
-</div></header>
-<main class="wrap">
-<p class="crumb"><a href="/">Beranda</a> › Panduan</p>
-<h1>Cara memilih panjang panel lantai dan menghitung jumlahnya.</h1>
-<p class="lead">Cukup dua ukuran: jarak as balok ke as balok di sisi pendek dan di sisi panjang.</p>
-<p class="meta">Ditulis tim Citicon Partner · Diperbarui <time datetime="2026-12-04">4 Desember 2026</time></p>
-<div class="ans"><b>Jawaban singkat</b><p>Ukur lantai dari as balok ke as balok. Sisi yang lebih pendek adalah bentang, dan itulah panjang panel yang dipilih (tersedia 1,47 sampai 3,22 m). Jumlah lembar sama dengan sisi yang lebih panjang dibagi 0,6 m (lebar panel), dibulatkan ke atas. Contoh lantai 3 × 6 m butuh 10 lembar panel panjang sekitar 3 m.</p></div>
-<article>
-<h2>Langkah menghitung</h2>
-<ol class="steps">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><g fill="currentColor"><path d="M3 13h1v7c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h1c.4 0 .77-.24.92-.62.15-.37.07-.8-.22-1.09l-8.99-9a.996.996 0 0 0-1.41 0l-9.01 9c-.29.29-.37.72-.22 1.09s.52.62.92.62Zm7 7v-5h4v5zm2-15.59 6 6V20h-2v-5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v5H6v-9.59z"/></g></symbol><symbol id="i-cube" viewBox="0 0 24 24"><g fill="currentColor"><path d="M3 16c0 .34.18.67.47.85l8 5a1.01 1.01 0 0 0 1.06 0l8-5c.29-.18.47-.5.47-.85V8c0-.34-.18-.67-.47-.85l-8-5c-.32-.2-.74-.2-1.06 0l-8 5c-.29.18-.47.5-.47.85zm2-6.53 6 3.6v6.13l-6-3.75zm8 9.73v-6.13l6-3.6v5.98zM12 4.18l5.84 3.65-5.84 3.5-5.84-3.5z"/></g></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><g fill="currentColor"><path d="m19,9h-5V3c0-.43-.28-.82-.69-.95-.41-.13-.86.01-1.12.36L4.19,13.41c-.22.3-.25.71-.08,1.04.17.34.52.55.89.55h5v6c0,.43.28.82.69.95.1.03.21.05.31.05.31,0,.62-.15.81-.41l8-11c.22-.3.25-.71.08-1.04-.17-.34-.52-.55-.89-.55Zm-7,8.92v-3.92c0-.55-.45-1-1-1h-4.04l5.04-6.92v3.92c0,.55.45,1,1,1h4.04l-5.04,6.92Z"/></g></symbol><symbol id="i-staro" viewBox="0 0 24 24"><g fill="currentColor"><path d="m4.83 12.49 2.04 1.83-.83 2.9-1 3.5c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02l3-2L12 18.19l2.45 1.63 3 2a.988.988 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1-3.5-.83-2.9 2.04-1.83 2.5-2.25c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-3.15-.25-2.56-.2-2.47-5.46a.998.998 0 0 0-1.82 0L8.61 8.05l-2.56.2-3.15.25c-.4.03-.74.3-.87.68s-.02.8.28 1.06l2.5 2.25Zm1.39-2.25 2.52-.2.62-.05.59-.05.84-1.86 1.2-2.66 1.2 2.66.84 1.86.59.05.62.05 2.52.2.83.07-.77.69-2.5 2.25-.46.42.17.6 1.25 4.38-3.74-2.49-.55-.37-.55.37-3.74 2.49 1.25-4.38.17-.6-.46-.42L6.16 11l-.77-.69z"/></g></symbol><symbol id="i-help" viewBox="0 0 24 24"><path fill="currentColor" d="M11 15h2v2h-2zM9.53 8.03c-.66.66-1.03 1.54-1.03 2.47h2c0-.4.16-.78.44-1.06.57-.57 1.55-.57 2.12 0A1.499 1.499 0 0 1 12 12c-.55 0-1 .45-1 1v1h2v-.14c.55-.16 1.06-.46 1.47-.88.66-.66 1.03-1.54 1.03-2.47s-.36-1.81-1.03-2.47c-1.32-1.32-3.63-1.32-4.95 0Z"/><path fill="currentColor" d="M12 2C6.49 2 2 6.49 2 12c0 2.12.68 4.19 1.93 5.9l-1.75 2.53c-.21.31-.24.7-.06 1.03.17.33.51.54.89.54h9c5.51 0 10-4.49 10-10S17.51 2 12 2m0 18H4.91L6 18.43c.26-.37.23-.88-.06-1.22A7.98 7.98 0 0 1 4.01 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8Z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><g fill="currentColor"><path d="M18.07 22h.35c.47-.02.9-.26 1.17-.64l2.14-3.09c.23-.33.32-.74.24-1.14s-.31-.74-.64-.97l-4.64-3.09a1.47 1.47 0 0 0-.83-.25c-.41 0-.81.16-1.1.48l-1.47 1.59c-.69-.43-1.61-1.07-2.36-1.82-.72-.72-1.37-1.64-1.82-2.36l1.59-1.47c.54-.5.64-1.32.23-1.93L7.84 2.67c-.22-.33-.57-.57-.97-.64a1.455 1.455 0 0 0-1.13.24L2.65 4.41c-.39.27-.62.7-.64 1.17-.03.69-.16 6.9 4.68 11.74 4.35 4.35 9.81 4.69 11.38 4.69ZM6.88 10.05c-.16.15-.21.39-.11.59.05.09 1.15 2.24 2.74 3.84 1.6 1.6 3.75 2.7 3.84 2.75.2.1.44.06.59-.11l1.99-2.15 3.86 2.57-1.7 2.46c-1.16 0-6.13-.24-9.99-4.1S4 7.06 4 5.91l2.46-1.7 2.57 3.86-2.15 1.99Z"/></g></symbol><symbol id="i-wa" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M18.403 5.633A8.92 8.92 0 0 0 12.053 3c-4.948 0-8.976 4.027-8.978 8.977 0 1.582.413 3.126 1.198 4.488L3 21.116l4.759-1.249a9 9 0 0 0 4.29 1.093h.004c4.947 0 8.975-4.027 8.977-8.977a8.93 8.93 0 0 0-2.627-6.35m-6.35 13.812h-.003a7.45 7.45 0 0 1-3.798-1.041l-.272-.162-2.824.741.753-2.753-.177-.282a7.45 7.45 0 0 1-1.141-3.971c.002-4.114 3.349-7.461 7.465-7.461a7.41 7.41 0 0 1 5.275 2.188 7.42 7.42 0 0 1 2.183 5.279c-.002 4.114-3.349 7.462-7.461 7.462m4.093-5.589c-.225-.113-1.327-.655-1.533-.73s-.354-.112-.504.112-.58.729-.711.879-.262.168-.486.056-.947-.349-1.804-1.113c-.667-.595-1.117-1.329-1.248-1.554s-.014-.346.099-.458c.101-.1.224-.262.336-.393s.149-.224.224-.374.038-.281-.019-.393c-.056-.113-.505-1.217-.692-1.666-.181-.435-.366-.377-.504-.383a10 10 0 0 0-.429-.008.83.83 0 0 0-.599.28c-.206.225-.785.767-.785 1.871s.804 2.171.916 2.321 1.582 2.415 3.832 3.387c.536.231.954.369 1.279.473.537.171 1.026.146 1.413.089.431-.064 1.327-.542 1.514-1.066s.187-.973.131-1.067-.207-.151-.43-.263" clip-rule="evenodd"/></g></symbol><symbol id="i-calc" viewBox="0 0 24 24"><g fill="currentColor"><path d="m19,2H5c-1.1,0-2,.9-2,2v16c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V4c0-1.1-.9-2-2-2ZM5,20V4h14v16s-14,0-14,0Z"/><path d="M7 12H9V14H7z"/><path d="M7 16H9V18H7z"/><path d="M11 12H13V14H11z"/><path d="M7 6H17V10H7z"/><path d="M11 16H13V18H11z"/><path d="M15 12H17V18H15z"/></g></symbol><symbol id="i-plus" viewBox="0 0 24 24"><g fill="currentColor"><path d="M3 13h8v8h2v-8h8v-2h-8V3h-2v8H3z"/></g></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="currentColor"><path d="M6 13h8.09l-3.3 3.29 1.42 1.42 5.7-5.71-5.7-5.71-1.42 1.42 3.3 3.29H6z"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="currentColor"><path d="M9 15.59 4.71 11.3 3.3 12.71l5 5c.2.2.45.29.71.29s.51-.1.71-.29l11-11-1.41-1.41L9.02 15.59Z"/></g></symbol><symbol id="i-truck" viewBox="0 0 24 24"><g fill="currentColor"><path d="m19.1,7.8c-.38-.5-.97-.8-1.6-.8h-2.5v-1c0-1.1-.9-2-2-2H4c-1.1,0-2,.9-2,2v10c0,1.1.9,2,2,2,0,1.65,1.35,3,3,3s3-1.35,3-3h4c0,1.65,1.35,3,3,3s3-1.35,3-3c1.1,0,2-.9,2-2v-3.67c0-.43-.14-.86-.4-1.2l-2.5-3.33Zm-1.6,1.2l1.5,2h-4v-2h2.5Zm-10.5,10c-.55,0-1-.45-1-1,0-.17.05-.35.13-.5.37-.63,1.36-.63,1.73,0,0,0,0,0,0,0,.09.15.13.32.13.49,0,.55-.45,1-1,1Zm2.23-3s-.05-.05-.08-.07c-.06-.06-.12-.11-.17-.16-.12-.11-.25-.21-.38-.29-.07-.05-.14-.09-.22-.13-.15-.08-.3-.14-.45-.19-.07-.02-.14-.05-.21-.07-.23-.06-.47-.09-.72-.09s-.49.04-.72.09c-.07.02-.14.05-.21.07-.16.05-.31.11-.45.19-.07.04-.15.08-.22.13-.13.09-.26.18-.38.29-.06.05-.12.1-.18.16-.02.03-.05.04-.08.07h-.77V6h9s0,2,0,2v8h-3.77Zm7.77,3c-.55,0-1-.45-1-1,0-.17.05-.35.13-.5.37-.63,1.36-.63,1.73,0,0,0,0,0,0,0,.09.15.13.32.13.49,0,.55-.45,1-1,1Zm3-3h-.77s-.05-.05-.08-.07c-.06-.06-.12-.11-.17-.16-.12-.11-.25-.21-.38-.29-.07-.05-.14-.09-.22-.13-.15-.08-.3-.14-.45-.19-.07-.02-.14-.05-.21-.07-.23-.06-.47-.09-.72-.09s-.47.04-.7.09c-.06.01-.12.03-.18.05-.18.06-.36.13-.52.22-.04.02-.08.04-.12.06-.17.1-.33.21-.48.35v-2.76h5v3Z"/></g></symbol><symbol id="i-chev" viewBox="0 0 24 24"><g fill="currentColor"><path d="m12 15.41 5.71-5.7-1.42-1.42-4.29 4.3-4.29-4.3-1.42 1.42z"/></g></symbol><symbol id="i-seal" viewBox="0 0 24 24"><path fill="currentColor" d="M19 9.09V6c0-.55-.45-1-1-1h-3.09L12.7 2.79a.996.996 0 0 0-1.41 0L9.08 5H5.99c-.55 0-1 .45-1 1v3.09L2.78 11.3a.996.996 0 0 0 0 1.41l2.21 2.21v3.09c0 .55.45 1 1 1h3.09l2.21 2.21c.2.2.45.29.71.29s.51-.1.71-.29l2.21-2.21h3.09c.55 0 1-.45 1-1v-3.09l2.21-2.21a.996.996 0 0 0 0-1.41l-2.21-2.21Zm-8 6.33-2.71-2.71L9.7 11.3l1.29 1.29 3.29-3.29 1.41 1.41-4.71 4.71Z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2c-4.41 0-8 3.59-8 8-.03 6.44 7.12 11.6 7.42 11.82.17.12.38.19.58.19s.41-.06.58-.19c.3-.22 7.45-5.37 7.42-11.82 0-4.41-3.59-8-8-8m0 12c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4"/></g></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><g fill="currentColor"><path d="M22 7H2c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1h20c.55 0 1-.45 1-1V8c0-.55-.45-1-1-1m-1 8H3V9h2v3h2V9h2v4h2V9h2v3h2V9h2v4h2V9h2z"/></g></symbol><symbol id="i-tag" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.71 3.29A1 1 0 0 0 13 3H4c-.55 0-1 .45-1 1v9c0 .27.11.52.29.71l8 8c.2.2.45.29.71.29s.51-.1.71-.29l9-9a.996.996 0 0 0 0-1.41zM12 19.58l-7-7V4.99h7.59l7 7z"/><path d="M9 7c-1.11 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"/></g></symbol><symbol id="i-tool" viewBox="0 0 24 24"><g fill="currentColor"><path d="M20.71 6.04a.99.99 0 0 0-.9.27l-3.18 3.18-2.12-2.12 3.18-3.18a.98.98 0 0 0 .27-.9c-.07-.33-.29-.6-.6-.73A7.47 7.47 0 0 0 9.2 4.19a7.49 7.49 0 0 0-1.86 7.52L2.3 16.75c-.19.19-.29.44-.29.71s.11.52.29.71l3.54 3.54c.19.19.44.29.71.29s.52-.11.71-.29l5.04-5.04c2.64.82 5.53.12 7.52-1.86a7.47 7.47 0 0 0 1.63-8.16c-.13-.31-.4-.53-.73-.6Zm-2.32 7.34a5.51 5.51 0 0 1-5.98 1.2c-.37-.15-.8-.07-1.09.22l-4.78 4.78-2.12-2.12 4.78-4.78c.29-.29.37-.71.22-1.09a5.47 5.47 0 0 1 1.2-5.98 5.5 5.5 0 0 1 4.41-1.59l-2.65 2.65a.996.996 0 0 0 0 1.41l3.54 3.54c.19.19.44.29.71.29s.52-.11.71-.29l2.65-2.65c.16 1.61-.4 3.23-1.59 4.42Z"/></g></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9.40 2.60 L9.38 2.44 L9.34 2.29 L9.27 2.16 L9.17 2.03 L9.04 1.93 L8.91 1.86 L8.76 1.82 L8.60 1.80 L8.44 1.82 L8.29 1.86 L8.16 1.93 L8.03 2.03 L7.93 2.16 L7.86 2.29 L7.82 2.44 L7.80 2.60 L7.80 6.60 L5.00 6.60 L5.00 2.60 L4.98 2.44 L4.94 2.29 L4.87 2.16 L4.77 2.03 L4.64 1.93 L4.51 1.86 L4.36 1.82 L4.20 1.80 L4.04 1.82 L3.89 1.86 L3.76 1.93 L3.63 2.03 L3.53 2.16 L3.46 2.29 L3.42 2.44 L3.40 2.60 L3.40 6.60 L1.40 6.60 L1.24 6.62 L1.09 6.66 L0.96 6.73 L0.83 6.83 L0.73 6.96 L0.66 7.09 L0.62 7.24 L0.60 7.40 L0.62 7.56 L0.66 7.71 L0.73 7.84 L0.83 7.97 L0.96 8.07 L1.09 8.14 L1.24 8.18 L1.40 8.20 L3.40 8.20 L3.40 12.11 L5.00 11.05 L5.00 8.20 L7.80 8.20 L7.80 9.18 L11.67 6.60 L9.40 6.60ZM0.63 18.17 L0.71 18.44 L0.84 18.68 L1.01 18.89 L1.22 19.06 L1.46 19.19 L1.73 19.27 L2.00 19.30 L22.00 19.30 L22.27 19.27 L22.54 19.19 L22.78 19.06 L22.99 18.89 L23.16 18.68 L23.29 18.44 L23.37 18.17 L23.40 17.90 L23.40 6.40 L23.37 6.13 L23.29 5.86 L23.16 5.62 L22.99 5.41 L22.78 5.24 L22.54 5.11 L22.27 5.03 L22.00 5.00 L16.02 5.00 L15.75 5.03 L15.49 5.11 L15.25 5.24 L1.22 14.58 L1.01 14.76 L0.84 14.97 L0.71 15.21 L0.63 15.48 L0.60 15.75 L0.60 17.90Z"/></symbol><symbol id="i-bata" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8.10 4.50 L7.81 4.53 L7.53 4.61 L7.27 4.75 L7.04 4.94 L6.85 5.17 L6.71 5.43 L6.63 5.71 L6.60 6.00 L6.60 9.80 L6.63 10.09 L6.71 10.37 L6.85 10.63 L7.04 10.86 L7.27 11.05 L7.53 11.19 L7.81 11.27 L8.10 11.30 L15.90 11.30 L16.19 11.27 L16.47 11.19 L16.73 11.05 L16.96 10.86 L17.15 10.63 L17.29 10.37 L17.37 10.09 L17.40 9.80 L17.40 6.00 L17.37 5.71 L17.29 5.43 L17.15 5.17 L16.96 4.94 L16.73 4.75 L16.47 4.61 L16.19 4.53 L15.90 4.50ZM1.81 12.73 L1.53 12.81 L1.27 12.95 L1.04 13.14 L0.85 13.37 L0.71 13.63 L0.63 13.91 L0.60 14.20 L0.60 18.00 L0.63 18.29 L0.71 18.57 L0.85 18.83 L1.04 19.06 L1.27 19.25 L1.53 19.39 L1.81 19.47 L2.10 19.50 L9.90 19.50 L10.19 19.47 L10.47 19.39 L10.73 19.25 L10.96 19.06 L11.15 18.83 L11.29 18.57 L11.37 18.29 L11.40 18.00 L11.40 14.20 L11.37 13.91 L11.29 13.63 L11.15 13.37 L10.96 13.14 L10.73 12.95 L10.47 12.81 L10.19 12.73 L9.90 12.70 L2.10 12.70ZM13.81 12.73 L13.53 12.81 L13.27 12.95 L13.04 13.14 L12.85 13.37 L12.71 13.63 L12.63 13.91 L12.60 14.20 L12.60 18.00 L12.63 18.29 L12.71 18.57 L12.85 18.83 L13.04 19.06 L13.27 19.25 L13.53 19.39 L13.81 19.47 L14.10 19.50 L21.90 19.50 L22.19 19.47 L22.47 19.39 L22.73 19.25 L22.96 19.06 L23.15 18.83 L23.29 18.57 L23.37 18.29 L23.40 18.00 L23.40 14.20 L23.37 13.91 L23.29 13.63 L23.15 13.37 L22.96 13.14 L22.73 12.95 L22.47 12.81 L22.19 12.73 L21.90 12.70 L14.10 12.70Z"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><g fill="currentColor"><path d="m6.89 12.45 1.05-2.1 3.14 7.06c.16.36.52.59.91.59h.05c.41-.02.77-.29.9-.68l2.98-8.93 1.11 3.89c.12.43.52.73.96.73h4v-2h-3.25l-1.79-6.27c-.12-.42-.5-.72-.94-.73a.98.98 0 0 0-.97.68l-3.18 9.55L8.91 7.6c-.16-.35-.5-.58-.89-.59-.41-.04-.74.21-.92.55l-1.72 3.45H2v2h4c.38 0 .73-.21.89-.55Z"/></g></symbol><symbol id="i-weight" viewBox="0 0 24 24"><g fill="currentColor"><path d="m11.42,3.99l-5.43,5.43c-2.27,2.27-2.6,5.71-.93,8.11l-2.77,2.77,1.41,1.41,2.77-2.77c1,.7,2.19,1.06,3.4,1.06,1.67,0,3.39-.67,4.71-1.98l5.43-5.43c2.53-2.53,2.66-6.51.29-8.88-2.37-2.37-6.35-2.24-8.88.29Zm-4.02,6.84l5.43-5.43c1.48-1.48,3.64-1.79,5.24-.89l-11.56,11.56c-.9-1.6-.59-3.76.89-5.24Zm5.77,5.77c-1.48,1.48-3.64,1.79-5.24.89l3.49-3.49h4.35l-2.6,2.6Zm5.43-5.43l-.83.83h-4.35l6.07-6.07c.9,1.6.59,3.76-.89,5.24Z"/></g></symbol><symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M21 3h-7a2.98 2.98 0 0 0-2 .78A2.98 2.98 0 0 0 10 3H3a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h5.76c.54 0 1.07.22 1.45.6l1.08 1.1a1 1 0 0 0 1.42 0l1.08-1.1c.38-.38.9-.6 1.45-.6H21a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1ZM8.76 18H4V5h6a1 1 0 0 1 1 1v12.69A4.03 4.03 0 0 0 8.76 18ZM20 18h-4.76c-.8 0-1.57.24-2.24.69V6a1 1 0 0 1 1-1h6v13Z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm1-13h-2v6l5.2 3.1 1-1.6-4.2-2.5V7Z"/></symbol></svg>
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" aria-label="Citicon Partner, ke beranda"><img class="nav-logo" src="/assets/images/citicon-partner-logo.svg?v=2" alt="CITICON PARTNER" width="150" height="32"></a>
+    <nav class="nav-links" id="navLinks" aria-label="Menu utama"><a href="/"><svg class="ni"><use href="#i-home"/></svg>Beranda</a><a href="/#produk"><svg class="ni"><use href="#i-cube"/></svg>Produk</a><a href="/panduan/" class="on" aria-current="page"><svg class="ni"><use href="#i-book"/></svg>Panduan</a><a href="/#keunggulan"><svg class="ni"><use href="#i-bolt"/></svg>Keunggulan</a><a href="/#faq"><svg class="ni"><use href="#i-help"/></svg>FAQ</a><a href="/#kontak"><svg class="ni"><use href="#i-phone"/></svg>Kontak</a></nav>
+    <a class="btn btn-red" href="https://wa.me/628113237070?text=Halo%2C%20saya%20baca%20panduan%20%22Cara%20Memilih%20Panjang%20Panel%20Lantai%20dan%20Menghitung%20Jumlahnya%22%20di%20web.%20Mau%20tanya%20harga%20sampai%20lokasi." target="_blank" rel="noopener" data-wa="panduan-atas"><svg><use href="#i-wa"/></svg>Chat WhatsApp</a>
+    <button class="burger" type="button" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <span class="prog" aria-hidden="true"><i></i></span>
+  </div>
+</header>
+<section class="ph">
+  <svg class="wmb" aria-hidden="true"><use href="#i-ruler"/></svg>
+  <div class="wrap">
+    <ol class="crumb" aria-label="Breadcrumb"><li><a href="/">Beranda</a></li><li><a href="/panduan/">Panduan</a></li><li aria-current="page">Cara hitung panel lantai</li></ol>
+    <p class="eyebrow"><b><svg><use href="#i-book"/></svg>Panduan</b>Panel lantai &amp; bata ringan CITICON</p>
+    <h1 class="d">Cara memilih panjang panel lantai <em>dan menghitung jumlahnya.</em></h1>
+    <p class="lead">Cukup dua ukuran: jarak as balok ke as balok di sisi pendek dan di sisi panjang.</p>
+    <p class="chips"><span><svg><use href="#i-seal"/></svg>Ditulis tim Citicon Partner</span><span><svg><use href="#i-check"/></svg>Diperbarui <time datetime="2026-12-06">6 Desember 2026</time></span><span><svg><use href="#i-clock"/></svg>2 menit baca</span></p>
+    <div class="cta-row"><a class="btn btn-red" href="https://wa.me/628113237070?text=Halo%2C%20saya%20baca%20panduan%20%22Cara%20Memilih%20Panjang%20Panel%20Lantai%20dan%20Menghitung%20Jumlahnya%22%20di%20web.%20Mau%20tanya%20harga%20sampai%20lokasi." target="_blank" rel="noopener" data-wa="panduan-hero"><svg><use href="#i-wa"/></svg>Tanya harga sampai lokasi</a><a class="btn btn-soft-d" href="/kalkulator"><svg><use href="#i-calc"/></svg>Hitung kebutuhan</a></div>
+  </div>
+</section>
+<main class="wrap body">
+  <article class="art">
+    <div class="ans rv"><span class="tg"><svg><use href="#i-bolt"/></svg>Jawaban singkat</span><p>Ukur lantai dari as balok ke as balok. Sisi yang lebih pendek adalah bentang, dan itulah panjang panel yang dipilih (tersedia 1,47 sampai 3,22 m). Jumlah lembar sama dengan sisi yang lebih panjang dibagi 0,6 m (lebar panel), dibulatkan ke atas. Contoh lantai 3 × 6 m butuh 10 lembar panel panjang sekitar 3 m.</p></div>
+<h2 id="langkah-menghitung">Langkah menghitung</h2>
+<ol class="steps rv">
 <li><b>Ukur dari as balok ke as balok.</b> Ukur jarak antara garis tengah balok, bukan jarak bersih di antara balok.</li>
 <li><b>Tentukan bentang.</b> Sisi yang lebih pendek adalah bentang. Panel dipasang searah sisi ini, jadi panjang panel mengikuti bentang.</li>
 <li><b>Pilih panjang panel.</b> Panel CITICON tersedia dari 1,47 m sampai 3,22 m, naik tiap 25 cm.</li>
@@ -187,8 +376,8 @@ footer a{color:var(--mute);text-decoration:none}
 <li><b>Hitung luasnya.</b> Panjang × lebar lantai, untuk mencocokkan dengan penawaran.</li>
 </ol>
 
-<h2>Panjang panel yang tersedia</h2>
-<div class="tbl"><table>
+<h2 id="panjang-panel-yang-tersedia">Panjang panel yang tersedia</h2>
+<div class="tbl rv"><table>
 <thead><tr><th>Panjang panel</th><th>Berat per lembar (tebal 12,5 cm)</th></tr></thead>
 <tbody>
 <tr><td>1,47 m</td><td>sekitar 86 kg</td></tr>
@@ -202,7 +391,7 @@ footer a{color:var(--mute);text-decoration:none}
 </tbody></table></div>
 <p class="src">Lebar semua panel 60 cm. Tebal 15 dan 17,5 cm juga tersedia, tanyakan ke admin. Data dari tabel pabrik CITICON.</p>
 
-<h2>Contoh hitungan</h2>
+<h2 id="contoh-hitungan">Contoh hitungan</h2>
 <p>Kamar lantai dua berukuran <b>3 × 6 m</b> (as ke as balok):</p>
 <ul>
 <li>Bentang = sisi pendek = 3 m, jadi pilih panel dengan panjang yang paling mendekati 3 m.</li>
@@ -210,28 +399,81 @@ footer a{color:var(--mute);text-decoration:none}
 <li>Luas lantai = 3 × 6 = <b>18 m²</b>.</li>
 </ul>
 
-<h2>Kalau bentangnya lebih dari 3,22 m</h2>
+<h2 id="kalau-bentangnya-lebih-dari-3-22-m">Kalau bentangnya lebih dari 3,22 m</h2>
 <p>Panel terpanjang 3,22 m. Kalau sisi pendek lantaimu lebih dari itu, perlu balok tambahan di tengah supaya bentang terbagi dua. Contoh lantai 4 × 8 m bisa diberi balok di tengah sisi 4 m sehingga bentangnya menjadi 2 × 2 m. Diskusikan posisi balok dengan tukang atau insinyurmu.</p>
 
-<h2>Hitung otomatis</h2>
+<h2 id="hitung-otomatis">Hitung otomatis</h2>
 <p>Masukkan ukuran lantai di <a href="/kalkulator">kalkulator kebutuhan</a>, lalu kirim hasilnya ke admin. Baca juga <a href="/panduan/panel-lantai-vs-cor-dak">perbandingan panel lantai dan cor dak</a>.</p>
-</article>
-<section class="faq" aria-labelledby="faqH"><h2 id="faqH" style="font-size:clamp(23px,3.2vw,29px);letter-spacing:-.02em;font-weight:800;margin:0 0 14px">Pertanyaan yang sering ditanya</h2>
-<details open><summary>Bagaimana cara menghitung jumlah panel lantai?</summary><p>Ukur lantai dari as balok ke as balok. Panel dipasang searah sisi yang lebih pendek, lalu jumlah lembar sama dengan sisi yang lebih panjang dibagi 0,6 m, dibulatkan ke atas. Contoh lantai 3 × 6 m butuh 10 lembar.</p></details>
-<details><summary>Panel lantai CITICON panjangnya berapa saja?</summary><p>Panjang 1,47 m sampai 3,22 m, naik tiap 25 cm (8 pilihan), lebar 60 cm, dan tebal 12,5, 15, atau 17,5 cm.</p></details>
-<details><summary>Bagaimana kalau jarak balok lebih dari 3,22 m?</summary><p>Perlu balok tambahan di tengah supaya bentang terbagi dan tidak lebih dari 3,22 m. Posisi balok tambahan sebaiknya ditentukan bersama tukang atau insinyur.</p></details>
-<details><summary>Berapa berat satu lembar panel lantai?</summary><p>Untuk tebal 12,5 cm, sekitar 86 kg (panjang 1,47 m) sampai 188 kg (panjang 3,22 m).</p></details>
-</section>
-<section class="cta"><h2>Mau tanya harga sampai lokasi?</h2><p>Kirim kota, kecamatan, dan kebutuhanmu. Admin Citicon Partner bantu hitung dan kirim penawaran lewat WhatsApp.</p>
-<div class="row"><a class="btn btn-y" href="https://wa.me/628113237070?text=Halo%2C%20saya%20baca%20panduan%20%22Cara%20Memilih%20Panjang%20Panel%20Lantai%20dan%20Menghitung%20Jumlahnya%22%20di%20web.%20Mau%20tanya%20harga%20sampai%20lokasi." target="_blank" rel="noopener" data-wa="panduan-bawah">Chat WhatsApp 0811-3237-070</a><a class="btn" style="background:#fff;color:var(--ink)" href="/kalkulator">Hitung kebutuhan</a></div></section>
-<p class="rel"><b>Baca juga</b><a href="/panduan/panel-lantai-vs-cor-dak">Panel lantai vs cor dak</a><a href="/kalkulator">Kalkulator kebutuhan</a></p>
+    <section class="faq rv" aria-labelledby="faqH"><h2 id="faqH">Pertanyaan yang sering ditanya</h2><div class="qas">
+<div class="qa open"><button class="q" type="button" aria-expanded="true"><span>Bagaimana cara menghitung jumlah panel lantai?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Ukur lantai dari as balok ke as balok. Panel dipasang searah sisi yang lebih pendek, lalu jumlah lembar sama dengan sisi yang lebih panjang dibagi 0,6 m, dibulatkan ke atas. Contoh lantai 3 × 6 m butuh 10 lembar.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span>Panel lantai CITICON panjangnya berapa saja?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Panjang 1,47 m sampai 3,22 m, naik tiap 25 cm (8 pilihan), lebar 60 cm, dan tebal 12,5, 15, atau 17,5 cm.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span>Bagaimana kalau jarak balok lebih dari 3,22 m?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Perlu balok tambahan di tengah supaya bentang terbagi dan tidak lebih dari 3,22 m. Posisi balok tambahan sebaiknya ditentukan bersama tukang atau insinyur.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span>Berapa berat satu lembar panel lantai?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Untuk tebal 12,5 cm, sekitar 86 kg (panjang 1,47 m) sampai 188 kg (panjang 3,22 m).</p></div></div></div>
+    </div></section>
+  </article>
+  <aside class="side" aria-label="Daftar isi">
+    <nav class="toc"><small>Di halaman ini</small><a href="#langkah-menghitung">Langkah menghitung</a><a href="#panjang-panel-yang-tersedia">Panjang panel yang tersedia</a><a href="#contoh-hitungan">Contoh hitungan</a><a href="#kalau-bentangnya-lebih-dari-3-22-m">Kalau bentangnya lebih dari 3,22 m</a><a href="#hitung-otomatis">Hitung otomatis</a><a href="#faqH">Pertanyaan yang sering ditanya</a></nav>
+    <div class="mini"><b>Mau tahu harga sampai lokasimu?</b><p>Sebutkan kota dan kecamatan. Admin balas lewat WhatsApp pada jam kerja.</p><a class="btn btn-red" href="https://wa.me/628113237070?text=Halo%2C%20saya%20baca%20panduan%20%22Cara%20Memilih%20Panjang%20Panel%20Lantai%20dan%20Menghitung%20Jumlahnya%22%20di%20web.%20Mau%20tanya%20harga%20sampai%20lokasi." target="_blank" rel="noopener" data-wa="panduan-samping"><svg><use href="#i-wa"/></svg>Chat WhatsApp</a><a class="btn btn-soft-d" href="/kalkulator"><svg><use href="#i-calc"/></svg>Kalkulator</a></div>
+  </aside>
 </main>
-<footer><div class="wrap">
-<div><small>Citicon Partner</small><span>Distributor bata ringan &amp; panel lantai CITICON. Kantor di Krian, Sidoarjo. Melayani pengiriman ke Jawa Timur.</span></div>
-<div><small>Halaman wilayah</small><a href="/kota/bojonegoro">Bata ringan Bojonegoro</a><a href="/kota/kediri">Bata ringan Kediri</a><a href="/kota/jember">Bata ringan Jember</a><a href="/kota/bangkalan">Bata ringan Bangkalan</a></div>
-<div><small>Panduan</small><a href="/panduan/panel-lantai-vs-cor-dak">Panel lantai vs cor dak</a><a href="/panduan/cara-memilih-panjang-panel-lantai">Cara hitung panel lantai</a></div>
-<div><small>Alat bantu</small><a href="/kalkulator">Kalkulator kebutuhan</a><a href="/">Beranda</a></div>
-</div></footer>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wa]');if(!a)return;try{if(typeof trackWhatsAppConversion==='function')trackWhatsAppConversion(a.dataset.wa)}catch(_){}});</script>
+<section class="close" aria-labelledby="closeH">
+  <svg class="wmc" aria-hidden="true"><use href="#i-wa"/></svg>
+  <div class="wrap">
+    <div class="rv"><h2 class="d" id="closeH">Sudah tahu kebutuhannya?<br>Tinggal tanya harga.</h2><p class="lead">Kirim kota, kecamatan, dan perkiraan jumlahnya. Admin Citicon Partner bantu hitung dan kirim harga sampai lokasi lewat WhatsApp.</p>
+    <ul class="ck"><li><svg><use href="#i-check"/></svg>Bantu hitung kebutuhan</li><li><svg><use href="#i-check"/></svg>Harga sampai lokasi</li><li><svg><use href="#i-check"/></svg>Gratis 3 sak mortar CITICON per truk bata</li></ul></div>
+    <div class="cta-row rv" style="--d:.08s"><a class="btn btn-white" href="https://wa.me/628113237070?text=Halo%2C%20saya%20baca%20panduan%20%22Cara%20Memilih%20Panjang%20Panel%20Lantai%20dan%20Menghitung%20Jumlahnya%22%20di%20web.%20Mau%20tanya%20harga%20sampai%20lokasi." target="_blank" rel="noopener" data-wa="panduan-bawah"><svg><use href="#i-wa"/></svg>Chat WhatsApp 0811-3237-070</a><a class="btn btn-soft-d" href="/kalkulator"><svg><use href="#i-calc"/></svg>Hitung kebutuhan</a></div>
+  </div>
+</section>
+<section class="wrap more" aria-labelledby="moreH">
+  <h2 class="d rv" id="moreH">Baca panduan lainnya.</h2>
+  <div class="cards"><a class="card rv" style="--d:0.00s" href="/panduan/panel-lantai-vs-cor-dak"><span class="ic"><svg><use href="#i-weight"/></svg></span><b>Panel lantai vs cor dak</b><span>Beda berat, bekisting, waktu kerja, dan kapan cor dak tetap lebih tepat untuk lantai dua.</span><span class="go">Baca panduan<svg><use href="#i-arrow"/></svg></span></a></div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div><img src="/assets/images/citicon-partner-logo.svg?v=2" alt="CITICON Partner"><p>Distributor bata ringan &amp; panel lantai CITICON. Kantor di Krian, Sidoarjo, melayani pengiriman ke proyek di Jawa Timur.</p></div>
+      <div class="foot-links">
+        <div><small>Menu</small><a href="/#produk">Produk &amp; spesifikasi</a><a href="/#faq">Tanya jawab</a></div>
+        <div><small>Halaman wilayah</small><a href="/kota/bojonegoro">Bata Ringan Bojonegoro</a><a href="/kota/kediri">Bata Ringan Kediri</a><a href="/kota/jember">Bata Ringan Jember</a><a href="/kota/bangkalan">Bata Ringan Bangkalan</a></div><div><small>Panduan</small><a href="/panduan/"><b>Semua panduan</b></a><a href="/panduan/panel-lantai-vs-cor-dak">Panel lantai vs cor dak</a><a href="/panduan/cara-memilih-panjang-panel-lantai">Cara hitung panel lantai</a></div><div><small>Alat bantu</small><a href="/kalkulator">Kalkulator kebutuhan</a></div>
+        <div><small>Kontak</small><a href="https://wa.me/628113237070" target="_blank" rel="noopener">0811-3237-070</a><span>Kantor: Krian, Sidoarjo</span><a href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener">Muat (loco): Pungging, Mojokerto</a></div>
+      </div>
+    </div>
+    <div class="foot-bot">© 2026 Citicon Partner · dikelola <b>Procon Persada</b>, Sidoarjo</div>
+  </div>
+</footer>
+<div class="dock" id="dock">
+  <a class="btn btn-line" href="/kalkulator" aria-label="Kalkulator kebutuhan"><svg><use href="#i-calc"/></svg><span>Kalkulator</span></a>
+  <a class="btn btn-red" href="https://wa.me/628113237070?text=Halo%2C%20saya%20baca%20panduan%20%22Cara%20Memilih%20Panjang%20Panel%20Lantai%20dan%20Menghitung%20Jumlahnya%22%20di%20web.%20Mau%20tanya%20harga%20sampai%20lokasi." target="_blank" rel="noopener" data-wa="panduan-dock"><svg><use href="#i-wa"/></svg>Chat WhatsApp</a>
+</div>
+<script>
+(function(){
+var d=document,h=d.documentElement;
+/* menu HP */
+var nav=d.querySelector('.nav'),bg=d.getElementById('burger');
+if(bg){bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Tutup menu':'Buka menu')});
+d.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target)){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')nav.classList.remove('open')})}
+/* muncul saat discroll */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){h.classList.add('rvjs');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+d.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}
+/* FAQ akordeon */
+d.querySelectorAll('.qa .q').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode,o=!q.classList.contains('open');q.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+/* progres baca, daftar isi aktif, dock HP */
+var pr=d.querySelector('.prog i'),art=d.querySelector('.art'),toc=[].slice.call(d.querySelectorAll('.toc a')),dock=d.getElementById('dock'),ph=d.querySelector('.ph');
+var hs=toc.map(function(a){return d.getElementById(a.getAttribute('href').slice(1))});
+var tk=0;function upd(){tk=0;var y=scrollY,vh=innerHeight;
+if(pr&&art){var r=art.getBoundingClientRect(),t=r.top+y-120,p=(y-t)/Math.max(1,r.height-vh*.5);pr.parentNode.parentNode.style.setProperty('--p',Math.max(0,Math.min(1,p)).toFixed(3))}
+if(hs.length){var on=-1;hs.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<vh*.35)on=i});toc.forEach(function(a,i){a.classList.toggle('on',i===on)})}
+if(dock&&ph){var b=ph.getBoundingClientRect().bottom,f=d.querySelector('.foot').getBoundingClientRect().top;dock.classList.toggle('on',b<80&&f>vh-40)}}
+addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
+/* lacak klik WhatsApp */
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wa]');if(!a)return;try{if(typeof trackWhatsAppConversion==='function')trackWhatsAppConversion(a.dataset.wa)}catch(_){}});
+/* lindungi gambar (sama dengan beranda) */
+d.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('img,svg.wmb'))e.preventDefault()});
+d.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'))e.preventDefault()});
+})();
+</script>
 </body>
 </html>
