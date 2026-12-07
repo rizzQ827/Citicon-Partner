@@ -1219,6 +1219,42 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 /* aset gambar: tidak bisa di-drag, dipilih, atau ditahan lama (simpan gambar) */
 img,picture,canvas,video,svg image{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{-webkit-touch-callout:none}
+
+/* ============ foto lapangan di kartu produk (marquee bisa digeser + perbesar) ============ */
+.pgal{--pgx:36px;display:flex;flex-direction:column;gap:10px;margin:-6px 0 0}
+.pgal .lbl{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pgal .lbl small{font-size:12px;font-weight:500;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.pgal .lbl small svg{width:15px;height:15px;color:var(--red)}
+.pg{position:relative;margin:0 calc(-1*var(--pgx));overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.pg.drg{cursor:grabbing}
+.pg-tr{display:flex;width:max-content;margin:0;padding:2px 0;list-style:none;will-change:transform}
+.pg-tr li{flex:none;margin-right:10px}
+.gph{position:relative;display:block;width:172px;height:129px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--sand);cursor:inherit;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.gph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform .7s var(--out)}
+.gph:hover img{transform:scale(1.05)}
+.gph .cap{position:absolute;left:7px;bottom:7px;max-width:calc(100% - 14px);padding:4px 9px;border-radius:999px;background:rgba(15,24,19,.74);color:#fff;font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gph:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+@media (min-width:601px) and (max-width:900px){.pgal{--pgx:28px}}
+@media (min-width:901px) and (max-width:1199px){.pgal{--pgx:28px}}
+@media (max-width:900px){.pgal{--pgx:18px;margin:0}.gph{width:160px;height:120px;border-radius:12px}}
+/* lightbox */
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,14,12,.97);color:#fff;overscroll-behavior:contain}
+.lb::backdrop{background:transparent}
+.lb[open]{display:grid;grid-template-rows:auto 1fr auto;animation:lbIn .25s var(--out)}
+@keyframes lbIn{from{opacity:0}}
+.lb-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:14px;font-weight:600}
+.lb-top span{opacity:.75;font-variant-numeric:tabular-nums}
+.lb button{border:0;background:rgba(255,255,255,.12);color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.22)}
+.lb button svg{width:20px;height:20px}
+.lb-st{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;padding:0 12px;touch-action:pan-y}
+.lb-st img{max-width:min(100%,1200px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);width:auto;height:auto;border-radius:12px;object-fit:contain;transition:opacity .2s}
+.lb-st img.ld{opacity:.35}
+.lb .lb-p,.lb .lb-n{position:absolute;top:50%;margin-top:-23px}
+.lb .lb-p{left:16px}.lb .lb-n{right:16px}.lb .lb-p svg{transform:scaleX(-1)}
+.lb-cap{padding:14px 16px calc(18px + env(safe-area-inset-bottom));text-align:center;font-size:15px;font-weight:600}
+@media (max-width:900px){.lb .lb-p,.lb .lb-n{display:none}.lb-st{padding:0}.lb-st img{border-radius:0}}
+@media (prefers-reduced-motion:reduce){.gph img,.lb[open]{transition:none;animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -1342,6 +1378,8 @@ body{-webkit-touch-callout:none}
         <div class="mini" id="pMini"></div>
         <button class="btn btn-red" type="button" data-form="pcard" id="pCta"><svg><use href="#i-wa"/></svg><span>Tanya harga bata ringan</span></button>
         <a class="pc-calc" id="pCalc" href="/kalkulator"><svg><use href="#i-calc"/></svg><span>Belum tahu butuh berapa? <b>Hitung dulu</b></span></a>
+        <div class="pgal"><div class="lbl"><span id="pgL">Foto asli bata ringan</span><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>geser · ketuk</small></div>
+          <div class="pg" id="pg" role="region" aria-label="Foto asli produk, bisa digeser"><ul class="pg-tr" id="pgTr"></ul></div></div>
       </div>
     </div>
   </div>
@@ -1370,6 +1408,12 @@ body{-webkit-touch-callout:none}
     </div>
   </div>
 </section>
+
+<dialog class="lb" id="lb" aria-label="Foto produk">
+  <div class="lb-top"><span id="lbN">1 / 6</span><button type="button" id="lbX" aria-label="Tutup"><svg><use href="#i-x"/></svg></button></div>
+  <div class="lb-st" id="lbSt"><img id="lbI" alt="" width="1280" height="960" decoding="async"><button class="lb-p" type="button" aria-label="Foto sebelumnya"><svg><use href="#i-arrow"/></svg></button><button class="lb-n" type="button" aria-label="Foto berikutnya"><svg><use href="#i-arrow"/></svg></button></div>
+  <div class="lb-cap" id="lbC"></div>
+</dialog>
 
 <!-- FAQ -->
 <section class="sec" id="faq">
@@ -1489,6 +1533,7 @@ function renderCard(){
   $('#modes').hidden=b;if(!b&&window.modeInd)modeInd(1);
   if(window.fitHeads)fitHeads();
   var kc=$('#pCalc');if(kc)kc.href='/kalkulator#p='+(b?'bata&t='+P.tebal:'panel');
+  if(window.pgSet)pgSet(P.prod);
 }
 renderCard();
 /* indikator tab: pegas (sedikit kelewat) tapi selalu di dalam batas tombol pertama..terakhir; mentok = memadat */
@@ -1748,8 +1793,36 @@ function MQ(box,tr,dur,cond){if(!box||!tr||box.__mq)return;box.__mq=1;
   box.addEventListener('pointerup',up);box.addEventListener('pointercancel',function(e){if(dr&&dr.cap)up(e);else dr=null});
   box.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hov=true});box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hov=false});
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;on()}).observe(box);
+  box.__re=function(){meas();x=0;v=0;put()};
   addEventListener('resize',function(){on()});if(document.fonts)document.fonts.ready.then(meas);on()}
 MQ($('.marq'),$('#marq'),28);
+
+/* foto asli produk: 6 bata / 6 panel, marquee jalan sendiri (HP & desktop), bisa digeser, ketuk = perbesar */
+(function(){var box=$('#pg'),tr=$('#pgTr');if(!box||!tr)return;
+  var G={"bata": [["muat-kontainer", "Muat ke kontainer", "Pekerja memuat bata ringan CITICON ke truk kontainer di area pabrik"], ["bata-palet-1", "Bata per palet", "Tumpukan palet bata ringan CITICON diikat strapping hijau"], ["mortar-1", "Mortar CM-100", "Sak CITICON Mortar CM-100 perekat bata ringan 40 kg"], ["antre-muat", "Truk antre muat", "Truk pengiriman antre muat bata ringan di pabrik CITICON"], ["bata-stok-2", "Stok bata ringan", "Stok bata ringan CITICON tersusun tinggi di pabrik"], ["truk-citicon", "Armada truk CITICON", "Truk CITICON di halaman pabrik"]], "panel": [["panel-sidoarjo-2", "Truk crane · Sidoarjo", "Truk crane CITICON mengantar panel lantai ke lokasi proyek di Sidoarjo"], ["panel-sidoarjo-1", "Lantai 2 · Sidoarjo", "Panel lantai CITICON terpasang di lantai dua rumah, Sidoarjo"], ["panel-gresik", "Proyek · Gresik", "Panel lantai CITICON terpasang di rangka baja, proyek di Gresik"], ["panel-jombang", "Proyek · Jombang", "Tukang memasang panel lantai CITICON di bangunan rangka baja, Jombang"], ["panel-terpasang-2", "Sudah terpasang", "Tukang di atas panel lantai CITICON yang sudah terpasang"], ["panel-pabrik-2", "Pabrik · Mojokerto", "Panel lantai CITICON dan forklift di pabrik Mojokerto"]]},D='assets/images/galeri/',cur='',near=false,list=[];
+  function li(d,i,h){return '<li'+(h?' aria-hidden="true"':'')+'><button class="gph" type="button" data-i="'+i+'"'+(h?' tabindex="-1"':' aria-label="Perbesar foto: '+d[1]+'"')+'><img '+(near?'':'data-')+'src="'+D+d[0]+'-400.webp" '+(near?'':'data-')+'srcset="'+D+d[0]+'-400.webp 400w, '+D+d[0]+'-800.webp 800w" sizes="172px" width="400" height="300" decoding="async" alt="'+(h?'':d[2])+'"><span class="cap">'+d[1]+'</span></button></li>'}
+  function ld(){near=true;[].forEach.call(tr.querySelectorAll('img[data-src]'),function(im){im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src');im.removeAttribute('data-srcset')})}
+  window.pgSet=function(p){if(p===cur||!G[p])return;cur=p;list=G[p];
+    tr.innerHTML=list.map(function(d,i){return li(d,i,0)}).join('')+list.map(function(d,i){return li(d,i,1)}).join('');
+    var l=$('#pgL');if(l)l.textContent=p==='bata'?'Foto asli bata ringan':'Foto asli panel lantai';box.__re&&box.__re()};
+  pgSet(P.prod);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){ld();io.disconnect()}},{rootMargin:'500px 0px'});io.observe(box)}else ld();
+  MQ(box,tr,26);
+  var px=0,py=0;box.addEventListener('pointerdown',function(e){px=e.clientX;py=e.clientY},true);
+  var lb=$('#lb'),I=$('#lbI'),C=$('#lbC'),Nn=$('#lbN'),k=0,lastF=null;
+  function show(i){var N=list.length;k=(i+N)%N;var d=list[k],b=D+d[0];I.classList.add('ld');I.onload=function(){I.classList.remove('ld')};
+    I.srcset=b+'-800.webp 800w, '+b+'-1280.webp 1280w';I.sizes='(max-width:900px) 100vw, min(92vw,1200px)';I.src=b+'-1280.webp';I.alt=d[2];C.textContent=d[1];Nn.textContent=(k+1)+' / '+N;
+    (new Image()).src=D+list[(k+1)%N][0]+'-'+(innerWidth>900?1280:800)+'.webp'}
+  function open(i){if(!lb||!lb.showModal)return;lastF=document.activeElement;show(i);lb.showModal();document.documentElement.style.overflow='hidden';
+    try{if(typeof gtag==='function')gtag('event','foto_produk_buka',{produk:cur,foto:list[k][0]})}catch(_){}}
+  if(lb){lb.addEventListener('close',function(){document.documentElement.style.overflow='';lastF&&lastF.focus&&lastF.focus({preventScroll:true})});
+    $('#lbX').onclick=function(){lb.close()};lb.querySelector('.lb-p').onclick=function(){show(k-1)};lb.querySelector('.lb-n').onclick=function(){show(k+1)};
+    lb.addEventListener('click',function(e){if(e.target===lb||e.target.id==='lbSt')lb.close()});
+    lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(k+1);else if(e.key==='ArrowLeft')show(k-1)});
+    var sx=0,sy=0,st=$('#lbSt');st.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY});
+    st.addEventListener('pointerup',function(e){var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)show(k+(dx<0?1:-1))})}
+  tr.addEventListener('click',function(e){var b=e.target.closest('.gph');if(!b)return;if(e.detail&&(Math.abs(e.clientX-px)>6||Math.abs(e.clientY-py)>6))return;open(+b.dataset.i)});
+})();
 
 /* peta kontak: kantor <-> lokasi muat (loco) */
 (function(){var sw=$('.mapsw');if(!sw)return;var fr=sw.parentNode.querySelector('iframe'),op=sw.parentNode.querySelector('.open');
