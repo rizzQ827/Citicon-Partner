@@ -1220,23 +1220,21 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 img,picture,canvas,video,svg image{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{-webkit-touch-callout:none}
 
-/* ============ foto lapangan di kartu produk (marquee bisa digeser + perbesar) ============ */
-.pgal{--pgx:36px;display:flex;flex-direction:column;gap:10px;margin:-6px 0 0}
-.pgal .lbl{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pgal .lbl small{font-size:12px;font-weight:500;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
-.pgal .lbl small svg{width:15px;height:15px;color:var(--red)}
-.pg{position:relative;margin:0 calc(-1*var(--pgx));overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
-.pg.drg{cursor:grabbing}
-.pg-tr{display:flex;width:max-content;margin:0;padding:2px 0;list-style:none;will-change:transform}
-.pg-tr li{flex:none;margin-right:10px}
-.gph{position:relative;display:block;width:172px;height:129px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--sand);cursor:inherit;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+/* ============ foto asli di bawah gambar bata & panel (#kenal): marquee bisa ditahan/digeser + perbesar ============ */
+.kvcol{min-width:0;display:flex;flex-direction:column;gap:14px}
+.kenal.rev .kvcol{order:2}
+.kvcol .kv-wrap,.kenal.rev .kvcol .kv-wrap{order:0}
+.fs{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.fs.drg{cursor:grabbing}
+.fs-tr{display:flex;width:max-content;margin:0;padding:2px 0;list-style:none;will-change:transform}
+.fs-tr li{flex:none;margin-right:12px}
+.gph{position:relative;display:block;width:200px;height:150px;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--sand);cursor:inherit;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .gph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform .7s var(--out)}
 .gph:hover img{transform:scale(1.05)}
-.gph .cap{position:absolute;left:7px;bottom:7px;max-width:calc(100% - 14px);padding:4px 9px;border-radius:999px;background:rgba(15,24,19,.74);color:#fff;font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gph .cap{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:4px 10px;border-radius:999px;background:rgba(15,24,19,.74);color:#fff;font-size:11.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gph:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-@media (min-width:601px) and (max-width:900px){.pgal{--pgx:28px}}
-@media (min-width:901px) and (max-width:1199px){.pgal{--pgx:28px}}
-@media (max-width:900px){.pgal{--pgx:18px;margin:0}.gph{width:160px;height:120px;border-radius:12px}}
+@media (max-width:900px){.kenal.rev .kvcol{order:0}.kvcol{gap:10px}.fs{margin:0 -18px}.fs-tr li{margin-right:10px}.gph{width:160px;height:120px;border-radius:12px}.gph .cap{font-size:11px;left:7px;bottom:7px;padding:4px 9px}}
+@media (min-width:601px) and (max-width:900px){.kenal.rev .kvcol{order:2}.fs{margin:0}}
 /* lightbox */
 .lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,14,12,.97);color:#fff;overscroll-behavior:contain}
 .lb::backdrop{background:transparent}
@@ -1324,7 +1322,8 @@ body{-webkit-touch-callout:none}
       <p class="sub">Dua-duanya produk CITICON dari pabrik yang sama, jadi kamu cukup atur pesanan dan jadwal kirim dengan satu admin.</p>
     </div>
     <div class="kenal">
-      <div class="kv-wrap"><span class="kv-glow gb" aria-hidden="true"></span><div class="kv"></div><div class="kv-img" id="kvBata" style="background-image:url(assets/images/kenal-bata.webp?v=4)"></div><span class="dv"><span>200 mm</span></span><span class="dh"><span>600 mm</span></span></div>
+      <div class="kvcol"><div class="kv-wrap"><span class="kv-glow gb" aria-hidden="true"></span><div class="kv"></div><div class="kv-img" id="kvBata" style="background-image:url(assets/images/kenal-bata.webp?v=4)"></div><span class="dv"><span>200 mm</span></span><span class="dh"><span>600 mm</span></span></div>
+        <div class="fs" data-g="bata" role="region" aria-label="Foto asli bata ringan CITICON, bisa digeser"><ul class="fs-tr"><li><button class="gph" type="button" data-i="0" aria-label="Perbesar foto: Stok di pabrik"><img data-src="assets/images/foto/bata-stok-400.webp" data-srcset="assets/images/foto/bata-stok-400.webp 400w, assets/images/foto/bata-stok-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Stok bata ringan CITICON tersusun tinggi di pabrik"><span class="cap">Stok di pabrik</span></button></li><li><button class="gph" type="button" data-i="1" aria-label="Perbesar foto: Truk antre muat"><img data-src="assets/images/foto/bata-antre-muat-400.webp" data-srcset="assets/images/foto/bata-antre-muat-400.webp 400w, assets/images/foto/bata-antre-muat-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Truk pengiriman antre muat bata ringan di pabrik CITICON"><span class="cap">Truk antre muat</span></button></li><li><button class="gph" type="button" data-i="2" aria-label="Perbesar foto: Mortar CM-100"><img data-src="assets/images/foto/bata-mortar-400.webp" data-srcset="assets/images/foto/bata-mortar-400.webp 400w, assets/images/foto/bata-mortar-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Palet sak CITICON Mortar CM-100 perekat bata ringan di samping tumpukan bata"><span class="cap">Mortar CM-100</span></button></li><li><button class="gph" type="button" data-i="3" aria-label="Perbesar foto: Bata per palet"><img data-src="assets/images/foto/bata-palet-400.webp" data-srcset="assets/images/foto/bata-palet-400.webp 400w, assets/images/foto/bata-palet-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Deretan palet bata ringan CITICON di halaman pabrik"><span class="cap">Bata per palet</span></button></li><li><button class="gph" type="button" data-i="4" aria-label="Perbesar foto: Truk siap muat"><img data-src="assets/images/foto/bata-siap-muat-400.webp" data-srcset="assets/images/foto/bata-siap-muat-400.webp 400w, assets/images/foto/bata-siap-muat-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Truk masuk area stok bata ringan CITICON untuk muat"><span class="cap">Truk siap muat</span></button></li><li><button class="gph" type="button" data-i="5" aria-label="Perbesar foto: Siap kirim"><img data-src="assets/images/foto/bata-tumpukan-400.webp" data-srcset="assets/images/foto/bata-tumpukan-400.webp 400w, assets/images/foto/bata-tumpukan-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Tumpukan palet bata ringan CITICON siap kirim"><span class="cap">Siap kirim</span></button></li></ul></div></div>
       <div class="kb">
         <span class="tag">Produk 01 · Dinding</span>
         <h3 class="d">Bata Ringan <u>CITICON</u></h3>
@@ -1333,7 +1332,8 @@ body{-webkit-touch-callout:none}
       </div>
     </div>
     <div class="kenal rev">
-      <div class="kv-wrap"><span class="kv-glow gp" aria-hidden="true"></span><div class="kv"></div><div class="kv-img" id="kvPanel" style="background-image:url(assets/images/kenal-panel.webp?v=4)"></div><span class="dv"><span>lebar 600 mm</span></span><span class="dh"><span>panjang 1,47–3,22 m</span></span></div>
+      <div class="kvcol"><div class="kv-wrap"><span class="kv-glow gp" aria-hidden="true"></span><div class="kv"></div><div class="kv-img" id="kvPanel" style="background-image:url(assets/images/kenal-panel.webp?v=4)"></div><span class="dv"><span>lebar 600 mm</span></span><span class="dh"><span>panjang 1,47–3,22 m</span></span></div>
+        <div class="fs" data-g="panel" role="region" aria-label="Foto asli panel lantai CITICON, bisa digeser"><ul class="fs-tr"><li><button class="gph" type="button" data-i="0" aria-label="Perbesar foto: Proyek · Gresik"><img data-src="assets/images/foto/panel-gresik-400.webp" data-srcset="assets/images/foto/panel-gresik-400.webp 400w, assets/images/foto/panel-gresik-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Panel lantai CITICON terpasang di rangka baja, proyek di Gresik"><span class="cap">Proyek · Gresik</span></button></li><li><button class="gph" type="button" data-i="1" aria-label="Perbesar foto: Proyek · Jombang"><img data-src="assets/images/foto/panel-jombang-400.webp" data-srcset="assets/images/foto/panel-jombang-400.webp 400w, assets/images/foto/panel-jombang-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Tukang memasang panel lantai CITICON di bangunan rangka baja, Jombang"><span class="cap">Proyek · Jombang</span></button></li><li><button class="gph" type="button" data-i="2" aria-label="Perbesar foto: Sudah terpasang"><img data-src="assets/images/foto/panel-terpasang-400.webp" data-srcset="assets/images/foto/panel-terpasang-400.webp 400w, assets/images/foto/panel-terpasang-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Tukang di atas hamparan panel lantai CITICON yang sudah terpasang"><span class="cap">Sudah terpasang</span></button></li><li><button class="gph" type="button" data-i="3" aria-label="Perbesar foto: Dak setelah dicor"><img data-src="assets/images/foto/panel-dak-400.webp" data-srcset="assets/images/foto/panel-dak-400.webp 400w, assets/images/foto/panel-dak-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Dak dari panel lantai CITICON setelah dicor tipis"><span class="cap">Dak setelah dicor</span></button></li><li><button class="gph" type="button" data-i="4" aria-label="Perbesar foto: Stok panel"><img data-src="assets/images/foto/panel-stok-400.webp" data-srcset="assets/images/foto/panel-stok-400.webp 400w, assets/images/foto/panel-stok-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Tumpukan panel lantai CITICON di depan gudang pabrik"><span class="cap">Stok panel</span></button></li><li><button class="gph" type="button" data-i="5" aria-label="Perbesar foto: Pabrik · Mojokerto"><img data-src="assets/images/foto/panel-mojokerto-400.webp" data-srcset="assets/images/foto/panel-mojokerto-400.webp 400w, assets/images/foto/panel-mojokerto-800.webp 800w" sizes="(max-width:900px) 160px, 200px" width="400" height="300" decoding="async" alt="Panel lantai CITICON dan forklift di pabrik Mojokerto"><span class="cap">Pabrik · Mojokerto</span></button></li></ul></div></div>
       <div class="kb">
         <span class="tag">Produk 02 · Lantai</span>
         <h3 class="d">Panel Lantai <u>CITICON</u></h3>
@@ -1378,8 +1378,6 @@ body{-webkit-touch-callout:none}
         <div class="mini" id="pMini"></div>
         <button class="btn btn-red" type="button" data-form="pcard" id="pCta"><svg><use href="#i-wa"/></svg><span>Tanya harga bata ringan</span></button>
         <a class="pc-calc" id="pCalc" href="/kalkulator"><svg><use href="#i-calc"/></svg><span>Belum tahu butuh berapa? <b>Hitung dulu</b></span></a>
-        <div class="pgal"><div class="lbl"><span id="pgL">Foto asli bata ringan</span><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>geser · ketuk</small></div>
-          <div class="pg" id="pg" role="region" aria-label="Foto asli produk, bisa digeser"><ul class="pg-tr" id="pgTr"></ul></div></div>
       </div>
     </div>
   </div>
@@ -1533,7 +1531,6 @@ function renderCard(){
   $('#modes').hidden=b;if(!b&&window.modeInd)modeInd(1);
   if(window.fitHeads)fitHeads();
   var kc=$('#pCalc');if(kc)kc.href='/kalkulator#p='+(b?'bata&t='+P.tebal:'panel');
-  if(window.pgSet)pgSet(P.prod);
 }
 renderCard();
 /* indikator tab: pegas (sedikit kelewat) tapi selalu di dalam batas tombol pertama..terakhir; mentok = memadat */
@@ -1793,35 +1790,30 @@ function MQ(box,tr,dur,cond){if(!box||!tr||box.__mq)return;box.__mq=1;
   box.addEventListener('pointerup',up);box.addEventListener('pointercancel',function(e){if(dr&&dr.cap)up(e);else dr=null});
   box.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hov=true});box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hov=false});
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;on()}).observe(box);
-  box.__re=function(){meas();x=0;v=0;put()};
   addEventListener('resize',function(){on()});if(document.fonts)document.fonts.ready.then(meas);on()}
 MQ($('.marq'),$('#marq'),28);
 
-/* foto asli produk: 6 bata / 6 panel, marquee jalan sendiri (HP & desktop), bisa digeser, ketuk = perbesar */
-(function(){var box=$('#pg'),tr=$('#pgTr');if(!box||!tr)return;
-  var G={"bata": [["muat-kontainer", "Muat ke kontainer", "Pekerja memuat bata ringan CITICON ke truk kontainer di area pabrik"], ["bata-palet-1", "Bata per palet", "Tumpukan palet bata ringan CITICON diikat strapping hijau"], ["mortar-1", "Mortar CM-100", "Sak CITICON Mortar CM-100 perekat bata ringan 40 kg"], ["antre-muat", "Truk antre muat", "Truk pengiriman antre muat bata ringan di pabrik CITICON"], ["bata-stok-2", "Stok bata ringan", "Stok bata ringan CITICON tersusun tinggi di pabrik"], ["truk-citicon", "Armada truk CITICON", "Truk CITICON di halaman pabrik"]], "panel": [["panel-sidoarjo-2", "Truk crane · Sidoarjo", "Truk crane CITICON mengantar panel lantai ke lokasi proyek di Sidoarjo"], ["panel-sidoarjo-1", "Lantai 2 · Sidoarjo", "Panel lantai CITICON terpasang di lantai dua rumah, Sidoarjo"], ["panel-gresik", "Proyek · Gresik", "Panel lantai CITICON terpasang di rangka baja, proyek di Gresik"], ["panel-jombang", "Proyek · Jombang", "Tukang memasang panel lantai CITICON di bangunan rangka baja, Jombang"], ["panel-terpasang-2", "Sudah terpasang", "Tukang di atas panel lantai CITICON yang sudah terpasang"], ["panel-pabrik-2", "Pabrik · Mojokerto", "Panel lantai CITICON dan forklift di pabrik Mojokerto"]]},D='assets/images/galeri/',cur='',near=false,list=[];
-  function li(d,i,h){return '<li'+(h?' aria-hidden="true"':'')+'><button class="gph" type="button" data-i="'+i+'"'+(h?' tabindex="-1"':' aria-label="Perbesar foto: '+d[1]+'"')+'><img '+(near?'':'data-')+'src="'+D+d[0]+'-400.webp" '+(near?'':'data-')+'srcset="'+D+d[0]+'-400.webp 400w, '+D+d[0]+'-800.webp 800w" sizes="172px" width="400" height="300" decoding="async" alt="'+(h?'':d[2])+'"><span class="cap">'+d[1]+'</span></button></li>'}
-  function ld(){near=true;[].forEach.call(tr.querySelectorAll('img[data-src]'),function(im){im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src');im.removeAttribute('data-srcset')})}
-  window.pgSet=function(p){if(p===cur||!G[p])return;cur=p;list=G[p];
-    tr.innerHTML=list.map(function(d,i){return li(d,i,0)}).join('')+list.map(function(d,i){return li(d,i,1)}).join('');
-    var l=$('#pgL');if(l)l.textContent=p==='bata'?'Foto asli bata ringan':'Foto asli panel lantai';box.__re&&box.__re()};
-  pgSet(P.prod);
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){ld();io.disconnect()}},{rootMargin:'500px 0px'});io.observe(box)}else ld();
-  MQ(box,tr,26);
-  var px=0,py=0;box.addEventListener('pointerdown',function(e){px=e.clientX;py=e.clientY},true);
-  var lb=$('#lb'),I=$('#lbI'),C=$('#lbC'),Nn=$('#lbN'),k=0,lastF=null;
-  function show(i){var N=list.length;k=(i+N)%N;var d=list[k],b=D+d[0];I.classList.add('ld');I.onload=function(){I.classList.remove('ld')};
-    I.srcset=b+'-800.webp 800w, '+b+'-1280.webp 1280w';I.sizes='(max-width:900px) 100vw, min(92vw,1200px)';I.src=b+'-1280.webp';I.alt=d[2];C.textContent=d[1];Nn.textContent=(k+1)+' / '+N;
-    (new Image()).src=D+list[(k+1)%N][0]+'-'+(innerWidth>900?1280:800)+'.webp'}
-  function open(i){if(!lb||!lb.showModal)return;lastF=document.activeElement;show(i);lb.showModal();document.documentElement.style.overflow='hidden';
-    try{if(typeof gtag==='function')gtag('event','foto_produk_buka',{produk:cur,foto:list[k][0]})}catch(_){}}
+/* foto asli di bawah gambar bata & panel: marquee jalan sendiri (HP & desktop), berhenti saat ditahan, bisa digeser, ketuk = perbesar */
+(function(){var D='assets/images/foto/',lb=$('#lb'),I=$('#lbI'),C=$('#lbC'),Nn=$('#lbN'),list=[],k=0,lastF=null,grp='';
+  function show(i){var N=list.length;k=(i+N)%N;var d=list[k],b=D+d.n;I.classList.add('ld');I.onload=function(){I.classList.remove('ld')};
+    I.srcset=b+'-800.webp 800w, '+b+'-1280.webp 1280w';I.sizes='(max-width:900px) 100vw, min(92vw,1200px)';I.src=b+'-1280.webp';I.alt=d.a;C.textContent=d.c;Nn.textContent=(k+1)+' / '+N;
+    (new Image()).src=D+list[(k+1)%N].n+'-'+(innerWidth>900?1280:800)+'.webp'}
+  function open(l,g,i){if(!lb||!lb.showModal)return;list=l;grp=g;lastF=document.activeElement;show(i);lb.showModal();document.documentElement.style.overflow='hidden';
+    try{if(typeof gtag==='function')gtag('event','foto_produk_buka',{produk:g,foto:list[k].n})}catch(_){}}
   if(lb){lb.addEventListener('close',function(){document.documentElement.style.overflow='';lastF&&lastF.focus&&lastF.focus({preventScroll:true})});
     $('#lbX').onclick=function(){lb.close()};lb.querySelector('.lb-p').onclick=function(){show(k-1)};lb.querySelector('.lb-n').onclick=function(){show(k+1)};
     lb.addEventListener('click',function(e){if(e.target===lb||e.target.id==='lbSt')lb.close()});
     lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(k+1);else if(e.key==='ArrowLeft')show(k-1)});
     var sx=0,sy=0,st=$('#lbSt');st.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY});
     st.addEventListener('pointerup',function(e){var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)show(k+(dx<0?1:-1))})}
-  tr.addEventListener('click',function(e){var b=e.target.closest('.gph');if(!b)return;if(e.detail&&(Math.abs(e.clientX-px)>6||Math.abs(e.clientY-py)>6))return;open(+b.dataset.i)});
+  $$('.fs').forEach(function(box){var tr=box.querySelector('.fs-tr'),g=box.dataset.g;
+    var L=[].map.call(tr.querySelectorAll('img'),function(im){return{n:im.dataset.src.split('/').pop().replace('-400.webp',''),a:im.alt,c:im.nextElementSibling.textContent}});
+    [].slice.call(tr.children).forEach(function(li){var c=li.cloneNode(true),b=c.querySelector('button');c.setAttribute('aria-hidden','true');b.tabIndex=-1;b.removeAttribute('aria-label');c.querySelector('img').alt='';tr.appendChild(c)});
+    function ld(){[].forEach.call(tr.querySelectorAll('img[data-src]'),function(im){im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src');im.removeAttribute('data-srcset')})}
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){ld();io.disconnect()}},{rootMargin:'200px 0px'});io.observe(box)}else ld();
+    MQ(box,tr,g==='panel'?30:27);
+    var px=0,py=0;box.addEventListener('pointerdown',function(e){px=e.clientX;py=e.clientY},true);
+    tr.addEventListener('click',function(e){var b=e.target.closest('.gph');if(!b)return;if(e.detail&&(Math.abs(e.clientX-px)>6||Math.abs(e.clientY-py)>6))return;open(L,g,+b.dataset.i)})});
 })();
 
 /* peta kontak: kantor <-> lokasi muat (loco) */
