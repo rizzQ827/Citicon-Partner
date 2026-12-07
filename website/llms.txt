@@ -16,14 +16,48 @@ Bahasa: Indonesia
 - Harga TIDAK dicantumkan di website. Harga sampai lokasi tergantung kecamatan tujuan, tebal, dan jumlah pesanan; tanyakan via WhatsApp.
 - Titik muat (loco): Jl. Raya Pacet KM 3, Jatilangkung, Pungging, Mojokerto.
 
-## Area pengiriman (halaman per kota)
+## Area pengiriman (halaman per kabupaten/kota)
 
-- [Bata ringan Bojonegoro](https://citicon-partner.com/kota/bojonegoro): pengiriman ke 28 kecamatan di Bojonegoro. Ya. Bata ringan dan panel lantai CITICON dikirim pakai truk dari pabrik di Pungging, Mojokerto, ke 28 kecamatan di Bojonegoro. Karena jaraknya jauh, jadwal kirim diatur lebih awal bersama admin lewat WhatsApp 0811-3237-070.
-- [Bata ringan Kediri](https://citicon-partner.com/kota/kediri): pengiriman ke 29 kecamatan di Kediri. Ya. Bata ringan dan panel lantai CITICON dikirim pakai truk dari pabrik di Mojokerto ke Kota Kediri dan seluruh kecamatan di Kabupaten Kediri, termasuk Pare. Kirim ukuran lantai dan kecamatanmu lewat WhatsApp supaya admin bantu hitung jumlah panelnya.
-- [Bata ringan Jember](https://citicon-partner.com/kota/jember): pengiriman ke 31 kecamatan di Jember. Bisa. Truk berangkat dari pabrik CITICON di Mojokerto ke seluruh 31 kecamatan di Jember. Karena jaraknya jauh, jadwal kirim diatur lebih awal dan pesanan penuh 1 truk paling efisien. Tanyakan jadwal ke admin lewat WhatsApp 0811-3237-070.
-- [Bata ringan Bangkalan](https://citicon-partner.com/kota/bangkalan): pengiriman ke 18 kecamatan di Bangkalan. Ya, termasuk Bangkalan. Truk dari pabrik CITICON di Mojokerto menyeberang lewat Jembatan Suramadu ke seluruh 18 kecamatan di Bangkalan. Kirim titik lokasi lewat WhatsApp 0811-3237-070 supaya akses truknya dicek dulu.
+Semua 38 kabupaten/kota di Jawa Timur punya halaman sendiri berisi rute kirim, daftar kecamatan resmi, dan tanya jawab lokal:
 
-Juga melayani kota lain di Jawa Timur, seperti Surabaya, Sidoarjo, Mojokerto, Pasuruan, Gresik, dan Tulungagung.
+- [Bata ringan Pacitan](https://citicon-partner.com/kota/pacitan)
+- [Bata ringan Ponorogo](https://citicon-partner.com/kota/ponorogo)
+- [Bata ringan Trenggalek](https://citicon-partner.com/kota/trenggalek)
+- [Bata ringan Tulungagung](https://citicon-partner.com/kota/tulungagung)
+- [Bata ringan Kabupaten Blitar](https://citicon-partner.com/kota/kabupaten-blitar)
+- [Bata ringan Kabupaten Kediri](https://citicon-partner.com/kota/kabupaten-kediri)
+- [Bata ringan Kabupaten Malang](https://citicon-partner.com/kota/kabupaten-malang)
+- [Bata ringan Lumajang](https://citicon-partner.com/kota/lumajang)
+- [Bata ringan Jember](https://citicon-partner.com/kota/jember)
+- [Bata ringan Banyuwangi](https://citicon-partner.com/kota/banyuwangi)
+- [Bata ringan Bondowoso](https://citicon-partner.com/kota/bondowoso)
+- [Bata ringan Situbondo](https://citicon-partner.com/kota/situbondo)
+- [Bata ringan Kabupaten Probolinggo](https://citicon-partner.com/kota/kabupaten-probolinggo)
+- [Bata ringan Kabupaten Pasuruan](https://citicon-partner.com/kota/kabupaten-pasuruan)
+- [Bata ringan Sidoarjo](https://citicon-partner.com/kota/sidoarjo)
+- [Bata ringan Kabupaten Mojokerto](https://citicon-partner.com/kota/kabupaten-mojokerto)
+- [Bata ringan Jombang](https://citicon-partner.com/kota/jombang)
+- [Bata ringan Nganjuk](https://citicon-partner.com/kota/nganjuk)
+- [Bata ringan Kabupaten Madiun](https://citicon-partner.com/kota/kabupaten-madiun)
+- [Bata ringan Magetan](https://citicon-partner.com/kota/magetan)
+- [Bata ringan Ngawi](https://citicon-partner.com/kota/ngawi)
+- [Bata ringan Bojonegoro](https://citicon-partner.com/kota/bojonegoro)
+- [Bata ringan Tuban](https://citicon-partner.com/kota/tuban)
+- [Bata ringan Lamongan](https://citicon-partner.com/kota/lamongan)
+- [Bata ringan Gresik](https://citicon-partner.com/kota/gresik)
+- [Bata ringan Bangkalan](https://citicon-partner.com/kota/bangkalan)
+- [Bata ringan Sampang](https://citicon-partner.com/kota/sampang)
+- [Bata ringan Pamekasan](https://citicon-partner.com/kota/pamekasan)
+- [Bata ringan Sumenep](https://citicon-partner.com/kota/sumenep)
+- [Bata ringan Kota Kediri](https://citicon-partner.com/kota/kota-kediri)
+- [Bata ringan Kota Blitar](https://citicon-partner.com/kota/kota-blitar)
+- [Bata ringan Kota Malang](https://citicon-partner.com/kota/kota-malang)
+- [Bata ringan Kota Probolinggo](https://citicon-partner.com/kota/kota-probolinggo)
+- [Bata ringan Kota Pasuruan](https://citicon-partner.com/kota/kota-pasuruan)
+- [Bata ringan Kota Mojokerto](https://citicon-partner.com/kota/kota-mojokerto)
+- [Bata ringan Kota Madiun](https://citicon-partner.com/kota/kota-madiun)
+- [Bata ringan Surabaya](https://citicon-partner.com/kota/surabaya)
+- [Bata ringan Kota Batu](https://citicon-partner.com/kota/kota-batu)
 
 ## Panduan
 
