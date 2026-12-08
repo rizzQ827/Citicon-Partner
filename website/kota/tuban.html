@@ -6,8 +6,8 @@
 <script>window.CITICON_KOTA="Tuban";window.CITICON_KAB="Kab. Tuban"</script>
 <!-- Google tag (gtag.js) -->
 <script>/* gtag + pelacak dimuat setelah interaksi pertama supaya halaman cepat; event tetap antre di dataLayer */
-(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-832LFW9HRJ';document.head.appendChild(s);var t=document.createElement('script');t.defer=1;t.src='/assets/track.js?v=20261206';document.head.appendChild(t)}
-['pointerdown','keydown','touchstart','wheel'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('mousemove',function m(e){if(e.movementX||e.movementY){removeEventListener('mousemove',m);g()}},{passive:true})})();</script>
+(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-832LFW9HRJ';document.head.appendChild(s);var t=document.createElement('script');t.defer=1;t.src='/assets/track.js?v=20261208';document.head.appendChild(t)}
+['pointerdown','keydown','touchstart','wheel'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(function(){if(window.__clr)return;window.__clr=1;var c=window.clarity=window.clarity||function(){(c.q=c.q||[]).push(arguments)};var t=document.createElement('script');t.async=1;t.src='https://www.clarity.ms/tag/zot16l7l8l';document.head.appendChild(t);c('set','kota',window.CITICON_KOTA||'lain')},1200)});addEventListener('mousemove',function m(e){if(e.movementX||e.movementY){removeEventListener('mousemove',m);g()}},{passive:true})})();</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -1667,7 +1667,7 @@ function rekapHTML(anim){var rows=[[0,'Produk',F.prod+(F.tebal&&F.prod!=='Panel 
 function sendBtn(ok){return '<button class="btn btn-red go" type="button" id="fSend" data-next'+(ok?'':' disabled')+'><svg><use href="#i-wa"/></svg>Kirim ke WhatsApp</button>'}
 function chips(list,key,cls){return '<div class="ch '+(cls||'')+'">'+list.map(function(o){var v=o[0];return '<button type="button" data-k="'+key+'" data-v="'+v+'" class="'+(F[key]===v?'on':'')+'">'+(o[2]?'<svg><use href="'+o[2]+'"/></svg>':'')+'<span>'+o[1]+(o[3]?'<small>'+o[3]+'</small>':'')+'</span></button>'}).join('')+'</div>'}
 var STEPS=[
- function(){return '<h3 id="fmQ" class="d">Mau pesan apa?</h3><p class="hint">Isi 3 langkah singkat. Admin langsung balas dengan harga sampai lokasi, tanpa tanya ulang.</p>'+
+ function(){return '<h3 id="fmQ" class="d">Mau tanya soal produk apa?</h3><p class="hint">Pilih produknya dulu. Mau tanya harga, ukuran, atau cara pasang, semua dijawab admin di WhatsApp.</p>'+
    chips([['Bata Ringan','Bata Ringan','#i-bata','dinding'],['Panel Lantai','Panel Lantai','#i-panel','lantai / dak']],'prod')+
    '<button class="btn btn-ink go" type="button" data-next '+(F.prod?'':'disabled')+'>Lanjut</button>'},
  function(){if(!F.kirim)F.kirim='franco';var lc=F.kirim==='loco';return '<h3 id="fmQ" class="d">Kirim ke mana?</h3>'+
