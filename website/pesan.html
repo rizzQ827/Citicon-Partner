@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Halaman pribadi untuk prospek yang sudah deal: isi data pesanan untuk invoice. Jangan diindeks Google. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F1EC">
+<meta name="color-scheme" content="light">
+<title>Data Pesanan — Citicon Partner</title>
+<meta name="description" content="Isi data pengiriman dan pesananmu untuk invoice Citicon Partner. Cukup 2 menit, lalu lanjut ke WhatsApp.">
+<meta property="og:title" content="Pesananmu tinggal selangkah lagi. Isi data kirimnya di sini.">
+<meta property="og:description" content="Isi data untuk invoice & pengiriman CITICON, cukup 2 menit. Setelah itu langsung lanjut ke WhatsApp admin.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Citicon Partner">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://citicon-partner.com/pesan">
+<meta property="og:image" content="https://citicon-partner.com/assets/og-pesan.jpg?v=p1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tinggal selangkah, pesananmu kami siapkan. Isi data kirim untuk invoice CITICON, cukup 2 menit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://citicon-partner.com/assets/og-pesan.jpg?v=p1">
+<link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* GA4 dimuat setelah ada sentuhan pertama supaya halaman cepat */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-832LFW9HRJ');
+(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-832LFW9HRJ';document.head.appendChild(s)}
+['pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,2500)})})();</script>
+<style>
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/poppins-700.woff2) format('woff2')}
+/* ============================================================
+   DATA PESANAN — citicon-partner.com/pesan
+   Dikirim admin ke prospek yang sudah deal. Isian masuk ke Supabase
+   (tabel web_pesanan, status "baru") dan MENUNGGU konfirmasi di Invoice
+   Maker; tidak otomatis jadi invoice. Setelah kirim, lanjut ke WhatsApp.
+   Sengaja tanpa link ke beranda (sama seperti /ulasan).
+   ============================================================ */
+:root{--ink:#17171A;--paper:#F3F1EC;--card:#fff;--sand:#E9E4DA;--mute:#5A5A62;--mute2:#8A8A92;--line:rgba(23,23,26,.1);--line2:rgba(23,23,26,.18);
+  --red:#0E7A3E;--red-d:#0B6232;--red-s:#E5F3EA;--yellow:#D9D23B;--ok:#0A7A38;
+  --f:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+@media (min-width:1200px){html{zoom:.9}}
+body{font-family:var(--f);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100dvh}
+a,button,label,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 130px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.top img{height:30px;width:auto;display:block;pointer-events:none;user-select:none}
+.top .tag{font-size:12px;font-weight:600;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 11px;display:inline-flex;gap:6px;align-items:center}
+.top .tag svg{width:14px;height:14px;color:var(--ok)}
+
+.head{background:var(--ink);color:#fff;border-radius:24px;padding:22px 20px 20px;position:relative;overflow:hidden}
+.head::before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--red) 0,transparent 70%);opacity:.55}
+.head::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 100%);mask-image:linear-gradient(180deg,transparent 30%,#000 100%);pointer-events:none}
+.head>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:99px;padding:4px 12px 4px 4px;font-size:12.5px;font-weight:500}
+.pill b{background:var(--yellow);color:var(--ink);border-radius:99px;padding:3px 10px;font-weight:600;font-size:12px}
+.head h1{font-size:clamp(1.45rem,6vw,1.9rem);line-height:1.18;margin:14px 0 8px;letter-spacing:-.02em;font-weight:700}
+.head h1 em{font-style:normal;color:var(--yellow)}
+.head p{margin:0;color:rgba(255,255,255,.74);font-size:14px}
+.flow{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.flow span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 10px;border-radius:99px}
+.flow i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--yellow);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;margin-top:12px}
+.sec{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sec .no{width:28px;height:28px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none;transition:background .3s,color .3s}
+.card.done .sec .no{background:var(--ok);color:#fff}
+.sec h2{font-size:16.5px;margin:0;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.sec small{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-top:1px}
+
+/* pilihan besar */
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1.5px solid var(--line2);background:#fff;border-radius:16px;padding:12px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--spring);min-height:44px}
+.opt button svg{width:24px;height:24px;color:var(--mute)}
+.opt button b{font-size:14.5px;font-weight:600;line-height:1.2}
+.opt button small{font-size:12px;color:var(--mute);line-height:1.3}
+.opt button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.opt button.on svg,.opt button.on small{color:rgba(255,255,255,.8)}
+.opt button:active{transform:scale(.97)}
+.opt.multi button{position:relative}
+.opt.multi button::after{content:"";position:absolute;right:10px;top:10px;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);background:#fff}
+.opt.multi button.on::after{border-color:var(--yellow);background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317171A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+
+.sub{margin-top:14px;padding:14px;border-radius:16px;background:var(--paper)}
+.sub h3{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sub h3 svg{width:18px;height:18px;color:var(--red)}
+.lbl{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.lbl:first-child{margin-top:0}
+.lbl em{font-style:normal;font-weight:500;color:var(--mute2)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:42px;border-radius:12px;border:1.5px solid var(--line2);background:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;font-size:16px;font-weight:500;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s,box-shadow .15s;min-height:46px;appearance:none;-webkit-appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A5A62' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/16px no-repeat;padding-right:36px}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(23,23,26,.08)}
+.bad input,.bad select,.bad textarea,input.bad,.seg.bad button,.opt.bad button{border-color:var(--red)!important}
+.err-t{display:block;font-size:12.5px;color:var(--red);font-weight:600;margin-top:5px}
+.hint{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* stepper truk */
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font-size:22px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.stp button:disabled{opacity:.35;cursor:default}
+.stp output{flex:1;text-align:center;font-weight:700;font-size:20px;line-height:1.1}
+.stp output small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:2px}
+.m3{display:flex;align-items:center;gap:8px}.m3 input{flex:1}.m3 span{font-weight:600;color:var(--mute)}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.qk button{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+
+/* baris panel */
+.prow{display:grid;grid-template-columns:1.2fr 1fr 38px;gap:8px;align-items:end;margin-top:8px}
+.prow:first-of-type{margin-top:0}
+.prow .lbl{margin:0 0 5px;font-size:12px}
+.prow .del{height:46px;border-radius:12px;border:1.5px solid var(--line2);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.prow .del svg{width:16px;height:16px}
+.add{margin-top:10px;border:1.5px dashed var(--line2);background:transparent;border-radius:12px;padding:10px;width:100%;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}
+.add svg{width:16px;height:16px}
+.tot{margin-top:10px;font-size:12.5px;color:var(--mute);font-weight:500}
+.tot b{color:var(--ink)}
+
+/* nama dengan sapaan */
+.nm{display:flex;gap:8px}.nm .seg{flex:none;width:118px}.nm input{flex:1}
+
+/* pencarian kab/kec */
+.pk{position:relative}
+.pk .list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line2);border-radius:14px;box-shadow:0 14px 34px rgba(23,23,26,.14);max-height:244px;overflow:auto;z-index:20;padding:4px}
+.pk .list button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:10px 10px;border-radius:10px;font-size:14.5px;cursor:pointer}
+.pk .list button:hover,.pk .list button.hi{background:var(--paper)}
+.pk .list button small{color:var(--mute2);font-size:12px;margin-left:auto}
+.pk .list p{margin:0;padding:10px;font-size:13px;color:var(--mute)}
+
+.info{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 13px;border-radius:14px;background:var(--paper);font-size:13px;color:var(--mute);line-height:1.5}
+.info svg{width:18px;height:18px;flex:none;color:var(--red);margin-top:1px}
+.info a{color:var(--ink);font-weight:600}
+.info b{color:var(--ink)}
+
+/* tombol kirim menempel di bawah */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(243,241,236,0),var(--paper) 30%)}
+.bar .in{max-width:560px;margin:0 auto}
+.prog{height:4px;border-radius:4px;background:var(--sand);overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:4px;transition:width .5s var(--spring)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:99px;padding:15px 20px;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .2s var(--spring),background .2s,opacity .2s;min-height:52px}
+.btn svg{width:20px;height:20px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 26px -8px var(--red)}
+.btn-red:active{transform:scale(.98)}
+.btn-red.wait{opacity:.7;pointer-events:none}
+.btn-ink{background:var(--ink);color:#fff}
+.need{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin:7px 0 0;min-height:18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* selesai */
+.fin{text-align:center;padding:30px 20px 24px}
+.fin .ic{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;background:#DCFCE7;color:var(--ok);display:flex;align-items:center;justify-content:center;animation:pop .6s var(--spring)}
+.fin .ic svg{width:34px;height:34px}
+.fin h2{font-size:1.35rem;margin:0 0 6px;letter-spacing:-.01em}
+.fin p{margin:0 auto;color:var(--mute);font-size:14px;max-width:380px}
+.kode{display:inline-block;margin:14px 0 4px;font-weight:700;font-size:15px;letter-spacing:.06em;background:var(--paper);border-radius:10px;padding:6px 14px}
+.fin .btn{margin-top:18px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.card,.head{animation:up .5s var(--out) both}
+.card:nth-of-type(2){animation-delay:.04s}.card:nth-of-type(3){animation-delay:.08s}.card:nth-of-type(4){animation-delay:.12s}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:700px){.wrap{padding-top:28px}.card{padding:22px 22px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V5h4v16z"/><path d="M8 18h1M13 18h1"/></symbol>
+ <symbol id="i-bata" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="5" rx="1"/><rect x="2.5" y="13" width="9" height="5" rx="1"/><rect x="12.5" y="13" width="9" height="5" rx="1"/></symbol>
+ <symbol id="i-panel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2.5 15l7-6h12l-7 6z"/><path d="M2.5 15v3h12v-3M14.5 18l7-6V9"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.8.82-3-.2-.31a8.2 8.2 0 1 1 6.96 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.33.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.75 4.75 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6h.01"/></symbol>
+</svg>
+
+<div class="wrap">
+  <div class="top">
+    <img src="/assets/images/citicon-partner-logo.svg" alt="Citicon Partner" width="603" height="111">
+    <span class="tag"><svg><use href="#i-lock"/></svg>Data aman</span>
+  </div>
+
+  <form id="vForm" novalidate autocomplete="on">
+    <div class="head">
+      <span class="pill"><b>Pesanan</b>Citicon Partner</span>
+      <h1 id="hello">Tinggal <em>selangkah,</em><br>pesananmu <em>kami siapkan.</em></h1>
+      <p>Isi data di bawah untuk invoice dan pengiriman. Cukup sekitar 2 menit.</p>
+      <div class="flow"><span><i>1</i>Isi data</span><span><i>2</i>Lanjut ke WhatsApp</span><span><i>3</i>Admin konfirmasi</span></div>
+    </div>
+
+    <!-- 1. cara terima -->
+    <section class="card" id="c1">
+      <div class="sec"><span class="no">1</span><div><h2>Barangnya diantar atau diambil?</h2></div></div>
+      <div class="opt" id="cara" role="radiogroup" aria-label="Cara terima barang">
+        <button type="button" data-v="kirim" role="radio" aria-checked="false"><svg><use href="#i-truck"/></svg><b>Diantar ke lokasi</b><small>Dikirim truk dari pabrik</small></button>
+        <button type="button" data-v="loco" role="radio" aria-checked="false"><svg><use href="#i-factory"/></svg><b>Ambil sendiri</b><small>Muat di pabrik (loco)</small></button>
+      </div>
+    </section>
+
+    <!-- 2. pesanan -->
+    <section class="card" id="c2">
+      <div class="sec"><span class="no">2</span><div><h2>Pesanan</h2><small>Isi sesuai yang sudah disepakati di chat. Boleh pilih dua-duanya.</small></div></div>
+      <div class="opt multi" id="prod" aria-label="Produk">
+        <button type="button" data-v="bata" aria-pressed="false"><svg><use href="#i-bata"/></svg><b>Bata Ringan</b><small>untuk dinding</small></button>
+        <button type="button" data-v="panel" aria-pressed="false"><svg><use href="#i-panel"/></svg><b>Panel Lantai</b><small>untuk lantai / dak</small></button>
+      </div>
+
+      <div class="sub" id="bataBox" hidden>
+        <h3><svg><use href="#i-bata"/></svg>Bata Ringan CITICON</h3>
+        <div id="tebalW" hidden>
+          <span class="lbl">Tebal bata</span>
+          <div class="seg" id="tebal"><button type="button" data-v="10 cm">10 cm</button></div>
+        </div>
+        <span class="lbl" id="qLbl">Jumlah</span>
+        <div id="qTruk" class="stp"><button type="button" id="tMin" aria-label="Kurangi truk">−</button><output id="tOut" aria-live="polite">1 truk<small>11,52 m³</small></output><button type="button" id="tPlus" aria-label="Tambah truk">+</button></div>
+        <div id="qM3" hidden>
+          <div class="m3"><input type="number" id="m3" inputmode="decimal" min="1" step="0.01" placeholder="Contoh: 5"><span>m³</span></div>
+          <div class="qk"><button type="button" data-m="11.52">1 truk (11,52 m³)</button><button type="button" data-m="23.04">2 truk</button></div>
+        </div>
+        <p class="hint" id="qHint"></p>
+      </div>
+
+      <div class="sub" id="panelBox" hidden>
+        <h3><svg><use href="#i-panel"/></svg>Panel Lantai CITICON</h3>
+        <div id="pRows"></div>
+        <button type="button" class="add" id="pAdd"><svg><use href="#i-plus"/></svg>Tambah ukuran lain</button>
+        <p class="tot" id="pTot"></p>
+      </div>
+    </section>
+
+    <!-- 3. penerima -->
+    <section class="card" id="c3">
+      <div class="sec"><span class="no">3</span><div><h2>Nama &amp; nomor HP</h2><small>Untuk invoice dan dihubungi sopir.</small></div></div>
+      <label class="lbl" for="nama">Nama di invoice</label>
+      <div class="nm" id="nmW"><div class="seg" id="sapa" role="radiogroup" aria-label="Sapaan"><button type="button" data-v="Pak" role="radio" aria-checked="false">Pak</button><button type="button" data-v="Bu" role="radio" aria-checked="false">Bu</button></div><input type="text" id="nama" maxlength="50" autocomplete="name" autocapitalize="words" placeholder="Nama lengkap"></div>
+      <label class="lbl" for="hp1">Nomor HP / WhatsApp</label>
+      <input type="tel" id="hp1" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="0812-3456-7890">
+      <label class="lbl" for="hp2">Nomor HP cadangan <em>(opsional)</em></label>
+      <input type="tel" id="hp2" inputmode="tel" maxlength="18" placeholder="Nomor lain yang bisa dihubungi sopir">
+    </section>
+
+    <!-- 4a. alamat kirim -->
+    <section class="card" id="c4" hidden>
+      <div class="sec"><span class="no">4</span><div><h2>Alamat kirim</h2><small>Sejelas mungkin supaya truk tidak nyasar.</small></div></div>
+      <label class="lbl" for="kab">Kabupaten / kota</label>
+      <div class="pk" id="kabW"><input type="text" id="kab" autocomplete="off" placeholder="Ketik, contoh: Sidoarjo" role="combobox" aria-expanded="false" aria-controls="kabL"><div class="list" id="kabL" role="listbox" hidden></div></div>
+      <label class="lbl" for="kec">Kecamatan</label>
+      <div class="pk" id="kecW"><input type="text" id="kec" autocomplete="off" placeholder="Pilih kabupaten / kota dulu" disabled role="combobox" aria-expanded="false" aria-controls="kecL"><div class="list" id="kecL" role="listbox" hidden></div></div>
+      <label class="lbl" for="desa">Desa / kelurahan</label>
+      <input type="text" id="desa" maxlength="60" placeholder="Contoh: Sidomulyo">
+      <label class="lbl" for="alamat">Alamat lengkap</label>
+      <textarea id="alamat" maxlength="300" placeholder="Nama jalan / gang, RT/RW, nomor rumah"></textarea>
+      <label class="lbl" for="patokan">Patokan <em>(opsional)</em></label>
+      <input type="text" id="patokan" maxlength="200" placeholder="Contoh: sebelah masjid, depan toko bangunan">
+      <div class="info"><svg><use href="#i-pin"/></svg><span>Setelah ini, kirim <b>sharelok</b> (bagikan lokasi) di WhatsApp ya, supaya sopir langsung ketemu lokasinya.</span></div>
+    </section>
+
+    <!-- 4b. ambil sendiri -->
+    <section class="card" id="c4b" hidden>
+      <div class="sec"><span class="no">4</span><div><h2>Ambil di pabrik</h2><small>Pakai truk sendiri.</small></div></div>
+      <div class="info" style="margin-top:0"><svg><use href="#i-factory"/></svg><span>Lokasi muat: <b>Jl. Raya Pacet KM 3, Jatilangkung, Kec. Pungging, Kab. Mojokerto</b>. <a href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener">Buka di Google Maps</a>.<br>Jadwal muat dikonfirmasi admin setelah pembayaran.</span></div>
+      <label class="lbl" for="ambil">Yang mengambil <em>(opsional)</em></label>
+      <input type="text" id="ambil" maxlength="80" placeholder="Nama sopir / nomor polisi truk, kalau sudah tahu">
+    </section>
+
+    <!-- 5. catatan -->
+    <section class="card" id="c5">
+      <div class="sec"><span class="no">5</span><div><h2>Catatan <span style="font-weight:500;color:var(--mute2)">(opsional)</span></h2></div></div>
+      <textarea id="catatan" maxlength="500" placeholder="Contoh: jalan masuk sempit, truk besar hanya sampai depan gang"></textarea>
+      <input class="hp" type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </section>
+  </form>
+
+  <section class="card fin" id="vDone" hidden>
+    <div class="ic"><svg><use href="#i-check"/></svg></div>
+    <h2 id="dTitle">Data pesanan terkirim</h2>
+    <p id="dText">Sekarang lanjut ke WhatsApp dan tekan kirim, supaya admin bisa langsung cek dan konfirmasi.</p>
+    <div class="kode" id="dKode" hidden></div>
+    <a class="btn btn-red" id="dWa" href="#" rel="noopener"><svg><use href="#i-wa"/></svg>Lanjut ke WhatsApp</a>
+    <p class="hint" style="margin-top:12px">Data ini dicek admin dulu sebelum invoice dibuat.</p>
+  </section>
+</div>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    <button type="button" class="btn btn-red" id="send"><svg><use href="#i-wa"/></svg><span>Kirim &amp; lanjut ke WhatsApp</span></button>
+    <p class="need" id="need" aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+(function(){"use strict";
+var BRAND='citicon',NAMA='Citicon Partner',WA='628113237070',TEBAL_DEF='10 cm';
+var SB='https://stfvhqexiftkwszihaxf.supabase.co/rest/v1',KEY='sb_publishable_GDUpC76cdnPP4h3QMwbuvw_gsnaCXbr';
+var TRUK=11.52,PCS={'7,5 cm':111,'10 cm':83.33,'12,5 cm':66.67},PANJANG=[97,147,172,197,222,247,272,297,322];
+var KAB=["Kota Surabaya", "Kab. Sidoarjo", "Kab. Gresik", "Kab. Mojokerto", "Kota Mojokerto", "Kab. Pasuruan", "Kota Pasuruan", "Kab. Malang", "Kota Malang", "Kota Batu", "Kab. Jombang", "Kab. Lamongan", "Kab. Bangkalan", "Kab. Banyuwangi", "Kab. Blitar", "Kota Blitar", "Kab. Bojonegoro", "Kab. Bondowoso", "Kab. Jember", "Kab. Kediri", "Kota Kediri", "Kab. Lumajang", "Kab. Madiun", "Kota Madiun", "Kab. Magetan", "Kab. Nganjuk", "Kab. Ngawi", "Kab. Pacitan", "Kab. Pamekasan", "Kab. Ponorogo", "Kab. Probolinggo", "Kota Probolinggo", "Kab. Sampang", "Kab. Situbondo", "Kab. Sumenep", "Kab. Trenggalek", "Kab. Tuban", "Kab. Tulungagung"];
+var KEC={"Kab. Pacitan":"Arjosari|Bandar|Donorojo|Kebonagung|Nawangan|Ngadirojo|Pacitan|Pringkuku|Punung|Sudimoro|Tegalombo|Tulakan","Kab. Ponorogo":"Babadan|Badegan|Balong|Bungkal|Jambon|Jenangan|Jetis|Kauman|Mlarak|Ngebel|Ngrayun|Ponorogo|Pudak|Pulung|Sambit|Sampung|Sawoo|Siman|Slahung|Sooko|Sukorejo","Kab. Trenggalek":"Bendungan|Dongko|Durenan|Gandusari|Kampak|Karangan|Munjungan|Panggul|Pogalan|Pule|Suruh|Trenggalek|Tugu|Watulimo","Kab. Tulungagung":"Bandung|Besuki|Boyolangu|Campurdarat|Gondang|Kalidawir|Karangrejo|Kauman|Kedungwaru|Ngantru|Ngunut|Pagerwojo|Pakel|Pucanglaban|Rejotangan|Sendang|Sumbergempol|Tanggunggunung|Tulungagung","Kab. Blitar":"Bakung|Binangun|Doko|Gandusari|Garum|Kademangan|Kanigoro|Kesamben|Nglegok|Panggungrejo|Ponggok|Sanankulon|Selopuro|Selorejo|Srengat|Sutojayan|Talun|Udanawu|Wates|Wlingi|Wonodadi|Wonotirto","Kab. Kediri":"Badas|Banyakan|Gampengrejo|Grogol|Gurah|Kandangan|Kandat|Kayen Kidul|Kepung|Kras|Kunjang|Mojo|Ngadiluwih|Ngancar|Ngasem|Pagu|Papar|Pare|Plemahan|Plosoklaten|Puncu|Purwoasri|Ringinrejo|Semen|Tarokan|Wates","Kab. Malang":"Ampelgading|Bantur|Bululawang|Dampit|Dau|Donomulyo|Gedangan|Gondanglegi|Jabung|Kalipare|Karangploso|Kasembon|Kepanjen|Kromengan|Lawang|Ngajum|Ngantang|Pagak|Pagelaran|Pakis|Pakisaji|Poncokusumo|Pujon|Singosari|Sumbermanjing Wetan|Sumberpucung|Tajinan|Tirtoyudo|Tumpang|Turen|Wagir|Wajak|Wonosari","Kab. Lumajang":"Candipuro|Gucialit|Jatiroto|Kedungjajang|Klakah|Kunir|Lumajang|Padang|Pasirian|Pasrujambe|Pronojiwo|Randuagung|Ranuyoso|Rowokangkung|Senduro|Sukodono|Sumbersuko|Tekung|Tempeh|Tempursari|Yosowilangun","Kab. Jember":"Ajung|Ambulu|Arjasa|Balung|Bangsalsari|Gumukmas|Jelbuk|Jenggawah|Jombang|Kalisat|Kaliwates|Kencong|Ledokombo|Mayang|Mumbulsari|Pakusari|Panti|Patrang|Puger|Rambipuji|Semboro|Silo|Sukorambi|Sukowono|Sumberbaru|Sumberjambe|Sumbersari|Tanggul|Tempurejo|Umbulsari|Wuluhan","Kab. Banyuwangi":"Bangorejo|Banyuwangi|Blimbingsari|Cluring|Gambiran|Genteng|Giri|Glagah|Glenmore|Kabat|Kalibaru|Kalipuro|Licin|Muncar|Pesanggaran|Purwoharjo|Rogojampi|Sempu|Siliragung|Singojuruh|Songgon|Srono|Tegaldlimo|Tegalsari|Wongsorejo","Kab. Bondowoso":"Binakal|Bondowoso|Botolinggo|Cermee|Curahdami|Grujugan|Jambesari Darus Sholah|Klabang|Maesan|Pakem|Prajekan|Pujer|Sempol|Sukosari|Sumberwringin|Taman Krocok|Tamanan|Tapen|Tegalampel|Tenggarang|Tlogosari|Wonosari|Wringin","Kab. Situbondo":"Arjasa|Asembagus|Banyuglugur|Banyuputih|Besuki|Bungatan|Jangkar|Jatibanteng|Kapongan|Kendit|Mangaran|Mlandingan|Panarukan|Panji|Situbondo|Suboh|Sumbermalang","Kab. Probolinggo":"Bantaran|Banyuanyar|Besuk|Dringu|Gading|Gending|Kotaanyar|Kraksaan|Krejengan|Krucil|Kuripan|Leces|Lumbang|Maron|Paiton|Pajarakan|Pakuniran|Sukapura|Sumber|Sumberasih|Tegalsiwalan|Tiris|Tongas|Wonomerto","Kab. Pasuruan":"Bangil|Beji|Gempol|Gondangwetan|Grati|Kejayan|Kraton|Lekok|Lumbang|Nguling|Pandaan|Pasrepan|Pohjentrek|Prigen|Purwodadi|Purwosari|Puspo|Rejoso|Rembang|Sukorejo|Tosari|Tutur|Winongan|Wonorejo","Kab. Sidoarjo":"Balongbendo|Buduran|Candi|Gedangan|Jabon|Krembung|Krian|Porong|Prambon|Sedati|Sidoarjo|Sukodono|Taman|Tanggulangin|Tarik|Tulangan|Waru|Wonoayu","Kab. Mojokerto":"Bangsal|Dawarblandong|Dlanggu|Gedeg|Gondang|Jatirejo|Jetis|Kemlagi|Kutorejo|Mojoanyar|Mojosari|Ngoro|Pacet|Pungging|Puri|Sooko|Trawas|Trowulan","Kab. Jombang":"Bandarkedungmulyo|Bareng|Diwek|Gudo|Jogoroto|Jombang|Kabuh|Kesamben|Kudu|Megaluh|Mojoagung|Mojowarno|Ngoro|Ngusikan|Perak|Peterongan|Plandaan|Ploso|Sumobito|Tembelang|Wonosalam","Kab. Nganjuk":"Bagor|Baron|Berbek|Gondang|Jatikalen|Kertosono|Lengkong|Loceret|Nganjuk|Ngetos|Ngluyu|Ngronggot|Pace|Patianrowo|Prambon|Rejoso|Sawahan|Sukomoro|Tanjunganom|Wilangan","Kab. Madiun":"Balerejo|Dagangan|Dolopo|Geger|Gemarang|Jiwan|Kare|Kebonsari|Madiun|Mejayan|Pilangkenceng|Saradan|Sawahan|Wonoasri|Wungu","Kab. Magetan":"Barat|Bendo|Karangrejo|Karas|Kartoharjo|Kawedanan|Lembeyan|Magetan|Maospati|Ngariboyo|Nguntoronadi|Panekan|Parang|Plaosan|Poncol|Sidorejo|Sukomoro|Takeran","Kab. Ngawi":"Bringin|Geneng|Gerih|Jogorogo|Karanganyar|Karangjati|Kasreman|Kedunggalar|Kendal|Kwadungan|Mantingan|Ngawi|Ngrambe|Padas|Pangkur|Paron|Pitu|Sine|Widodaren","Kab. Bojonegoro":"Balen|Baureno|Bojonegoro|Bubulan|Dander|Gayam|Gondang|Kalitidu|Kanor|Kapas|Kasiman|Kedewan|Kedungadem|Kepohbaru|Malo|Margomulyo|Ngambon|Ngasem|Ngraho|Padangan|Purwosari|Sekar|Sugihwaras|Sukosewu|Sumberrejo|Tambakrejo|Temayang|Trucuk","Kab. Tuban":"Bancar|Bangilan|Grabagan|Jatirogo|Jenu|Kenduruan|Kerek|Merakurak|Montong|Palang|Parengan|Plumpang|Rengel|Semanding|Senori|Singgahan|Soko|Tambakboyo|Tuban|Widang","Kab. Lamongan":"Babat|Bluluk|Brondong|Deket|Glagah|Kalitengah|Karangbinangun|Karanggeneng|Kedungpring|Kembangbahu|Lamongan|Laren|Maduran|Mantup|Modo|Ngimbang|Paciran|Pucuk|Sambeng|Sarirejo|Sekaran|Solokuro|Sugio|Sukodadi|Sukorame|Tikung|Turi","Kab. Gresik":"Balongpanggang|Benjeng|Bungah|Cerme|Driyorejo|Duduksampeyan|Dukun|Gresik|Kebomas|Kedamean|Manyar|Menganti|Panceng|Sangkapura|Sidayu|Tambak|Ujungpangkah|Wringinanom","Kab. Bangkalan":"Arosbaya|Bangkalan|Blega|Burneh|Galis|Geger|Kamal|Klampis|Kokop|Konang|Kwanyar|Labang|Modung|Sepulu|Socah|Tanah Merah|Tanjung Bumi|Tragah","Kab. Sampang":"Banyuates|Camplong|Jrengik|Karangpenang|Kedungdung|Ketapang|Omben|Pangarengan|Robatal|Sampang|Sokobanah|Sreseh|Tambelangan|Torjun","Kab. Pamekasan":"Batumarmar|Galis|Kadur|Larangan|Pademawu|Pakong|Palengaan|Pamekasan|Pasean|Pegantenan|Proppo|Tlanakan|Waru","Kab. Sumenep":"Ambunten|Arjasa|Batang Batang|Batuan|Batuputih|Bluto|Dasuk|Dungkek|Ganding|Gapura|Gayam|Giliginting|Guluk-Guluk|Kalianget|Kangayan|Kota Sumenep|Lenteng|Manding|Masalembu|Nonggunong|Pasongsongan|Pragaan|Ra'as|Rubaru|Sapeken|Saronggi|Talango","Kota Kediri":"Kota|Mojoroto|Pesantren","Kota Blitar":"Kepanjenkidul|Sananwetan|Sukorejo","Kota Malang":"Blimbing|Kedungkandang|Klojen|Lowokwaru|Sukun","Kota Probolinggo":"Kademangan|Kanigaran|Kedopok|Mayangan|Wonoasih","Kota Pasuruan":"Bugul Kidul|Gadingrejo|Panggungrejo|Purworejo","Kota Mojokerto":"Kranggan|Magersari|Prajuritkulon","Kota Madiun":"Kartoharjo|Manguharjo|Taman","Kota Surabaya":"Asem Rowo|Benowo|Bubutan|Bulak|Dukuh Pakis|Gayungan|Genteng|Gubeng|Gunung Anyar|Jambangan|Karang Pilang|Kenjeran|Krembangan|Lakarsantri|Mulyorejo|Pabean Cantian|Pakal|Rungkut|Sambikerep|Sawahan|Semampir|Simokerto|Sukolilo|Sukomanunggal|Tambaksari|Tandes|Tegalsari|Tenggilis Mejoyo|Wiyung|Wonocolo|Wonokromo","Kota Batu":"Batu|Bumiaji|Junrejo"};
+function $(i){return document.getElementById(i)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function fmt(n,d){return Number(n).toLocaleString('id-ID',{maximumFractionDigits:d==null?2:d})}
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+var S={cara:'',prod:{},tebal:TEBAL_DEF,truk:1,m3:'',rows:[{panjang:'',lembar:''}],sapa:'',kab:'',kec:''},tried=false,sent=false;
+try{var old=JSON.parse(localStorage.getItem('pesan.v1')||'null');if(old&&old.t>Date.now()-3*864e5)S=Object.assign(S,old.s)}catch(e){}
+function save(){try{localStorage.setItem('pesan.v1',JSON.stringify({t:Date.now(),s:S}))}catch(e){}}
+
+/* isi awal dari link admin: ?s=Pak&n=Budi&hp=0812..&p=bata|panel&cara=kirim|loco&kab=..&kec=.. */
+var q=new URLSearchParams(location.search);
+if(q.get('s')&&/^(Pak|Bu)$/.test(q.get('s')))S.sapa=q.get('s');
+if(q.get('n'))S.nama=q.get('n').slice(0,50).replace(/\s+/g,' ').trim().replace(/(^|[\s'.-])([a-z])/g,function(m,a,b){return a+b.toUpperCase()});
+if(q.get('hp'))S.hp1=q.get('hp').replace(/[^\d+]/g,'').slice(0,15);
+if(q.get('p')){q.get('p').split(',').forEach(function(p){if(p==='bata'||p==='panel')S.prod[p]=1})}
+if(/^(kirim|loco)$/.test(q.get('cara')||''))S.cara=q.get('cara');
+if(q.get('kab')){var kq=findIn(KAB,q.get('kab'));if(kq){S.kab=kq;if(q.get('kec')){var cq=findIn(kecOf(kq),q.get('kec'));if(cq)S.kec=cq}}}
+function nz(s){return String(s||'').toLowerCase().replace(/^(kab(upaten)?\.?|kota)\s+/,'').replace(/[^a-z0-9]/g,'')}
+function findIn(list,v){var n=nz(v);if(!n)return '';for(var i=0;i<list.length;i++)if(nz(list[i])===n)return list[i];return ''}
+function kecOf(k){return k&&KEC[k]?KEC[k].split('|'):[]}
+
+/* ---------- pilihan ---------- */
+function radio(box,key,cb){$$('button',box).forEach(function(b){b.onclick=function(){S[key]=b.dataset.v;mark();save();cb&&cb();upd()}})}
+function mark(){
+  $$('#cara button').forEach(function(b){var on=S.cara===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  $$('#prod button').forEach(function(b){var on=!!S.prod[b.dataset.v];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $$('#tebal button').forEach(function(b){b.classList.toggle('on',S.tebal===b.dataset.v)});
+  $$('#sapa button').forEach(function(b){var on=S.sapa===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  $('bataBox').hidden=!S.prod.bata;$('panelBox').hidden=!S.prod.panel;
+  $('c4').hidden=S.cara!=='kirim';$('c4b').hidden=S.cara!=='loco';
+  var loco=S.cara==='loco';$('qTruk').hidden=loco;$('qM3').hidden=!loco;$('qLbl').textContent=loco?'Jumlah (m³)':'Jumlah truk';qty()}
+radio($('cara'),'cara');radio($('tebal'),'tebal',qty);
+radio($('sapa'),'sapa',function(){if(!$('nama').value.trim())$('nama').focus()});
+$$('#prod button').forEach(function(b){b.onclick=function(){var v=b.dataset.v;if(S.prod[v])delete S.prod[v];else S.prod[v]=1;mark();save();upd();if(S.prod[v])setTimeout(function(){var bx=$(v+'Box');if(bx&&bx.getBoundingClientRect().bottom>innerHeight-120)bx.scrollIntoView({behavior:'smooth',block:'center'})},60)}});
+
+/* ---------- jumlah bata ---------- */
+function qty(){var pc=PCS[S.tebal]||83.33,h;
+  if(S.cara==='loco'){var m=parseFloat(String(S.m3).replace(',','.'))||0;h=m?'± '+fmt(Math.round(m*pc),0)+' biji bata tebal '+S.tebal+'.':'Ambil sendiri boleh kurang dari 1 truk.'}
+  else{$('tOut').innerHTML=S.truk+' truk<small>'+fmt(S.truk*TRUK)+' m³</small>';$('tMin').disabled=S.truk<=1;h='1 truk = 11,52 m³, ± '+fmt(Math.round(TRUK*pc),0)+' biji bata tebal '+S.tebal+'. Pengiriman per truk penuh.'}
+  $('qHint').textContent=h}
+$('tMin').onclick=function(){if(S.truk>1){S.truk--;qty();save()}};
+$('tPlus').onclick=function(){if(S.truk<20){S.truk++;qty();save()}};
+$('m3').value=S.m3||'';$('m3').oninput=function(){S.m3=this.value;qty();save();upd()};
+$$('#qM3 .qk button').forEach(function(b){b.onclick=function(){S.m3=b.dataset.m.replace('.',',');$('m3').value=b.dataset.m;qty();save();upd()}});
+
+/* ---------- baris panel ---------- */
+function rows(){
+  $('pRows').innerHTML=S.rows.map(function(r,i){return '<div class="prow" data-i="'+i+'"><div><span class="lbl">Panjang</span><select data-k="panjang" aria-label="Panjang panel baris '+(i+1)+'"><option value="">Pilih</option>'+PANJANG.map(function(p){return '<option value="'+p+'"'+(String(r.panjang)===String(p)?' selected':'')+'>'+p+' cm</option>'}).join('')+'</select></div><div><span class="lbl">Jumlah lembar</span><input type="number" data-k="lembar" inputmode="numeric" min="1" step="1" placeholder="0" value="'+(r.lembar||'')+'" aria-label="Jumlah lembar baris '+(i+1)+'"></div><button type="button" class="del" aria-label="Hapus baris"'+(S.rows.length<2?' style="visibility:hidden"':'')+'><svg><use href="#i-x"/></svg></button></div>'}).join('');
+  $$('#pRows .prow').forEach(function(el){var i=+el.dataset.i;
+    $$('[data-k]',el).forEach(function(f){f.addEventListener(f.tagName==='SELECT'?'change':'input',function(){S.rows[i][f.dataset.k]=f.value;tot();save();upd()})});
+    el.querySelector('.del').onclick=function(){S.rows.splice(i,1);rows();save();upd()}});tot()}
+function tot(){var m2=0,n=0;S.rows.forEach(function(r){var p=+r.panjang,l=+r.lembar;if(p&&l>0){m2+=p*60*l/10000;n+=l}});$('pTot').innerHTML=n?'Total <b>'+fmt(n,0)+' lembar</b> · ± '+fmt(m2)+' m² (lebar panel 60 cm)':'Lebar panel 60 cm. Pilih panjang lalu isi jumlah lembarnya.'}
+$('pAdd').onclick=function(){if(S.rows.length<9){S.rows.push({panjang:'',lembar:''});rows();save();var s=$$('#pRows select');s[s.length-1].focus()}};
+
+/* ---------- kab / kec ---------- */
+function picker(inp,list,src,get,set){var hi=-1;
+  function show(){var v=nz(inp.value),L=src(),cur=get(),raw=inp.value===cur?'':inp.value.toLowerCase().trim(),a=[],b=[];
+    L.forEach(function(k){var x=nz(k);if(!raw){a.push(k);return}var i=x.indexOf(v);if(i===0)a.push(k);else if(i>0)b.push(k)});var m=a.concat(b);hi=-1;
+    list.innerHTML=m.length?m.slice(0,80).map(function(k){return '<button type="button" role="option" data-v="'+k+'">'+k+'</button>'}).join(''):'<p>Tidak ada di daftar. Cek lagi ejaannya.</p>';
+    list.hidden=false;inp.setAttribute('aria-expanded','true');
+    $$('button',list).forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()});b.onclick=function(){pick(b.dataset.v)}})}
+  function hide(){list.hidden=true;inp.setAttribute('aria-expanded','false')}
+  function pick(v){inp.value=v;hide();set(v);inp.parentNode.classList.remove('bad')}
+  inp.addEventListener('focus',show);
+  inp.addEventListener('input',function(){var v=findIn(src(),inp.value);if(get()!==v)set(v,1);show()});
+  inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===inp)return;hide();if(!get()&&inp.value.trim()){var n=nz(inp.value),m=src().filter(function(k){return nz(k).indexOf(n)>-1});if(m.length===1)pick(m[0])}},160)});
+  inp.addEventListener('keydown',function(e){var bs=$$('button',list);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden)show();hi=(hi+(e.key==='ArrowDown'?1:bs.length-1))%Math.max(1,bs.length);bs.forEach(function(b,i){b.classList.toggle('hi',i===hi)});bs[hi]&&bs[hi].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();var t=bs[hi>=0?hi:0];if(t&&!list.hidden)t.click()}else if(e.key==='Escape')hide()})}
+function kp(){var k=$('kec');k.disabled=!S.kab;k.placeholder=S.kab?'Cari kecamatan di '+S.kab.replace(/^Kab\.\s*/,''):'Pilih kabupaten / kota dulu'}
+picker($('kab'),$('kabL'),function(){return KAB},function(){return S.kab},function(v,typing){S.kab=v;if(S.kec&&kecOf(v).indexOf(S.kec)<0){S.kec='';$('kec').value=''}kp();save();upd();if(v&&!typing)setTimeout(function(){$('kec').focus()},50)});
+picker($('kec'),$('kecL'),function(){return kecOf(S.kab)},function(){return S.kec},function(v,typing){S.kec=v;save();upd();if(v&&!typing)setTimeout(function(){$('desa').focus()},50)});
+
+/* ---------- teks biasa ---------- */
+['nama','hp1','hp2','desa','alamat','patokan','ambil','catatan'].forEach(function(id){var el=$(id);if(S[id])el.value=S[id];el.addEventListener('input',function(){S[id]=el.value;save();upd()})});
+$('nama').addEventListener('blur',function(){var v=this.value.replace(/\s+/g,' ').trim().replace(/(^|[\s'.-])([a-z])/g,function(m,a,b){return a+b.toUpperCase()});this.value=v;S.nama=v;save()});
+function hpFmt(el){el.addEventListener('blur',function(){var d=el.value.replace(/\D/g,'');if(/^62/.test(d))d='0'+d.slice(2);if(d.length>=10)el.value=d.replace(/^(\d{4})(\d{4})(\d+)$/,'$1-$2-$3');S[el.id]=el.value;save()})}
+hpFmt($('hp1'));hpFmt($('hp2'));
+function hpOk(v){var d=String(v||'').replace(/\D/g,'');if(/^62/.test(d))d='0'+d.slice(2);return /^08\d{8,11}$/.test(d)}
+function letters(v){return (String(v||'').match(/[A-Za-zÀ-ɏ]/g)||[]).length}
+
+/* ---------- cek kelengkapan ---------- */
+function items(){var a=[];
+  if(S.prod.bata){var m=S.cara==='loco'?(parseFloat(String(S.m3).replace(',','.'))||0):S.truk*TRUK;a.push({produk:'bata',tebal:S.tebal,m3:Math.round(m*100)/100,truk:S.cara==='loco'?null:S.truk})}
+  if(S.prod.panel)S.rows.forEach(function(r){if(+r.panjang&&+r.lembar>0)a.push({produk:'panel',panjang:+r.panjang,lembar:+r.lembar})});return a}
+function checks(){var it=items(),c=[];
+  c.push(['c1',!!S.cara,'Pilih diantar atau ambil sendiri']);
+  var pOk=!!(S.prod.bata||S.prod.panel)&&(!S.prod.bata||it.some(function(x){return x.produk==='bata'&&x.m3>0}))&&(!S.prod.panel||it.some(function(x){return x.produk==='panel'}));
+  c.push(['c2',pOk,!(S.prod.bata||S.prod.panel)?'Pilih produknya':'Lengkapi jumlah pesanan']);
+  c.push(['c3',!!S.sapa&&letters(S.nama)>=2&&hpOk(S.hp1)&&(!S.hp2||!String(S.hp2).trim()||hpOk(S.hp2)),!S.sapa?'Pilih sapaan Pak atau Bu':letters(S.nama)<2?'Isi nama (minimal 2 huruf)':!hpOk(S.hp1)?'Isi nomor HP yang benar (08…)':'Cek lagi nomor HP cadangan']);
+  if(S.cara==='kirim')c.push(['c4',!!S.kab&&!!S.kec&&String(S.desa||'').trim().length>=2&&String(S.alamat||'').trim().length>=5,!S.kab?'Pilih kabupaten / kota':!S.kec?'Pilih kecamatan':String(S.desa||'').trim().length<2?'Isi desa / kelurahan':'Isi alamat lengkap']);
+  return c}
+function upd(){var c=checks(),ok=c.filter(function(x){return x[1]}).length,first=c.filter(function(x){return !x[1]})[0];
+  c.forEach(function(x){$(x[0]).classList.toggle('done',x[1])});
+  $('prog').style.width=Math.round(ok/c.length*100)+'%';
+  $('need').textContent=first?(tried?'Belum lengkap: ':'Langkah berikutnya: ')+first[2].toLowerCase()+'.':'Sudah lengkap. Tekan kirim.';
+  if(tried)marks();return !first}
+function marks(){
+  $('cara').classList.toggle('bad',!S.cara);$('prod').classList.toggle('bad',!(S.prod.bata||S.prod.panel));
+  $('sapa').classList.toggle('bad',!S.sapa);$('nama').classList.toggle('bad',letters(S.nama)<2);$('hp1').classList.toggle('bad',!hpOk(S.hp1));
+  $('hp2').classList.toggle('bad',!!String(S.hp2||'').trim()&&!hpOk(S.hp2));
+  $('m3').classList.toggle('bad',S.cara==='loco'&&S.prod.bata&&!(parseFloat(String(S.m3).replace(',','.'))>0));
+  $$('#pRows .prow').forEach(function(el,i){var r=S.rows[i]||{},emp=!(+r.panjang&&+r.lembar>0);el.querySelector('select').classList.toggle('bad',emp&&!(+r.panjang));el.querySelector('input').classList.toggle('bad',emp&&!(+r.lembar>0))});
+  if(S.cara==='kirim'){$('kabW').classList.toggle('bad',!S.kab);$('kecW').classList.toggle('bad',!S.kec);$('desa').classList.toggle('bad',String(S.desa||'').trim().length<2);$('alamat').classList.toggle('bad',String(S.alamat||'').trim().length<5)}}
+
+/* ---------- teks WhatsApp ---------- */
+function hpTxt(v){var d=String(v||'').replace(/\D/g,'');if(/^62/.test(d))d='0'+d.slice(2);return d.replace(/^(\d{4})(\d{4})(\d+)$/,'$1-$2-$3')}
+function waText(kode){var it=items(),L=[];
+  L.push('Halo '+NAMA+', saya sudah isi form data pesanan'+(kode?' (kode '+kode+')':'')+'.');
+  L.push('');
+  L.push('• Nama: '+S.sapa+' '+String(S.nama||'').trim());
+  L.push('• HP: '+hpTxt(S.hp1)+(String(S.hp2||'').trim()?' / cadangan '+hpTxt(S.hp2):''));
+  it.forEach(function(x){if(x.produk==='bata')L.push('• Bata ringan '+x.tebal+': '+(x.truk?x.truk+' truk ('+fmt(x.m3)+' m³)':fmt(x.m3)+' m³'))});
+  var pn=it.filter(function(x){return x.produk==='panel'});if(pn.length)L.push('• Panel lantai: '+pn.map(function(x){return x.panjang+' cm × '+x.lembar+' lembar'}).join(', '));
+  if(S.cara==='kirim'){L.push('• Kirim ke: '+[String(S.alamat||'').trim().replace(/\s*\n\s*/g,', '),'Desa '+String(S.desa||'').trim(),'Kec. '+S.kec,S.kab].join(', '));if(String(S.patokan||'').trim())L.push('• Patokan: '+String(S.patokan).trim())}
+  else{L.push('• Ambil sendiri di pabrik (loco)'+(String(S.ambil||'').trim()?', diambil oleh '+String(S.ambil).trim():''))}
+  if(String(S.catatan||'').trim())L.push('• Catatan: '+String(S.catatan).trim().replace(/\s*\n\s*/g,'; '));
+  L.push('');
+  L.push(S.cara==='kirim'?'Mohon dicek dan dikonfirmasi ya. Sharelok saya kirim setelah ini.':'Mohon dicek dan dikonfirmasi ya.');
+  return L.join('\n')}
+function waUrl(kode){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(waText(kode))}
+
+/* ---------- kirim ---------- */
+$('send').onclick=function(){
+  tried=true;if(!upd()){var c=checks().filter(function(x){return !x[1]})[0];if(c){var el=$(c[0]);el.scrollIntoView({behavior:'smooth',block:'start'})}ev('pesan_belum_lengkap',{langkah:c&&c[0]});return}
+  if(sent)return;var b=$('send');b.classList.add('wait');b.querySelector('span').textContent='Mengirim…';
+  var body={brand:BRAND,sapaan:S.sapa,nama:String(S.nama||'').trim(),hp1:S.hp1,hp2:S.hp2||'',cara:S.cara,items:items(),catatan:S.catatan||'',x:$('web').value,
+    sumber:(q.get('src')||q.get('utm_source')||'link')+(document.referrer?' · '+document.referrer.slice(0,60):'')};
+  if(S.cara==='kirim'){body.kabupaten=S.kab;body.kecamatan=S.kec;body.desa=S.desa;body.alamat=S.alamat;body.patokan=S.patokan||''}else body.pengambil=S.ambil||'';
+  var to=new Promise(function(res){setTimeout(function(){res(null)},9000)});
+  Promise.race([fetch(SB+'/rpc/pesanan_kirim',{method:'POST',cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p:body})}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),to])
+  .then(function(res){
+    if(res&&res.status==='error'){b.classList.remove('wait');b.querySelector('span').textContent='Kirim & lanjut ke WhatsApp';$('need').textContent=res.pesan||'Ada yang belum lengkap.';return}
+    sent=true;var kode=res&&res.status==='ok'?res.kode:'';finish(kode)})};
+function finish(kode){var u=waUrl(kode);
+  ev('pesan_kirim',{tersimpan:kode?1:0,cara:S.cara,produk:Object.keys(S.prod).join('+')});
+  $('vForm').hidden=true;$('bar').hidden=true;$('vDone').hidden=false;
+  $('dWa').href=u;if(kode){$('dKode').textContent='Kode: '+kode;$('dKode').hidden=false}
+  else $('dText').textContent='Sekarang lanjut ke WhatsApp dan tekan kirim. Datamu ikut terkirim di pesan itu, jadi admin tetap bisa langsung cek.';
+  $('dWa').onclick=function(){ev('pesan_buka_wa')};
+  scrollTo(0,0);try{localStorage.removeItem('pesan.v1')}catch(e){}
+  setTimeout(function(){location.href=u},900)}
+
+/* ---------- mulai ---------- */
+if(S.sapa&&S.nama)$('hello').innerHTML='Halo, '+S.sapa+' '+String(S.nama).replace(/[&<>"']/g,'').split(' ')[0]+'!<br>Pesananmu <em>kami siapkan.</em>';
+if(S.kab){$('kab').value=S.kab;if(S.kec)$('kec').value=S.kec}kp();
+if(!S.rows||!S.rows.length)S.rows=[{panjang:'',lembar:''}];
+rows();mark();upd();
+})();
+</script>
+</body>
+</html>
