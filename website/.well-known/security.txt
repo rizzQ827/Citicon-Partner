@@ -1,0 +1,6 @@
+# Menemukan celah keamanan di web ini? Kabari kami lewat WhatsApp.
+Contact: https://wa.me/628113237070
+Expires: 2027-12-28T17:00:00.000Z
+Preferred-Languages: id, en
+Canonical: https://citicon-partner.com/.well-known/security.txt
+Policy: https://citicon-partner.com/kebijakan-privasi

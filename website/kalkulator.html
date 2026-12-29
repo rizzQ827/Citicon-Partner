@@ -32,6 +32,7 @@
 <meta name="color-scheme" content="light">
 
 <!-- Favicon -->
+<link rel="manifest" href="/site.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png?v=2">
@@ -1119,8 +1120,8 @@ body{-webkit-touch-callout:none}
     <div class="calc" id="calc">
       <div class="cf">
         <div class="cs" role="tablist" aria-label="Pilih produk yang dihitung"><span class="cs-ind" aria-hidden="true"></span><button type="button" role="tab" class="on" data-c="bata" aria-selected="true"><svg><use href="#i-bata"/></svg>Bata Ringan</button><button type="button" role="tab" data-c="panel" aria-selected="false"><svg><use href="#i-panel"/></svg>Panel Lantai</button></div>
-        <div class="fld kb-wrap"><span>Kirim ke kabupaten / kota</span><div class="kq"><svg><use href="#i-search"/></svg><input id="cKab" type="text" autocomplete="off" placeholder="Ketik, contoh: Sidoarjo" role="combobox" aria-expanded="false" aria-controls="cKabL"></div><div class="kl" id="cKabL" role="listbox" hidden></div></div>
-        <div class="fld kb-wrap"><span>Kecamatan</span><div class="kq"><svg><use href="#i-pin"/></svg><input id="cKec" type="text" autocomplete="off" placeholder="Pilih kabupaten / kota dulu" disabled aria-controls="cKecL"></div><div class="kl" id="cKecL" role="listbox" hidden></div></div>
+        <div class="fld kb-wrap"><span>Kirim ke kabupaten / kota</span><div class="kq"><svg><use href="#i-search"/></svg><input id="cKab" aria-label="Kabupaten atau kota tujuan" aria-label="Kabupaten atau kota tujuan" type="text" autocomplete="off" placeholder="Ketik, contoh: Sidoarjo" role="combobox" aria-expanded="false" aria-controls="cKabL"></div><div class="kl" id="cKabL" role="listbox" hidden></div></div>
+        <div class="fld kb-wrap"><span>Kecamatan</span><div class="kq"><svg><use href="#i-pin"/></svg><input id="cKec" aria-label="Kecamatan tujuan" aria-label="Kecamatan tujuan" type="text" autocomplete="off" placeholder="Pilih kabupaten / kota dulu" disabled aria-controls="cKecL"></div><div class="kl" id="cKecL" role="listbox" hidden></div></div>
         <div class="cg" data-for="bata">
           <div class="fld"><span>Tebal bata</span><div class="opts" id="cTebal"><button type="button" class="opt" data-v="75">7,5 cm</button><button type="button" class="opt on" data-v="100">10 cm</button><button type="button" class="opt" data-v="125">12,5 cm</button></div></div>
           <div class="c2">
@@ -1162,7 +1163,7 @@ body{-webkit-touch-callout:none}
         <div><small>Kontak</small><a href="https://wa.me/628113237070" target="_blank" rel="noopener">0811-3237-070</a><span>Kantor: Krian, Sidoarjo</span><a href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener">Muat (loco): Pungging, Mojokerto</a></div>
       </div>
     </div>
-    <div class="foot-bot">© 2026 Citicon Partner · dikelola <b>Procon Persada</b>, Sidoarjo</div>
+    <div class="foot-bot">© 2026 Citicon Partner · dikelola <b>Procon Persada</b>, Sidoarjo · <a href="/kebijakan-privasi" style="display:inline-block;padding:6px 0;color:inherit;text-decoration:underline;text-underline-offset:3px">Kebijakan privasi</a></div>
   </div>
 </footer>
 

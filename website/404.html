@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script>/* gtag + pelacak dimuat setelah interaksi pertama supaya halaman cepat; event tetap antre di dataLayer */
+(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-832LFW9HRJ';document.head.appendChild(s);var t=document.createElement('script');t.defer=1;t.src='/assets/track.js?v=20261208';document.head.appendChild(t)}
+['pointerdown','keydown','touchstart','wheel'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(function(){if(window.__clr)return;window.__clr=1;var c=window.clarity=window.clarity||function(){(c.q=c.q||[]).push(arguments)};var t=document.createElement('script');t.async=1;t.src='https://www.clarity.ms/tag/zot16l7l8l';document.head.appendChild(t);c('set','kota',window.CITICON_KOTA||'lain')},1200)});addEventListener('mousemove',function m(e){if(e.movementX||e.movementY){removeEventListener('mousemove',m);g()}},{passive:true})})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-832LFW9HRJ');
+  /* Google Ads Citicon: isi CT_AW + CT_AW_LABEL setelah akun Ads aktif */
+  window.CT_AW = 'AW-18617801650';
+  window.CT_AW_LABEL = 'ud49CLupxMYdELK31K1F';
+  if (window.CT_AW) gtag('config', window.CT_AW);
+</script>
+<!-- Event snippet: Klik WhatsApp -->
+<script>
+  window.CITICON_KOTA = 'Halaman 404';
+  function trackWhatsAppConversion(titik) {
+    if (window.CT_AW && window.CT_AW_LABEL) gtag('event', 'conversion', { 'send_to': window.CT_AW + '/' + window.CT_AW_LABEL });
+    gtag('event', 'whatsapp_click', { cta_lokasi: titik || 'lain', kota: window.CITICON_KOTA });
+  }
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halaman tidak ditemukan · Citicon Partner</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F1EC">
+<link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url(/assets/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url(/assets/fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;font-display:swap;src:url(/assets/fonts/poppins-700.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:800;font-display:swap;src:url(/assets/fonts/poppins-800.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#F3F1EC;color:#17171A;font-family:"Poppins",Arial,sans-serif;font-size:16px;line-height:1.7}
+a{color:#0E7A3E}
+a:focus-visible{outline:3px solid #0E7A3E;outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.g{background:#0E7A3E;color:#fff}.o{background:#fff;color:#17171A;box-shadow:inset 0 0 0 1.5px rgba(22,28,26,.18)}
+body{min-height:100svh;display:grid;place-items:center;padding:32px 20px;text-align:center}
+main{max-width:520px}
+b{display:block;margin-top:36px;font-size:96px;font-weight:800;letter-spacing:-.05em;line-height:1;color:#0E7A3E}
+h1{margin-top:12px;font-size:28px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+p{margin-top:12px;color:#5A5A62;text-wrap:pretty}
+.c{margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+<img src="/assets/images/citicon-partner-logo.svg?v=2" alt="Citicon Partner" width="160" height="38">
+<b>404</b>
+<h1>Halamannya tidak ada.</h1>
+<p>Mungkin tautannya salah ketik atau sudah dipindah. Kembali ke beranda, atau langsung tanya admin.</p>
+<div class="c"><a class="btn g" href="/">Ke beranda</a><a class="btn o" href="/kalkulator">Hitung kebutuhan</a><a class="btn o" href="https://wa.me/628113237070" onclick="try{trackWhatsAppConversion('404')}catch(e){}">Chat WhatsApp</a></div>
+</main>
+</body>
+</html>
