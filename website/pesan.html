@@ -10,7 +10,7 @@
 <title>Data Pesanan — Citicon Partner</title>
 <meta name="description" content="Isi data pengiriman dan pesananmu untuk invoice Citicon Partner. Cukup 2 menit, lalu lanjut ke WhatsApp.">
 <meta property="og:title" content="Pesananmu tinggal selangkah lagi. Isi data kirimnya di sini.">
-<meta property="og:description" content="Isi data untuk invoice & pengiriman CITICON, cukup 2 menit. Setelah itu langsung lanjut ke WhatsApp admin.">
+<meta property="og:description" content="Isi data untuk invoice & pengiriman CITICON, cukup 1 menit. Setelah itu langsung lanjut ke WhatsApp admin.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Citicon Partner">
 <meta property="og:locale" content="id_ID">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://citicon-partner.com/assets/og-pesan.jpg?v=p1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tinggal selangkah, pesananmu kami siapkan. Isi data kirim untuk invoice CITICON, cukup 2 menit.">
+<meta property="og:image:alt" content="Tinggal selangkah, pesananmu kami siapkan. Isi data kirim untuk invoice CITICON, cukup 1 menit.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://citicon-partner.com/assets/og-pesan.jpg?v=p1">
 <link rel="manifest" href="/site.webmanifest">
@@ -175,6 +175,26 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (min-width:700px){.wrap{padding-top:28px}.card{padding:22px 22px}}
 .seg button.on svg,.cs button.on svg,.opt button.on svg{--ik-o:none;--ik-f:inline}.opt button.on svg{color:#fff;opacity:.8}
+
+/* ringkas 2027-01: pilihan kecil sebaris, field opsional disembunyikan */
+.head{padding:18px 18px 16px}.head h1{margin:10px 0 6px}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cs:first-of-type{margin-top:0}
+.cs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .2s var(--spring);padding:8px 10px}
+.cs button svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.cs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cs button.on svg{color:#fff;opacity:.85}
+.cs button:active{transform:scale(.97)}
+.cs.bad button{border-color:var(--red)!important}
+.sub{margin-top:10px;padding:12px 14px}
+.sub .stp{margin-top:0}
+.more{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.more button{display:inline-flex;align-items:center;gap:5px;border:1px dashed var(--line2);background:transparent;border-radius:99px;padding:6px 12px 6px 9px;font-size:12.5px;font-weight:600;color:var(--mute);cursor:pointer}
+.more button svg{width:14px;height:14px}
+.more:empty,.more:not(:has(button:not([hidden]))){display:none}
+.hint .hi-ic{width:14px;height:14px;vertical-align:-2px;margin-right:5px;color:var(--red)}
+.pk .list button b{font-weight:600}
+textarea{min-height:64px}
 </style>
 </head>
 <body>
@@ -202,29 +222,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
     <div class="head">
       <span class="pill"><b>Pesanan</b>Citicon Partner</span>
       <h1 id="hello">Tinggal <em>selangkah,</em><br>pesananmu <em>kami siapkan.</em></h1>
-      <p>Isi data di bawah untuk invoice dan pengiriman. Cukup sekitar 2 menit.</p>
-      <div class="flow"><span><i>1</i>Isi data</span><span><i>2</i>Lanjut ke WhatsApp</span><span><i>3</i>Admin konfirmasi</span></div>
+      <p>Cukup 1 menit. Setelah kirim, langsung lanjut ke WhatsApp.</p>
     </div>
 
-    <!-- 1. cara terima -->
+    <!-- 1. pesanan -->
     <section class="card" id="c1">
-      <div class="sec"><span class="no">1</span><div><h2>Barangnya diantar atau diambil?</h2></div></div>
-      <div class="opt" id="cara" role="radiogroup" aria-label="Cara terima barang">
-        <button type="button" data-v="kirim" role="radio" aria-checked="false"><svg><use href="#i-truck"/></svg><b>Diantar ke lokasi</b><small>Dikirim truk dari pabrik</small></button>
-        <button type="button" data-v="loco" role="radio" aria-checked="false"><svg><use href="#i-factory"/></svg><b>Ambil sendiri</b><small>Muat di pabrik (loco)</small></button>
+      <div class="sec"><span class="no">1</span><h2>Pesanan</h2></div>
+      <div class="cs" id="prod" role="radiogroup" aria-label="Produk">
+        <button type="button" data-v="bata" role="radio" aria-checked="false"><svg><use href="#i-bata"/></svg>Bata ringan</button>
+        <button type="button" data-v="panel" role="radio" aria-checked="false"><svg><use href="#i-panel"/></svg>Panel lantai</button>
       </div>
-    </section>
-
-    <!-- 2. pesanan -->
-    <section class="card" id="c2">
-      <div class="sec"><span class="no">2</span><div><h2>Pesanan</h2><small>Isi sesuai yang sudah disepakati di chat.</small></div></div>
-      <div class="opt" id="prod" role="radiogroup" aria-label="Produk">
-        <button type="button" data-v="bata" role="radio" aria-checked="false"><svg><use href="#i-bata"/></svg><b>Bata Ringan</b><small>untuk dinding</small></button>
-        <button type="button" data-v="panel" role="radio" aria-checked="false"><svg><use href="#i-panel"/></svg><b>Panel Lantai</b><small>untuk lantai / dak</small></button>
+      <div class="cs" id="cara" role="radiogroup" aria-label="Cara terima barang">
+        <button type="button" data-v="kirim" role="radio" aria-checked="false"><svg><use href="#i-truck"/></svg>Diantar</button>
+        <button type="button" data-v="loco" role="radio" aria-checked="false"><svg><use href="#i-factory"/></svg>Ambil sendiri</button>
       </div>
 
       <div class="sub" id="bataBox" hidden>
-        <h3><svg><use href="#i-bata"/></svg>Bata Ringan CITICON</h3>
         <div id="tebalW" hidden>
           <span class="lbl">Tebal bata</span>
           <div class="seg" id="tebal"><button type="button" data-v="10 cm">10 cm</button></div>
@@ -232,59 +245,47 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
         <span class="lbl" id="qLbl">Jumlah</span>
         <div id="qTruk" class="stp"><button type="button" id="tMin" aria-label="Kurangi truk">−</button><output id="tOut" aria-live="polite">1 truk<small>11,52 m³</small></output><button type="button" id="tPlus" aria-label="Tambah truk">+</button></div>
         <div id="qM3" hidden>
-          <div class="m3"><input type="number" id="m3" aria-label="Jumlah dalam meter kubik" aria-label="Jumlah dalam meter kubik" inputmode="decimal" min="1" step="0.01" placeholder="Contoh: 5"><span>m³</span></div>
-          <div class="qk"><button type="button" data-m="11.52">1 truk (11,52 m³)</button><button type="button" data-m="23.04">2 truk</button></div>
+          <div class="m3"><input type="number" id="m3" aria-label="Jumlah dalam meter kubik" inputmode="decimal" min="1" step="0.01" placeholder="Contoh: 5" enterkeyhint="next"><span>m³</span></div>
         </div>
         <p class="hint" id="qHint"></p>
       </div>
 
       <div class="sub" id="panelBox" hidden>
-        <h3><svg><use href="#i-panel"/></svg>Panel Lantai CITICON</h3>
         <div id="pRows"></div>
         <button type="button" class="add" id="pAdd"><svg><use href="#i-plus"/></svg>Tambah ukuran lain</button>
         <p class="tot" id="pTot"></p>
       </div>
     </section>
 
-    <!-- 3. penerima -->
+    <!-- 2. data -->
     <section class="card" id="c3">
-      <div class="sec"><span class="no">3</span><div><h2>Nama &amp; nomor HP</h2><small>Untuk invoice dan dihubungi sopir.</small></div></div>
+      <div class="sec"><span class="no">2</span><h2>Data penerima</h2></div>
       <label class="lbl" for="nama">Nama di invoice</label>
-      <div class="nm" id="nmW"><div class="seg" id="sapa" role="radiogroup" aria-label="Sapaan"><button type="button" data-v="Pak" role="radio" aria-checked="false">Pak</button><button type="button" data-v="Bu" role="radio" aria-checked="false">Bu</button></div><input type="text" id="nama" maxlength="50" autocomplete="name" autocapitalize="words" placeholder="Nama lengkap"></div>
+      <div class="nm" id="nmW"><div class="seg" id="sapa" role="radiogroup" aria-label="Sapaan"><button type="button" data-v="Pak" role="radio" aria-checked="false">Pak</button><button type="button" data-v="Bu" role="radio" aria-checked="false">Bu</button></div><input type="text" id="nama" maxlength="50" autocomplete="name" autocapitalize="words" placeholder="Nama lengkap" enterkeyhint="next"></div>
       <label class="lbl" for="hp1">Nomor HP / WhatsApp</label>
-      <input type="tel" id="hp1" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="0812-3456-7890">
-      <label class="lbl" for="hp2">Nomor HP cadangan <em>(opsional)</em></label>
-      <input type="tel" id="hp2" inputmode="tel" maxlength="18" placeholder="Nomor lain yang bisa dihubungi sopir">
-    </section>
+      <input type="tel" id="hp1" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="0812-3456-7890" enterkeyhint="next">
+      <div id="hp2W" hidden><label class="lbl" for="hp2">Nomor HP cadangan</label>
+      <input type="tel" id="hp2" inputmode="tel" maxlength="18" placeholder="Nomor lain yang bisa dihubungi sopir" enterkeyhint="next"></div>
 
-    <!-- 4a. alamat kirim -->
-    <section class="card" id="c4" hidden>
-      <div class="sec"><span class="no">4</span><div><h2>Alamat kirim</h2><small>Sejelas mungkin supaya truk tidak nyasar.</small></div></div>
-      <label class="lbl" for="kab">Kabupaten / kota</label>
-      <div class="pk" id="kabW"><input type="text" id="kab" autocomplete="off" placeholder="Ketik, contoh: Sidoarjo" role="combobox" aria-expanded="false" aria-controls="kabL"><div class="list" id="kabL" role="listbox" hidden></div></div>
-      <label class="lbl" for="kec">Kecamatan</label>
-      <div class="pk" id="kecW"><input type="text" id="kec" autocomplete="off" placeholder="Pilih kabupaten / kota dulu" disabled role="combobox" aria-expanded="false" aria-controls="kecL"><div class="list" id="kecL" role="listbox" hidden></div></div>
-      <label class="lbl" for="desa">Desa / kelurahan</label>
-      <input type="text" id="desa" maxlength="60" placeholder="Contoh: Sidomulyo">
-      <label class="lbl" for="alamat">Alamat lengkap</label>
-      <textarea id="alamat" maxlength="300" placeholder="Nama jalan / gang, RT/RW, nomor rumah"></textarea>
-      <label class="lbl" for="patokan">Patokan <em>(opsional)</em></label>
-      <input type="text" id="patokan" maxlength="200" placeholder="Contoh: sebelah masjid, depan toko bangunan">
-      <div class="info"><svg><use href="#i-pin"/></svg><span>Setelah ini, kirim <b>sharelok</b> (bagikan lokasi) di WhatsApp ya, supaya sopir langsung ketemu lokasinya.</span></div>
-    </section>
-
-    <!-- 4b. ambil sendiri -->
-    <section class="card" id="c4b" hidden>
-      <div class="sec"><span class="no">4</span><div><h2>Ambil di pabrik</h2><small>Pakai truk sendiri.</small></div></div>
-      <div class="info" style="margin-top:0"><svg><use href="#i-factory"/></svg><span>Lokasi muat: <b>Jl. Raya Pacet KM 3, Jatilangkung, Kec. Pungging, Kab. Mojokerto</b>. <a href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener">Buka di Google Maps</a>.<br>Jadwal muat dikonfirmasi admin setelah pembayaran.</span></div>
-      <label class="lbl" for="ambil">Yang mengambil <em>(opsional)</em></label>
-      <input type="text" id="ambil" maxlength="80" placeholder="Nama sopir / nomor polisi truk, kalau sudah tahu">
-    </section>
-
-    <!-- 5. catatan -->
-    <section class="card" id="c5">
-      <div class="sec"><span class="no">5</span><div><h2>Catatan <span style="font-weight:500;color:var(--mute2)">(opsional)</span></h2></div></div>
-      <textarea id="catatan" aria-label="Catatan, opsional" aria-label="Catatan, opsional" maxlength="500" placeholder="Contoh: jalan masuk sempit, truk besar hanya sampai depan gang"></textarea>
+      <div id="kirimBox">
+        <label class="lbl" for="lok">Kecamatan tujuan</label>
+        <div class="pk" id="lokW"><input type="text" id="lok" autocomplete="off" placeholder="Ketik kecamatan, contoh: Candi" role="combobox" aria-expanded="false" aria-controls="lokL" enterkeyhint="next"><div class="list" id="lokL" role="listbox" hidden></div></div>
+        <label class="lbl" for="alamat">Alamat lengkap</label>
+        <textarea id="alamat" maxlength="300" rows="2" placeholder="Desa, jalan / gang, RT/RW, nomor rumah, patokan"></textarea>
+        <p class="hint"><svg class="hi-ic"><use href="#i-pin"/></svg>Sharelok bisa dikirim nanti di WhatsApp.</p>
+      </div>
+      <div id="locoBox" hidden>
+        <div class="info"><svg><use href="#i-factory"/></svg><span>Muat di <b>Jl. Raya Pacet KM 3, Jatilangkung, Kec. Pungging, Kab. Mojokerto</b>. <a href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener">Buka Maps</a>. Jadwal muat dikonfirmasi admin.</span></div>
+        <div id="ambilW" hidden><label class="lbl" for="ambil">Yang mengambil</label>
+        <input type="text" id="ambil" maxlength="80" placeholder="Nama sopir / nomor polisi truk"></div>
+      </div>
+      <div id="catW" hidden><label class="lbl" for="catatan">Catatan</label>
+      <textarea id="catatan" maxlength="500" rows="2" placeholder="Contoh: jalan masuk sempit, truk besar hanya sampai depan gang"></textarea></div>
+      <div class="more" id="more">
+        <button type="button" data-f="hp2W"><svg><use href="#i-plus"/></svg>HP cadangan</button>
+        <button type="button" data-f="ambilW"><svg><use href="#i-plus"/></svg>Yang mengambil</button>
+        <button type="button" data-f="catW"><svg><use href="#i-plus"/></svg>Catatan</button>
+      </div>
       <input class="hp" type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
     </section>
     <p class="hint" style="margin:14px 4px 0;text-align:center">Datamu hanya dipakai untuk pesanan ini. <a href="/kebijakan-privasi" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Kebijakan privasi</a></p>
@@ -319,9 +320,9 @@ function $(i){return document.getElementById(i)}
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function fmt(n,d){return Number(n).toLocaleString('id-ID',{maximumFractionDigits:d==null?2:d})}
 function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
-var S={cara:'',prod:{},tebal:TEBAL_DEF,truk:1,m3:'',rows:[{panjang:'',lembar:''}],sapa:'',kab:'',kec:''},tried=false,sent=false;
-try{var old=JSON.parse(localStorage.getItem('pesan.v1')||'null');if(old&&old.t>Date.now()-3*864e5)S=Object.assign(S,old.s)}catch(e){}
-function save(){try{localStorage.setItem('pesan.v1',JSON.stringify({t:Date.now(),s:S}))}catch(e){}}
+var S={cara:'kirim',prod:{bata:1},tebal:TEBAL_DEF,truk:1,m3:'',rows:[{panjang:'',lembar:''}],sapa:'',kab:'',kec:''},tried=false,sent=false;
+try{var old=JSON.parse(localStorage.getItem('pesan.v2')||'null');if(old&&old.t>Date.now()-3*864e5)S=Object.assign(S,old.s)}catch(e){}
+function save(){try{localStorage.setItem('pesan.v2',JSON.stringify({t:Date.now(),s:S}))}catch(e){}}
 
 /* isi awal dari link admin: ?s=Pak&n=Budi&hp=0812..&p=bata|panel&cara=kirim|loco&kab=..&kec=.. */
 var q=new URLSearchParams(location.search);
@@ -344,7 +345,8 @@ function mark(){
   $$('#tebal button').forEach(function(b){b.classList.toggle('on',S.tebal===b.dataset.v)});
   $$('#sapa button').forEach(function(b){var on=S.sapa===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   $('bataBox').hidden=!S.prod.bata;$('panelBox').hidden=!S.prod.panel;
-  $('c4').hidden=S.cara!=='kirim';$('c4b').hidden=S.cara!=='loco';
+  $('kirimBox').hidden=S.cara!=='kirim';$('locoBox').hidden=S.cara!=='loco';
+  $$('#more button').forEach(function(b){var f=$(b.dataset.f);b.hidden=!f.hidden||(b.dataset.f==='ambilW'&&S.cara!=='loco')});
   var loco=S.cara==='loco';$('qTruk').hidden=loco;$('qM3').hidden=!loco;$('qLbl').textContent=loco?'Jumlah (m³)':'Jumlah truk';qty()}
 radio($('cara'),'cara');radio($('tebal'),'tebal',qty);
 radio($('sapa'),'sapa',function(){if(!$('nama').value.trim())$('nama').focus()});
@@ -358,7 +360,6 @@ function qty(){var pc=PCS[S.tebal]||83.33,h;
 $('tMin').onclick=function(){if(S.truk>1){S.truk--;qty();save()}};
 $('tPlus').onclick=function(){if(S.truk<20){S.truk++;qty();save()}};
 $('m3').value=S.m3||'';$('m3').oninput=function(){S.m3=this.value;qty();save();upd()};
-$$('#qM3 .qk button').forEach(function(b){b.onclick=function(){S.m3=b.dataset.m.replace('.',',');$('m3').value=b.dataset.m;qty();save();upd()}});
 
 /* ---------- baris panel ---------- */
 function rows(){
@@ -382,12 +383,35 @@ function picker(inp,list,src,get,set){var hi=-1;
   inp.addEventListener('input',function(){var v=findIn(src(),inp.value);if(get()!==v)set(v,1);show()});
   inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===inp)return;hide();if(!get()&&inp.value.trim()){var n=nz(inp.value),m=src().filter(function(k){return nz(k).indexOf(n)>-1});if(m.length===1)pick(m[0])}},160)});
   inp.addEventListener('keydown',function(e){var bs=$$('button',list);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden)show();hi=(hi+(e.key==='ArrowDown'?1:bs.length-1))%Math.max(1,bs.length);bs.forEach(function(b,i){b.classList.toggle('hi',i===hi)});bs[hi]&&bs[hi].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();var t=bs[hi>=0?hi:0];if(t&&!list.hidden)t.click()}else if(e.key==='Escape')hide()})}
-function kp(){var k=$('kec');k.disabled=!S.kab;k.placeholder=S.kab?'Cari kecamatan di '+S.kab.replace(/^Kab\.\s*/,''):'Pilih kabupaten / kota dulu'}
-picker($('kab'),$('kabL'),function(){return KAB},function(){return S.kab},function(v,typing){S.kab=v;if(S.kec&&kecOf(v).indexOf(S.kec)<0){S.kec='';$('kec').value=''}kp();save();upd();if(v&&!typing)setTimeout(function(){$('kec').focus()},50)});
-picker($('kec'),$('kecL'),function(){return kecOf(S.kab)},function(){return S.kec},function(v,typing){S.kec=v;save();upd();if(v&&!typing)setTimeout(function(){$('desa').focus()},50)});
+/* satu kolom lokasi: ketik kecamatan (atau kabupaten), kab ikut terisi */
+var LOK=[];KAB.forEach(function(k){kecOf(k).forEach(function(c){LOK.push({c:c,k:k,n:nz(c),nk:nz(k)})})});
+function kabPendek(k){return String(k).replace(/^Kab\.\s*/,'')}
+function lokTxt(){return S.kec&&S.kab?S.kec+', '+kabPendek(S.kab):''}
+(function(){var inp=$('lok'),list=$('lokL'),hi=-1;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function show(){var raw=inp.value===lokTxt()?'':inp.value,v=nz(raw.split(',')[0]),a=[],b=[],c=[];
+    if(!v){LOK.forEach(function(x){if(S.kab&&x.k===S.kab)a.push(x)})}
+    else LOK.forEach(function(x){var i=x.n.indexOf(v);if(i===0)a.push(x);else if(x.nk.indexOf(v)===0)b.push(x);else if(i>0)c.push(x)});
+    var m=a.concat(b,c);if(S.kab&&v)m.sort(function(p,q){return (q.k===S.kab)-(p.k===S.kab)});hi=-1;
+    if(!v&&!m.length){hide();return}
+    list.innerHTML=m.length?m.slice(0,60).map(function(x){return '<button type="button" role="option" data-i="'+LOK.indexOf(x)+'"><b>'+esc(x.c)+'</b><small>'+esc(x.k)+'</small></button>'}).join(''):'<p>Tidak ketemu. Coba ketik nama kecamatan atau kabupatennya.</p>';
+    list.hidden=false;inp.setAttribute('aria-expanded','true');
+    $$('button',list).forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()});b.onclick=function(){pick(LOK[+b.dataset.i])}})}
+  function hide(){list.hidden=true;inp.setAttribute('aria-expanded','false')}
+  function pick(x){S.kab=x.k;S.kec=x.c;inp.value=lokTxt();hide();$('lokW').classList.remove('bad');save();upd();setTimeout(function(){$('alamat').focus()},50)}
+  inp.addEventListener('focus',show);
+  inp.addEventListener('input',function(){if(S.kec){S.kec='';save();upd()}show()});
+  inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===inp)return;hide();if(!S.kec&&inp.value.trim()){var v=nz(inp.value.split(',')[0]),m=LOK.filter(function(x){return x.n===v});if(m.length===1)pick(m[0])}},160)});
+  inp.addEventListener('keydown',function(e){var bs=$$('button',list);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden){show();bs=$$('button',list)}hi=(hi+(e.key==='ArrowDown'?1:bs.length-1))%Math.max(1,bs.length);bs.forEach(function(b,i){b.classList.toggle('hi',i===hi)});bs[hi]&&bs[hi].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();var t=bs[hi>=0?hi:0];if(t&&!list.hidden)t.click()}else if(e.key==='Escape')hide()})})();
+
+/* ---------- isian opsional (muncul saat diketuk) ---------- */
+$$('#more button').forEach(function(b){b.onclick=function(){var f=$(b.dataset.f);f.hidden=false;b.hidden=true;var el=f.querySelector('input,textarea');el&&el.focus()}});
+var OPT={hp2:'hp2W',ambil:'ambilW',catatan:'catW'};Object.keys(OPT).forEach(function(id){if(String(S[id]||'').trim())$(OPT[id]).hidden=false});
+/* Enter = pindah ke isian berikutnya */
+['nama','hp1','hp2'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key!=='Enter')return;e.preventDefault();var t=$(id==='nama'?'hp1':(S.cara==='kirim'?'lok':'catatan'));if(t&&t.offsetParent)t.focus();else this.blur()})});
 
 /* ---------- teks biasa ---------- */
-['nama','hp1','hp2','desa','alamat','patokan','ambil','catatan'].forEach(function(id){var el=$(id);if(S[id])el.value=S[id];el.addEventListener('input',function(){S[id]=el.value;save();upd()})});
+['nama','hp1','hp2','alamat','ambil','catatan'].forEach(function(id){var el=$(id);if(S[id])el.value=S[id];el.addEventListener('input',function(){S[id]=el.value;save();upd()})});
 $('nama').addEventListener('blur',function(){var v=this.value.replace(/\s+/g,' ').trim().replace(/(^|[\s'.-])([a-z])/g,function(m,a,b){return a+b.toUpperCase()});this.value=v;S.nama=v;save()});
 function hpFmt(el){el.addEventListener('blur',function(){var d=el.value.replace(/\D/g,'');if(/^62/.test(d))d='0'+d.slice(2);if(d.length>=10)el.value=d.replace(/^(\d{4})(\d{4})(\d+)$/,'$1-$2-$3');S[el.id]=el.value;save()})}
 hpFmt($('hp1'));hpFmt($('hp2'));
@@ -399,11 +423,10 @@ function items(){var a=[];
   if(S.prod.bata){var m=S.cara==='loco'?(parseFloat(String(S.m3).replace(',','.'))||0):S.truk*TRUK;a.push({produk:'bata',tebal:S.tebal,m3:Math.round(m*100)/100,truk:S.cara==='loco'?null:S.truk})}
   if(S.prod.panel)S.rows.forEach(function(r){if(+r.panjang&&+r.lembar>0)a.push({produk:'panel',panjang:+r.panjang,lembar:+r.lembar})});return a}
 function checks(){var it=items(),c=[];
-  c.push(['c1',!!S.cara,'Pilih diantar atau ambil sendiri']);
   var pOk=!!(S.prod.bata||S.prod.panel)&&(!S.prod.bata||it.some(function(x){return x.produk==='bata'&&x.m3>0}))&&(!S.prod.panel||it.some(function(x){return x.produk==='panel'}));
-  c.push(['c2',pOk,!(S.prod.bata||S.prod.panel)?'Pilih produknya':'Lengkapi jumlah pesanan']);
-  c.push(['c3',!!S.sapa&&letters(S.nama)>=2&&hpOk(S.hp1)&&(!S.hp2||!String(S.hp2).trim()||hpOk(S.hp2)),!S.sapa?'Pilih sapaan Pak atau Bu':letters(S.nama)<2?'Isi nama (minimal 2 huruf)':!hpOk(S.hp1)?'Isi nomor HP yang benar (08…)':'Cek lagi nomor HP cadangan']);
-  if(S.cara==='kirim')c.push(['c4',!!S.kab&&!!S.kec&&String(S.desa||'').trim().length>=2&&String(S.alamat||'').trim().length>=5,!S.kab?'Pilih kabupaten / kota':!S.kec?'Pilih kecamatan':String(S.desa||'').trim().length<2?'Isi desa / kelurahan':'Isi alamat lengkap']);
+  c.push(['c1',pOk&&!!S.cara,!(S.prod.bata||S.prod.panel)?'Pilih produknya':S.prod.panel?'Isi ukuran dan jumlah panel':'Isi jumlah m³']);
+  var kir=S.cara!=='kirim'||(!!S.kab&&!!S.kec&&String(S.alamat||'').trim().length>=5);
+  c.push(['c3',!!S.sapa&&letters(S.nama)>=2&&hpOk(S.hp1)&&(!S.hp2||!String(S.hp2).trim()||hpOk(S.hp2))&&kir,!S.sapa?'Pilih Pak atau Bu':letters(S.nama)<2?'Isi nama (minimal 2 huruf)':!hpOk(S.hp1)?'Isi nomor HP yang benar (08…)':(String(S.hp2||'').trim()&&!hpOk(S.hp2))?'Cek lagi nomor HP cadangan':!S.kec?'Pilih kecamatan tujuan':'Isi alamat lengkap']);
   return c}
 function upd(){var c=checks(),ok=c.filter(function(x){return x[1]}).length,first=c.filter(function(x){return !x[1]})[0];
   c.forEach(function(x){$(x[0]).classList.toggle('done',x[1])});
@@ -416,7 +439,7 @@ function marks(){
   $('hp2').classList.toggle('bad',!!String(S.hp2||'').trim()&&!hpOk(S.hp2));
   $('m3').classList.toggle('bad',S.cara==='loco'&&S.prod.bata&&!(parseFloat(String(S.m3).replace(',','.'))>0));
   $$('#pRows .prow').forEach(function(el,i){var r=S.rows[i]||{},emp=!(+r.panjang&&+r.lembar>0);el.querySelector('select').classList.toggle('bad',emp&&!(+r.panjang));el.querySelector('input').classList.toggle('bad',emp&&!(+r.lembar>0))});
-  if(S.cara==='kirim'){$('kabW').classList.toggle('bad',!S.kab);$('kecW').classList.toggle('bad',!S.kec);$('desa').classList.toggle('bad',String(S.desa||'').trim().length<2);$('alamat').classList.toggle('bad',String(S.alamat||'').trim().length<5)}}
+  if(S.cara==='kirim'){$('lokW').classList.toggle('bad',!S.kec);$('alamat').classList.toggle('bad',String(S.alamat||'').trim().length<5)}}
 
 /* ---------- teks WhatsApp ---------- */
 function hpTxt(v){var d=String(v||'').replace(/\D/g,'');if(/^62/.test(d))d='0'+d.slice(2);return d.replace(/^(\d{4})(\d{4})(\d+)$/,'$1-$2-$3')}
@@ -427,7 +450,7 @@ function waText(kode){var it=items(),L=[];
   L.push('• HP: '+hpTxt(S.hp1)+(String(S.hp2||'').trim()?' / cadangan '+hpTxt(S.hp2):''));
   it.forEach(function(x){if(x.produk==='bata')L.push('• Bata ringan '+x.tebal+': '+(x.truk?x.truk+' truk ('+fmt(x.m3)+' m³)':fmt(x.m3)+' m³'))});
   var pn=it.filter(function(x){return x.produk==='panel'});if(pn.length)L.push('• Panel lantai: '+pn.map(function(x){return x.panjang+' cm × '+x.lembar+' lembar'}).join(', '));
-  if(S.cara==='kirim'){L.push('• Kirim ke: '+[String(S.alamat||'').trim().replace(/\s*\n\s*/g,', '),'Desa '+String(S.desa||'').trim(),'Kec. '+S.kec,S.kab].join(', '));if(String(S.patokan||'').trim())L.push('• Patokan: '+String(S.patokan).trim())}
+  if(S.cara==='kirim'){L.push('• Kirim ke: '+[String(S.alamat||'').trim().replace(/\s*\n\s*/g,', '),'Kec. '+S.kec,S.kab].join(', '))}
   else{L.push('• Ambil sendiri di pabrik (loco)'+(String(S.ambil||'').trim()?', diambil oleh '+String(S.ambil).trim():''))}
   if(String(S.catatan||'').trim())L.push('• Catatan: '+String(S.catatan).trim().replace(/\s*\n\s*/g,'; '));
   L.push('');
@@ -441,7 +464,7 @@ $('send').onclick=function(){
   if(sent)return;var b=$('send');b.classList.add('wait');b.querySelector('span').textContent='Mengirim…';
   var body={brand:BRAND,sapaan:S.sapa,nama:String(S.nama||'').trim(),hp1:S.hp1,hp2:S.hp2||'',cara:S.cara,items:items(),catatan:S.catatan||'',x:$('web').value,
     sumber:(q.get('src')||q.get('utm_source')||'link')+(document.referrer?' · '+document.referrer.slice(0,60):'')};
-  if(S.cara==='kirim'){body.kabupaten=S.kab;body.kecamatan=S.kec;body.desa=S.desa;body.alamat=S.alamat;body.patokan=S.patokan||''}else body.pengambil=S.ambil||'';
+  if(S.cara==='kirim'){body.kabupaten=S.kab;body.kecamatan=S.kec;body.desa='';body.alamat=S.alamat;body.patokan=''}else body.pengambil=S.ambil||'';
   var to=new Promise(function(res){setTimeout(function(){res(null)},9000)});
   Promise.race([fetch(SB+'/rpc/pesanan_kirim',{method:'POST',cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p:body})}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),to])
   .then(function(res){
@@ -453,12 +476,12 @@ function finish(kode){var u=waUrl(kode);
   $('dWa').href=u;if(kode){$('dKode').textContent='Kode: '+kode;$('dKode').hidden=false}
   else $('dText').textContent='Sekarang lanjut ke WhatsApp dan tekan kirim. Datamu ikut terkirim di pesan itu, jadi admin tetap bisa langsung cek.';
   $('dWa').onclick=function(){ev('pesan_buka_wa')};
-  scrollTo(0,0);try{localStorage.removeItem('pesan.v1')}catch(e){}
+  scrollTo(0,0);try{localStorage.removeItem('pesan.v2')}catch(e){}
   setTimeout(function(){location.href=u},900)}
 
 /* ---------- mulai ---------- */
 if(S.sapa&&S.nama)$('hello').innerHTML='Halo, '+S.sapa+' '+String(S.nama).replace(/[&<>"']/g,'').split(' ')[0]+'!<br>Pesananmu <em>kami siapkan.</em>';
-if(S.kab){$('kab').value=S.kab;if(S.kec)$('kec').value=S.kec}kp();
+$('lok').value=lokTxt();
 if(!S.rows||!S.rows.length)S.rows=[{panjang:'',lembar:''}];
 rows();mark();upd();
 })();
